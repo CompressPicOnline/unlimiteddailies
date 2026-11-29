@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  function gtag(){dataLayer.push(arguments);}
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-52WF64FM"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pips Solver – Today's Pips Answer, Step by Step</title>
+<meta name="description" content="Free Pips solver: tap in your board, regions and dominoes and reveal the answer one domino at a time. Handles sums, <, >, = and ≠ regions in your browser.">
+<link rel="canonical" href="https://unlimiteddailies.com/pips-solver/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Unlimited Dailies">
+<meta property="og:title" content="Pips Solver – Today's Pips Answer, Step by Step">
+<meta property="og:description" content="Free Pips solver: tap in your board, regions and dominoes and reveal the answer one domino at a time. Handles sums, <, >, = and ≠ regions in your browser.">
+<meta property="og:url" content="https://unlimiteddailies.com/pips-solver/">
+<meta property="og:image" content="https://unlimiteddailies.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2f6fed">
+<meta name="monetag" content="c643b64e9fb0e1e28f59dc44caa0c5cc">
+<meta name="msvalidate.01" content="DCD9377743936F2F6B4B5754198E0DD4">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css?v=11">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "name": "Pips Solver breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Unlimited Dailies", "item": "https://unlimiteddailies.com/"}, {"@type": "ListItem", "position": 2, "name": "Pips Solver", "item": "https://unlimiteddailies.com/pips-solver/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I get the answer to today's Pips puzzle?", "acceptedAnswer": {"@type": "Answer", "text": "Set the width and height of your board, tap the squares that belong to it, then switch to Regions and paint each coloured region with its condition. Type the dominoes from the tray, like 3-5 0-6 2-2, and press Solve. The answer appears one domino at a time, starting with the most constrained square, or all at once with Show full answer."}}, {"@type": "Question", "name": "How do I enter a region like <4, >9, = or ≠?", "acceptedAnswer": {"@type": "Answer", "text": "Press Regions, choose the condition in the list (sum equals, less than, more than, all equal or all different), type the number if it needs one and tap New region. Then tap every square of that region. Repeat for the next region. Squares you never paint are free squares."}}, {"@type": "Question", "name": "Why does the solver say no arrangement fits?", "acceptedAnswer": {"@type": "Answer", "text": "Usually a domino or a condition was typed differently from your puzzle, or a square is missing from the board. The solver also checks that you entered exactly half as many dominoes as there are squares."}}, {"@type": "Question", "name": "Why does it say there is more than one answer?", "acceptedAnswer": {"@type": "Answer", "text": "Some boards can be finished in more than one way, and any arrangement that meets every condition counts. The solver shows one valid answer. If you expected a single answer, check for a region entered as free or a limit entered as < or > that should be an exact total."}}, {"@type": "Question", "name": "How big a board can the Pips solver handle?", "acceptedAnswer": {"@type": "Answer", "text": "Any board inside a 10×10 box, with up to 50 dominoes. Typical daily boards with 5 to 16 dominoes are solved in well under a second, in a background thread so the page stays responsive."}}, {"@type": "Question", "name": "Is my board sent anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The solver runs completely in your browser. Nothing you enter is uploaded or stored."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Pips Solver", "url": "https://unlimiteddailies.com/pips-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><span>∞</span> Unlimited Dailies</a>
+<nav class="top"><a href="/sumbreak-unlimited/">Sumbreak</a><a href="/queens-unlimited/">Queens</a><a href="/tango-unlimited/">Tango</a><a href="/zip-unlimited/">Zip</a><a href="/mini-sudoku-unlimited/">Mini Sudoku</a><a href="/patches-unlimited/">Patches</a><a href="/pips-unlimited/">Pips</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>Pips Solver – Today's Pips Answer, Domino by Domino</h1>
+<p class="lead">Stuck on a Pips puzzle? Tap in the board, its regions and the dominoes in your tray, press Solve, and reveal the answer one domino at a time – beginning with the square that has the fewest options.</p>
+<form id="dsolver" class="card" autocomplete="off">
+  <div class="dedit">
+    <label>Width: <select name="bw"><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7" selected>7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label>
+    <label>Height: <select name="bh"><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6" selected>6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label>
+    <button type="button" class="btn" data-mode="board" aria-pressed="true">1. Board squares</button>
+    <button type="button" class="btn" data-mode="region" aria-pressed="false">2. Regions</button>
+    <button type="button" class="btn" data-mode="erase" aria-pressed="false">Erase region</button>
+  </div>
+  <div class="dedit" data-regedit hidden>
+    <label>Condition: <select name="cond"><option value="sum">Sum equals</option><option value="lt">Sum less than (&lt;)</option><option value="gt">Sum more than (&gt;)</option><option value="eq">All equal (=)</option><option value="ne">All different (≠)</option></select></label>
+    <label>Number: <input name="cval" type="number" min="0" max="99" value="0" inputmode="numeric" style="width:5em"></label>
+    <button type="button" class="btn" data-newreg>New region</button>
+    <span data-cur style="font-size:.9rem;color:var(--muted)"></span>
+  </div>
+  <div class="dboard" aria-label="Enter your Pips board"></div>
+  <p style="font-size:.9rem;color:var(--muted)" data-count></p>
+  <label style="display:block;margin:8px 0">3. Dominoes in the tray: <input name="doms" type="text" placeholder="e.g. 3-5 0-6 2-2 1-4" style="width:100%;max-width:420px;font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)"></label>
+  <button class="btn primary" type="submit">Solve</button>
+  <button class="btn" type="button" data-example>Load example</button>
+  <button class="btn" type="button" data-clear>Clear</button>
+</form>
+<div id="dsolver-out" aria-live="polite"></div>
+<div class="ad-slot"></div>
+
+<h2>Stuck on today's Pips? Get the answer in four steps</h2>
+<ol>
+<li><strong>Set the box size.</strong> Count the columns and rows your board spans and choose them as width and height.</li>
+<li><strong>Tap the board squares.</strong> With <em>Board squares</em> selected, tap every square that is part of the puzzle. Tap again to remove one.</li>
+<li><strong>Paint the regions.</strong> Press <em>Regions</em>, pick the condition and number, press <em>New region</em> and tap its squares. Do this for every labelled region; leave free squares unpainted.</li>
+<li><strong>Type the dominoes and press Solve.</strong> Write each domino as two numbers from 0 to 6 – "3-5", "0 6" and "2|2" all work. The first domino appears on the board; press <em>Show next domino</em> for another nudge or <em>Show full answer</em> for everything.</li>
+</ol>
+
+<h2>How the Pips solver works</h2>
+<p>The solver fills the board the way a careful player would. At every step it looks at each empty square and asks two questions: how many empty neighbours does it have, and how many pip values could still go there without breaking its region's condition? The square with the smallest product of the two is the tightest spot on the board, so the solver tries dominoes there first. A square with one free neighbour and one possible value leaves no choice at all.</p>
+<p>After each placement it checks every region it touched. An exact total must still be reachable with the pips left in the tray, a less-than region must not already be too big, a more-than region must still be able to grow enough, an equal region must not contain two different values and a different region must not repeat one. If any check fails, that placement is undone and the next one is tried.</p>
+<p>When the first complete answer is found, the solver keeps going to see whether a second, different layout exists, and tells you if it does. The order in which it reveals the dominoes is the order it placed them, so the first steps are always the most forced ones – the ones you could have spotted yourself.</p>
+
+<h2>Worked example</h2>
+<p>Press <em>Load example</em> to put one of our own Medium boards with eight dominoes into the solver, then press Solve. The first domino usually lands on a corner or dead-end square: it has only one free neighbour, so the domino's direction is fixed, and its region often allows just one value. Each following step takes the next-tightest square. Watching those first two or three steps is the quickest way to learn where to start on your own boards.</p>
+
+<h2>Solve it yourself next time</h2>
+<p>Most boards fall to three habits: start with squares that have only one free neighbour, fill regions whose total allows a single combination, and count the values left in the tray before you spend a rare one. Practise them on fresh boards in <a href="/pips-unlimited/">Pips Unlimited</a> – every board there has exactly one answer, and the hint shows you the tightest square.</p>
+
+<h2>FAQ</h2>
+<div class="faq"><details><summary>How do I get the answer to today's Pips puzzle?</summary><p>Set the width and height of your board, tap the squares that belong to it, then switch to Regions and paint each coloured region with its condition. Type the dominoes from the tray, like 3-5 0-6 2-2, and press Solve. The answer appears one domino at a time, starting with the most constrained square, or all at once with Show full answer.</p></details><details><summary>How do I enter a region like <4, >9, = or ≠?</summary><p>Press Regions, choose the condition in the list (sum equals, less than, more than, all equal or all different), type the number if it needs one and tap New region. Then tap every square of that region. Repeat for the next region. Squares you never paint are free squares.</p></details><details><summary>Why does the solver say no arrangement fits?</summary><p>Usually a domino or a condition was typed differently from your puzzle, or a square is missing from the board. The solver also checks that you entered exactly half as many dominoes as there are squares.</p></details><details><summary>Why does it say there is more than one answer?</summary><p>Some boards can be finished in more than one way, and any arrangement that meets every condition counts. The solver shows one valid answer. If you expected a single answer, check for a region entered as free or a limit entered as < or > that should be an exact total.</p></details><details><summary>How big a board can the Pips solver handle?</summary><p>Any board inside a 10×10 box, with up to 50 dominoes. Typical daily boards with 5 to 16 dominoes are solved in well under a second, in a background thread so the page stays responsive.</p></details><details><summary>Is my board sent anywhere?</summary><p>No. The solver runs completely in your browser. Nothing you enter is uploaded or stored.</p></details></div>
+<p class="disclaimer">Unofficial tool. Not affiliated with The New York Times Company. The solver runs entirely in your browser; your board is not sent anywhere.</p>
+</div></main>
+<footer class="site"><div class="wrap">
+<p><a href="/">Home</a><a href="/sumbreak-unlimited/">Sumbreak Unlimited</a><a href="/sumbreak-solver/">Sumbreak Solver</a><a href="/how-to-play-sumbreak/">How to Play Sumbreak</a><a href="/queens-unlimited/">Queens Unlimited</a><a href="/queens-solver/">Queens Solver</a><a href="/tango-unlimited/">Tango Unlimited</a><a href="/tango-solver/">Tango Solver</a><a href="/zip-unlimited/">Zip Unlimited</a><a href="/zip-solver/">Zip Solver</a><a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a><a href="/mini-sudoku-solver/">Mini Sudoku Solver</a><a href="/patches-unlimited/">Patches Unlimited</a><a href="/patches-solver/">Patches Solver</a><a href="/pips-unlimited/">Pips Unlimited</a><a href="/pips-solver/">Pips Solver</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></p>
+<p>© 2026 Unlimited Dailies. Free, unofficial practice puzzles. Not affiliated with, endorsed by or connected to LinkedIn Corporation, Microsoft or The New York Times Company. "Sumbreak", "Queens", "Tango", "Zip", "Mini Sudoku", "Patches" and "Pips" are used only to describe puzzle styles.</p>
+</div></footer>
+<script src="/assets/pips-core.js?v=11"></script>
+<script src="/assets/pips-solver.js?v=11"></script><script>
+/* Monetag vignette: loaded a few seconds after the page opens so the first view is never blocked.
+   Vignette ads only appear when the visitor follows a link (e.g. "Next puzzle" after a win),
+   never in the middle of a game. */
+(function(){var load=function(){var s=document.createElement('script');s.dataset.zone='12312406';s.src='https://n6wxm.com/vignette.min.js';s.async=true;document.body.appendChild(s);};
+if(document.readyState==='complete')setTimeout(load,4000);else window.addEventListener('load',function(){setTimeout(load,4000);});})();
+</script>
+</body>
+</html>

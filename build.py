@@ -7,10 +7,10 @@ SITE = "Unlimited Dailies"
 EMAIL = "contact@unlimiteddailies.com"
 TODAY = datetime.date.today().isoformat()
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
-V = "10"  # bump to bust asset cache
+V = "11"  # bump to bust asset cache
 INDEXNOW_KEY = "3753766b9ea89f1d1682ceed22f858eb"  # IndexNow key file served at /<key>.txt
 
-NAV = [("/sumbreak-unlimited/", "Sumbreak"), ("/queens-unlimited/", "Queens"), ("/tango-unlimited/", "Tango"), ("/zip-unlimited/", "Zip"), ("/mini-sudoku-unlimited/", "Mini Sudoku"), ("/patches-unlimited/", "Patches")]
+NAV = [("/sumbreak-unlimited/", "Sumbreak"), ("/queens-unlimited/", "Queens"), ("/tango-unlimited/", "Tango"), ("/zip-unlimited/", "Zip"), ("/mini-sudoku-unlimited/", "Mini Sudoku"), ("/patches-unlimited/", "Patches"), ("/pips-unlimited/", "Pips")]
 
 def head(title, desc, path, extra_schema=None, noindex=False):
     url = DOMAIN + path
@@ -62,8 +62,8 @@ def head(title, desc, path, extra_schema=None, noindex=False):
 
 FOOT = f"""</div></main>
 <footer class="site"><div class="wrap">
-<p><a href="/">Home</a><a href="/sumbreak-unlimited/">Sumbreak Unlimited</a><a href="/sumbreak-solver/">Sumbreak Solver</a><a href="/how-to-play-sumbreak/">How to Play Sumbreak</a><a href="/queens-unlimited/">Queens Unlimited</a><a href="/queens-solver/">Queens Solver</a><a href="/tango-unlimited/">Tango Unlimited</a><a href="/tango-solver/">Tango Solver</a><a href="/zip-unlimited/">Zip Unlimited</a><a href="/zip-solver/">Zip Solver</a><a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a><a href="/mini-sudoku-solver/">Mini Sudoku Solver</a><a href="/patches-unlimited/">Patches Unlimited</a><a href="/patches-solver/">Patches Solver</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></p>
-<p>© {datetime.date.today().year} {SITE}. Free, unofficial practice puzzles. Not affiliated with, endorsed by or connected to LinkedIn Corporation or Microsoft. "Sumbreak", "Queens", "Tango", "Zip", "Mini Sudoku" and "Patches" are used only to describe puzzle styles.</p>
+<p><a href="/">Home</a><a href="/sumbreak-unlimited/">Sumbreak Unlimited</a><a href="/sumbreak-solver/">Sumbreak Solver</a><a href="/how-to-play-sumbreak/">How to Play Sumbreak</a><a href="/queens-unlimited/">Queens Unlimited</a><a href="/queens-solver/">Queens Solver</a><a href="/tango-unlimited/">Tango Unlimited</a><a href="/tango-solver/">Tango Solver</a><a href="/zip-unlimited/">Zip Unlimited</a><a href="/zip-solver/">Zip Solver</a><a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a><a href="/mini-sudoku-solver/">Mini Sudoku Solver</a><a href="/patches-unlimited/">Patches Unlimited</a><a href="/patches-solver/">Patches Solver</a><a href="/pips-unlimited/">Pips Unlimited</a><a href="/pips-solver/">Pips Solver</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></p>
+<p>© {datetime.date.today().year} {SITE}. Free, unofficial practice puzzles. Not affiliated with, endorsed by or connected to LinkedIn Corporation, Microsoft or The New York Times Company. "Sumbreak", "Queens", "Tango", "Zip", "Mini Sudoku", "Patches" and "Pips" are used only to describe puzzle styles.</p>
 </div></footer>
 """
 
@@ -284,11 +284,46 @@ PGAME = """
     <a class="btn primary" data-next href="#" style="text-decoration:none;display:inline-block">Next puzzle</a>
     <button type="button" class="btn" data-share>Share result</button>
     <button type="button" class="btn" data-close>Close</button>
-    <p class="more-games">Try another game: <a href="/zip-unlimited/">Zip Unlimited</a> – one path through every square – <a href="/queens-unlimited/">Queens Unlimited</a> or <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>.</p>
+    <p class="more-games">Try another game: <a href="/pips-unlimited/">Pips Unlimited</a> – the domino logic puzzle – <a href="/zip-unlimited/">Zip Unlimited</a> or <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>.</p>
   </div>
 </div>
 """
 PGAME_JS = f'<script src="/assets/patches-core.js?v={V}"></script>\n<script src="/assets/patches.js?v={V}"></script>'
+
+DGAME = """
+<div id="dgame" data-default="{default}">
+  <div class="levels" role="group" aria-label="Choose difficulty">
+    <button type="button" data-level-btn="daily">Daily</button>
+    <button type="button" data-level-btn="easy">Easy</button>
+    <button type="button" data-level-btn="medium">Medium</button>
+    <button type="button" data-level-btn="hard">Hard</button>
+    <button type="button" data-level-btn="expert">Expert</button>
+  </div>
+  <div class="meta"><span data-puzzle-title>Loading…</span><span>⏱ <span data-timer>0:00</span></span></div>
+  <div class="dboard" aria-label="Pips puzzle board"></div>
+  <div class="dtray" aria-label="Domino tray"></div>
+  <p class="game-msg" aria-live="polite"></p>
+  <div class="ctrl">
+    <button type="button" data-action="undo">↶ Undo</button>
+    <button type="button" data-action="rotate">⟳ Turn</button>
+    <button type="button" data-action="restart">Restart</button>
+    <button type="button" data-action="hint">💡 Hint</button>
+    <button type="button" data-action="new">New puzzle →</button>
+  </div>
+  <p class="stats" data-stats></p>
+</div>
+<div class="modal" id="win-modal" hidden role="dialog" aria-modal="true" aria-labelledby="win-title">
+  <div class="card">
+    <h2 id="win-title" style="margin-top:0">🁫 Puzzle solved!</h2>
+    <p data-win-text></p>
+    <a class="btn primary" data-next href="#" style="text-decoration:none;display:inline-block">Next puzzle</a>
+    <button type="button" class="btn" data-share>Share result</button>
+    <button type="button" class="btn" data-close>Close</button>
+    <p class="more-games">Try another game: <a href="/patches-unlimited/">Patches Unlimited</a> – fill the grid with rectangles – <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a> or <a href="/zip-unlimited/">Zip Unlimited</a>.</p>
+  </div>
+</div>
+"""
+DGAME_JS = f'<script src="/assets/pips-core.js?v={V}"></script>\n<script src="/assets/pips.js?v={V}"></script>'
 
 def game_archive(launch, path):
     """Links to every past daily board of a game (query-string replays on the same page, not separate pages)."""
@@ -1247,6 +1282,165 @@ def build():
           "url": DOMAIN + "/patches-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}])
 
+    # ---------- Pips unlimited ----------
+    dfaqs_p = [
+        ("What is Pips Unlimited?", "Pips Unlimited is a free practice version of the Pips domino logic puzzle. Place every domino from the tray on the board so that each coloured region meets its condition – a total, a less-than or more-than limit, all equal or all different. Our own generator builds every board, so you can play as many as you like instead of one a day."),
+        ("Is this the official New York Times Pips game?", "No. Unlimited Dailies is an independent website and is not connected to The New York Times. We only use the general rules of this domino-placement puzzle style; every board, colour and drawing on this page is our own, and nothing is copied from the official puzzle."),
+        ("What do the region labels mean?", "A plain number means the pips in that region must add up to exactly that number. A label like <5 means the total must be less than 5, and >8 means more than 8. = means every square in the region shows the same number of pips, and ≠ means every square shows a different number. Grey squares without a label are free: any pips can go there."),
+        ("How do I place and turn a domino?", "Tap a domino in the tray to pick it up, then tap the square where its left (or top) half should go – the other half goes to the right of it. Tap the picked domino again, or press R, to turn it: it cycles through across, down, flipped across and flipped down. Tap a domino on the board to take it back."),
+        ("Does every board have exactly one answer?", "Yes. Before a board is shown, our solver searches every way to lay the dominoes. If it finds a second answer, the generator sharpens a condition and checks again, so every board has exactly one solution you can reach by logic."),
+        ("What is the difference between Easy, Medium, Hard and Expert?", "Easy uses 5 dominoes with mostly exact totals. Medium has 8 dominoes and starts to use <, > and ≠ regions. Hard has 11 dominoes and Expert 12, with bigger regions and more limits instead of exact totals, so you have to combine several clues to pin a domino down."),
+        ("Do I have to use every domino?", "Yes. The puzzle is solved only when every domino from the tray is on the board, every square is covered and every region label has turned green."),
+        ("What does the Hint button do?", "If a domino you placed is not part of the answer, Hint takes it back to the tray. Otherwise it places the correct domino on the square with the fewest free neighbours – the square a careful player would look at first – and highlights it."),
+        ("Is there a Pips solver?", "Yes. If you are stuck on any board, open our Pips solver, tap in the board shape and its regions, type the dominoes and reveal the answer one domino at a time."),
+        ("Is my progress saved if I close the page?", "Yes. The dominoes you have placed, your hints and your time are saved in this browser as you play, so you can come back to the same board and carry on. Restart clears it."),
+        ("Can I play Pips more than once a day?", "Yes. Our daily board is one shared puzzle per day, but the Easy, Medium, Hard and Expert levels never run out – every New puzzle press gives a fresh board, and each one has a number you can share."),
+    ]
+    dgame_schema = {
+        "@context": "https://schema.org", "@type": ["VideoGame", "WebApplication"],
+        "name": "Pips Unlimited", "url": DOMAIN + "/pips-unlimited/",
+        "description": "Free unlimited Pips-style domino logic puzzles in the browser: place every domino so each region meets its sum, less-than, more-than, equal or different condition. Four levels and a daily puzzle.",
+        "applicationCategory": "GameApplication", "operatingSystem": "Any (web browser)",
+        "genre": ["Puzzle", "Logic puzzle"], "gamePlatform": "Web browser", "playMode": "SinglePlayer",
+        "isAccessibleForFree": True, "inLanguage": "en",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "publisher": {"@type": "Organization", "name": SITE, "url": DOMAIN}
+    }
+    body = f"""
+<h1>Pips Unlimited – Play Free Pips Domino Puzzles With No Daily Limit</h1>
+<p class="lead">Lay every domino on the board so each coloured region meets its condition: an exact total, less than, more than, all equal or all different. Unlimited boards from easy to expert, a free daily puzzle and hints – no login, no subscription.</p>
+{DGAME.format(default="easy")}
+<div class="ad-slot"></div>
+
+<h2>How to play Pips</h2>
+<ol>
+<li><strong>Pick up a domino.</strong> Tap a domino in the tray under the board. Each domino has two halves with 0 to 6 pips.</li>
+<li><strong>Put it down.</strong> Tap the square for its left half – the right half lands on the square next to it. Tap the domino again (or press R) first to turn it upright or flip it.</li>
+<li><strong>Meet every condition.</strong> A number means the pips in that region add up to exactly that number. <strong>&lt;N</strong> means less than N, <strong>&gt;N</strong> more than N, <strong>=</strong> all squares equal and <strong>≠</strong> all squares different. Grey squares are free.</li>
+<li><strong>Use every domino and cover every square.</strong> A label turns green when its region is full and correct, and red as soon as it can no longer work.</li>
+</ol>
+<p>Stuck on a board – maybe today's official one? Enter it into the <a href="/pips-solver/">Pips solver</a> and reveal the answer one domino at a time.</p>
+
+<h2>Why practise with unlimited Pips puzzles?</h2>
+<p>Pips is a puzzle about counting and pairing at the same time. A region that must total 12 over two squares can only be 6+6, a 0 can only sit where nothing needs to grow, and a domino with a double is the only thing that can fill a two-square "=" region on its own. Seeing those links quickly is a skill, and one board a day is too few to build it – especially at the hard end, where a dozen dominoes and a handful of loose limits have to be combined. Here you can play board after board, start with five dominoes and work up to twelve, and every board has exactly one answer, so a clean logical path always exists.</p>
+
+<h2>Features</h2>
+<ul>
+<li><strong>Unlimited boards</strong> at four levels – Easy (5 dominoes), Medium (8), Hard (11) and Expert (12) – each with a puzzle number you can share.</li>
+<li><strong>One answer, always</strong>: every board is checked by our solver before you see it.</li>
+<li><strong>Daily Pips puzzle</strong> – one board for everyone each day, with a streak counter and an archive of past days.</li>
+<li><strong>Live region check</strong>: labels turn green when a region is right and red the moment it cannot work any more.</li>
+<li><strong>Hint that teaches</strong>: it takes back a wrong domino first, then places the one on the tightest square.</li>
+<li><strong>Undo, Restart, timer, best times, auto-save and a Share button</strong> to post your time without spoiling the board.</li>
+<li><strong>Touch, mouse and keyboard</strong> play: Tab between dominoes and squares, Enter to pick or place, R to turn.</li>
+</ul>
+
+<h2>Pips daily archive</h2>
+<p>Every daily board we have published stays here, so you can catch up on days you missed. Archive boards count towards your stats; only today's board extends your streak.</p>
+{game_archive(datetime.date(2026, 11, 29), "/pips-unlimited/")}
+
+<h2>Pips strategy: seven habits that solve most boards</h2>
+<h3>1. Start with the extreme totals</h3>
+<p>Some totals allow only one combination. Two squares that must make 12 are 6 and 6; two squares that must make 0 are both blank; a single square with a number is simply that number. Find these first and check which dominoes in the tray can even supply those halves – often only one can.</p>
+<h3>2. Read the tray, not just the board</h3>
+<p>The tray is the second half of the puzzle. If there is only one domino with a 6 on it, there is only one 6 on the whole board. If there are three blanks, three squares end up empty. Counting the pips you have is as important as reading the labels.</p>
+<h3>3. Squares with one free neighbour decide the domino's direction</h3>
+<p>A square in a dead-end corner of the board touches only one other free square, so whatever domino covers it must also cover that neighbour. Chains of these forced pairs often run right through a board – follow them.</p>
+<h3>4. Use "=" regions with doubles and neighbours</h3>
+<p>Every square in an equal region shows the same value. A two-square "=" region filled by one domino needs a double (like 3–3); if no double fits, the region must be covered by halves of two different dominoes that share the value.</p>
+<h3>5. "≠" regions spread the values out</h3>
+<p>A region where every square is different cannot hold two of the same value. In a four-square "≠" region next to a tray full of 1s and 2s, the region needs the rarer values, which tells you where those dominoes go.</p>
+<h3>6. Turn limits into ranges</h3>
+<p>A region marked &lt;3 over two squares allows totals of 0, 1 or 2 – so neither square can be 3 or more. A region marked &gt;10 over two squares needs at least a 5 and a 6, or 6 and 6. Write the possible values down in your head and intersect them with what the tray offers.</p>
+<h3>7. Free squares are your buffer</h3>
+<p>Grey squares accept anything, which makes them the natural home for the leftover halves of dominoes that are forced elsewhere. Fill the constrained regions first and let the free squares absorb whatever is left.</p>
+
+<h2>Common Pips mistakes</h2>
+<ul>
+<li><strong>Forgetting the other half.</strong> A domino that fits perfectly in one region still drops its second half into the neighbouring square – check that square's region too.</li>
+<li><strong>Running out of a value.</strong> Spending the only 6 in a free square leaves nothing for the "12" region later. Before placing a rare value, make sure nothing else needs it.</li>
+<li><strong>Reading &lt; and &gt; the wrong way round.</strong> &lt;4 means the total is smaller than 4 – 3 at most. &gt;4 means 5 or more.</li>
+<li><strong>Leaving an isolated square.</strong> If a placement leaves an empty square with no empty neighbour, no domino can ever cover it. Undo and place differently.</li>
+</ul>
+
+<h2>Worked example: a corner and a total of 12</h2>
+<p>Picture a board whose top-left square is a single-square region labelled 4, with the square to its right in a two-square region labelled 12. The tray holds 4–6, 6–6, 1–3 and 2–5. The 12 region can only be 6 and 6, and there are exactly three 6 halves in the tray. The 4 square needs a 4, and only the 4–6 domino has one – so the 4–6 goes across the top-left corner, 4 on the corner and 6 next to it. The second 6 of the 12 region must then come from the 6–6 double, which also places a 6 in the square below or beside it. Two dominoes are down without a single guess, and the remaining two now have only a few squares left to choose from.</p>
+
+<h2>Frequently asked questions</h2>
+{faq_html(dfaqs_p)}
+<p class="disclaimer">Unlimited Dailies is an independent website. It is not affiliated with, sponsored by or endorsed by The New York Times Company. "Pips" is used only to describe the puzzle style. All boards on this page are generated by our own code, and the colours, labels and domino drawings are our own design.</p>
+"""
+    page("/pips-unlimited/", "Pips Unlimited – Free Pips Domino Puzzles, No Daily Limit",
+         "Play Pips unlimited for free: place every domino so each region meets its sum, <, >, = or ≠ condition. 4 levels, daily puzzle, archive and hints. No login.",
+         body, DGAME_JS, [dgame_schema, faq_schema(dfaqs_p)])
+
+    # ---------- Pips solver ----------
+    dsfaqs = [
+        ("How do I get the answer to today's Pips puzzle?", "Set the width and height of your board, tap the squares that belong to it, then switch to Regions and paint each coloured region with its condition. Type the dominoes from the tray, like 3-5 0-6 2-2, and press Solve. The answer appears one domino at a time, starting with the most constrained square, or all at once with Show full answer."),
+        ("How do I enter a region like <4, >9, = or ≠?", "Press Regions, choose the condition in the list (sum equals, less than, more than, all equal or all different), type the number if it needs one and tap New region. Then tap every square of that region. Repeat for the next region. Squares you never paint are free squares."),
+        ("Why does the solver say no arrangement fits?", "Usually a domino or a condition was typed differently from your puzzle, or a square is missing from the board. The solver also checks that you entered exactly half as many dominoes as there are squares."),
+        ("Why does it say there is more than one answer?", "Some boards can be finished in more than one way, and any arrangement that meets every condition counts. The solver shows one valid answer. If you expected a single answer, check for a region entered as free or a limit entered as < or > that should be an exact total."),
+        ("How big a board can the Pips solver handle?", "Any board inside a 10×10 box, with up to 50 dominoes. Typical daily boards with 5 to 16 dominoes are solved in well under a second, in a background thread so the page stays responsive."),
+        ("Is my board sent anywhere?", "No. The solver runs completely in your browser. Nothing you enter is uploaded or stored."),
+    ]
+    sizeopts = lambda sel: "".join(f'<option value="{n}"{" selected" if n == sel else ""}>{n}</option>' for n in range(3, 11))
+    body = f"""
+<h1>Pips Solver – Today's Pips Answer, Domino by Domino</h1>
+<p class="lead">Stuck on a Pips puzzle? Tap in the board, its regions and the dominoes in your tray, press Solve, and reveal the answer one domino at a time – beginning with the square that has the fewest options.</p>
+<form id="dsolver" class="card" autocomplete="off">
+  <div class="dedit">
+    <label>Width: <select name="bw">{sizeopts(7)}</select></label>
+    <label>Height: <select name="bh">{sizeopts(6)}</select></label>
+    <button type="button" class="btn" data-mode="board" aria-pressed="true">1. Board squares</button>
+    <button type="button" class="btn" data-mode="region" aria-pressed="false">2. Regions</button>
+    <button type="button" class="btn" data-mode="erase" aria-pressed="false">Erase region</button>
+  </div>
+  <div class="dedit" data-regedit hidden>
+    <label>Condition: <select name="cond"><option value="sum">Sum equals</option><option value="lt">Sum less than (&lt;)</option><option value="gt">Sum more than (&gt;)</option><option value="eq">All equal (=)</option><option value="ne">All different (≠)</option></select></label>
+    <label>Number: <input name="cval" type="number" min="0" max="99" value="0" inputmode="numeric" style="width:5em"></label>
+    <button type="button" class="btn" data-newreg>New region</button>
+    <span data-cur style="font-size:.9rem;color:var(--muted)"></span>
+  </div>
+  <div class="dboard" aria-label="Enter your Pips board"></div>
+  <p style="font-size:.9rem;color:var(--muted)" data-count></p>
+  <label style="display:block;margin:8px 0">3. Dominoes in the tray: <input name="doms" type="text" placeholder="e.g. 3-5 0-6 2-2 1-4" style="width:100%;max-width:420px;font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)"></label>
+  <button class="btn primary" type="submit">Solve</button>
+  <button class="btn" type="button" data-example>Load example</button>
+  <button class="btn" type="button" data-clear>Clear</button>
+</form>
+<div id="dsolver-out" aria-live="polite"></div>
+<div class="ad-slot"></div>
+
+<h2>Stuck on today's Pips? Get the answer in four steps</h2>
+<ol>
+<li><strong>Set the box size.</strong> Count the columns and rows your board spans and choose them as width and height.</li>
+<li><strong>Tap the board squares.</strong> With <em>Board squares</em> selected, tap every square that is part of the puzzle. Tap again to remove one.</li>
+<li><strong>Paint the regions.</strong> Press <em>Regions</em>, pick the condition and number, press <em>New region</em> and tap its squares. Do this for every labelled region; leave free squares unpainted.</li>
+<li><strong>Type the dominoes and press Solve.</strong> Write each domino as two numbers from 0 to 6 – "3-5", "0 6" and "2|2" all work. The first domino appears on the board; press <em>Show next domino</em> for another nudge or <em>Show full answer</em> for everything.</li>
+</ol>
+
+<h2>How the Pips solver works</h2>
+<p>The solver fills the board the way a careful player would. At every step it looks at each empty square and asks two questions: how many empty neighbours does it have, and how many pip values could still go there without breaking its region's condition? The square with the smallest product of the two is the tightest spot on the board, so the solver tries dominoes there first. A square with one free neighbour and one possible value leaves no choice at all.</p>
+<p>After each placement it checks every region it touched. An exact total must still be reachable with the pips left in the tray, a less-than region must not already be too big, a more-than region must still be able to grow enough, an equal region must not contain two different values and a different region must not repeat one. If any check fails, that placement is undone and the next one is tried.</p>
+<p>When the first complete answer is found, the solver keeps going to see whether a second, different layout exists, and tells you if it does. The order in which it reveals the dominoes is the order it placed them, so the first steps are always the most forced ones – the ones you could have spotted yourself.</p>
+
+<h2>Worked example</h2>
+<p>Press <em>Load example</em> to put one of our own Medium boards with eight dominoes into the solver, then press Solve. The first domino usually lands on a corner or dead-end square: it has only one free neighbour, so the domino's direction is fixed, and its region often allows just one value. Each following step takes the next-tightest square. Watching those first two or three steps is the quickest way to learn where to start on your own boards.</p>
+
+<h2>Solve it yourself next time</h2>
+<p>Most boards fall to three habits: start with squares that have only one free neighbour, fill regions whose total allows a single combination, and count the values left in the tray before you spend a rare one. Practise them on fresh boards in <a href="/pips-unlimited/">Pips Unlimited</a> – every board there has exactly one answer, and the hint shows you the tightest square.</p>
+
+<h2>FAQ</h2>
+{faq_html(dsfaqs)}
+<p class="disclaimer">Unofficial tool. Not affiliated with The New York Times Company. The solver runs entirely in your browser; your board is not sent anywhere.</p>
+"""
+    page("/pips-solver/", "Pips Solver – Today's Pips Answer, Step by Step",
+         "Free Pips solver: tap in your board, regions and dominoes and reveal the answer one domino at a time. Handles sums, <, >, = and ≠ regions in your browser.",
+         body, f'<script src="/assets/pips-core.js?v={V}"></script>\n<script src="/assets/pips-solver.js?v={V}"></script>',
+         [faq_schema(dsfaqs), {"@context": "https://schema.org", "@type": "WebApplication", "name": "Pips Solver",
+          "url": DOMAIN + "/pips-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}])
+
     # ---------- Home ----------
     launch = datetime.date(2026, 11, 21)
     today_n = (datetime.date.today() - launch).days + 1
@@ -1275,6 +1469,8 @@ def build():
   <a class="card" href="/mini-sudoku-solver/"><strong>Mini Sudoku Solver</strong><small>Type in your 6×6 or 9×9 board and reveal the answer square by square, with the reason.</small></a>
   <a class="card" href="/patches-unlimited/"><strong>Patches Unlimited <span class="tag">New</span></strong><small>Split the grid into rectangles that match each clue's number and shape. 5×5 to 8×8 & a daily.</small></a>
   <a class="card" href="/patches-solver/"><strong>Patches Solver</strong><small>Tap in your clues and reveal the answer one rectangle at a time.</small></a>
+  <a class="card" href="/pips-unlimited/"><strong>Pips Unlimited <span class="tag">New</span></strong><small>Lay every domino so each region meets its total, &lt;, &gt;, = or ≠ condition. 5 to 12 dominoes & a daily.</small></a>
+  <a class="card" href="/pips-solver/"><strong>Pips Solver</strong><small>Tap in your board, regions and dominoes and reveal the answer one domino at a time.</small></a>
   <a class="card" href="/how-to-play-sumbreak/"><strong>How to Play Sumbreak</strong><small>Rules, dead spots and strategy tips.</small></a>
 </div>
 <h2>Today's free puzzle</h2>
@@ -1287,7 +1483,7 @@ def build():
 <li><strong>Always solvable</strong> puzzles, with hints and undo.</li>
 <li><strong>Fast and private</strong> – everything runs in your browser.</li>
 </ul>
-<p>Right now you can play <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, the newest daily number-merge puzzle, <a href="/queens-unlimited/">Queens Unlimited</a>, the colour-region logic puzzle with one queen per row, column and region, <a href="/tango-unlimited/">Tango Unlimited</a>, the sun-and-moon balance grid, <a href="/zip-unlimited/">Zip Unlimited</a>, the one-line path puzzle, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, the 6×6 number grid, and <a href="/patches-unlimited/">Patches Unlimited</a>, the rectangle-splitting puzzle – each with its own step-by-step solver. More puzzle styles are on the way.</p>
+<p>Right now you can play <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, the newest daily number-merge puzzle, <a href="/queens-unlimited/">Queens Unlimited</a>, the colour-region logic puzzle with one queen per row, column and region, <a href="/tango-unlimited/">Tango Unlimited</a>, the sun-and-moon balance grid, <a href="/zip-unlimited/">Zip Unlimited</a>, the one-line path puzzle, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, the 6×6 number grid, <a href="/patches-unlimited/">Patches Unlimited</a>, the rectangle-splitting puzzle, and <a href="/pips-unlimited/">Pips Unlimited</a>, the domino logic puzzle – each with its own step-by-step solver. More puzzle styles are on the way.</p>
 <h2 id="archive">Daily puzzle archive</h2>
 <p>Missed a day? Every daily puzzle we have published stays here. Pick a number to replay it – the ones you have solved on this device are ticked. Only today's puzzle counts towards your streak.</p>
 <ul class="archive" data-archive>{archive_html}</ul>
@@ -1306,7 +1502,7 @@ def build():
     # ---------- About / Contact / Privacy / Terms ----------
     page("/about/", "About Unlimited Dailies", "About Unlimited Dailies: free unlimited practice versions of popular daily puzzle games.", f"""
 <h1>About Unlimited Dailies</h1>
-<p>Unlimited Dailies is a small independent website that makes free, unlimited practice versions of popular daily puzzle styles. Our games are <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, a number-merge logic puzzle with a <a href="/sumbreak-solver/">solver</a> and a <a href="/how-to-play-sumbreak/">strategy guide</a>, <a href="/queens-unlimited/">Queens Unlimited</a>, a colour-region queen-placement puzzle with its own <a href="/queens-solver/">Queens solver</a>, <a href="/tango-unlimited/">Tango Unlimited</a>, a sun-and-moon binary grid with a <a href="/tango-solver/">Tango solver</a>, <a href="/zip-unlimited/">Zip Unlimited</a>, a numbered path puzzle with a <a href="/zip-solver/">Zip solver</a>, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, a 6×6 sudoku with a <a href="/mini-sudoku-solver/">Mini Sudoku solver</a>, and <a href="/patches-unlimited/">Patches Unlimited</a>, a rectangle-splitting puzzle with a <a href="/patches-solver/">Patches solver</a>.</p>
+<p>Unlimited Dailies is a small independent website that makes free, unlimited practice versions of popular daily puzzle styles. Our games are <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, a number-merge logic puzzle with a <a href="/sumbreak-solver/">solver</a> and a <a href="/how-to-play-sumbreak/">strategy guide</a>, <a href="/queens-unlimited/">Queens Unlimited</a>, a colour-region queen-placement puzzle with its own <a href="/queens-solver/">Queens solver</a>, <a href="/tango-unlimited/">Tango Unlimited</a>, a sun-and-moon binary grid with a <a href="/tango-solver/">Tango solver</a>, <a href="/zip-unlimited/">Zip Unlimited</a>, a numbered path puzzle with a <a href="/zip-solver/">Zip solver</a>, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, a 6×6 sudoku with a <a href="/mini-sudoku-solver/">Mini Sudoku solver</a>, <a href="/patches-unlimited/">Patches Unlimited</a>, a rectangle-splitting puzzle with a <a href="/patches-solver/">Patches solver</a>, and <a href="/pips-unlimited/">Pips Unlimited</a>, a domino logic puzzle with a <a href="/pips-solver/">Pips solver</a>.</p>
 <p>All puzzles are created by our own generator, and every board is checked to be solvable. The site is free to use and is supported by advertising.</p>
 <p>We are not affiliated with LinkedIn, Microsoft, The New York Times or any other game publisher. Game names are used only to describe the style of puzzle.</p>
 <p>Questions or ideas for the next game? <a href="/contact/">Contact us</a>.</p>
@@ -1335,7 +1531,7 @@ def build():
 <h1>Terms of Use</h1>
 <p>Last updated: {TODAY}</p>
 <p>Unlimited Dailies provides free puzzle games and tools "as is", without warranties of any kind. You may use the site for personal, non-commercial entertainment.</p>
-<p>All puzzles are generated by our own code. Game names such as "Sumbreak", "Queens", "Tango", "Zip", "Mini Sudoku" and "Patches" are trademarks of their respective owners and are used here only to describe a puzzle style. Unlimited Dailies is not affiliated with or endorsed by those owners.</p>
+<p>All puzzles are generated by our own code. Game names such as "Sumbreak", "Queens", "Tango", "Zip", "Mini Sudoku", "Patches" and "Pips" are trademarks of their respective owners and are used here only to describe a puzzle style. Unlimited Dailies is not affiliated with or endorsed by those owners.</p>
 <p>We may change or remove games at any time. Questions: <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 """)
 
@@ -1352,6 +1548,7 @@ def build():
             ("/zip-unlimited/", "1.0"), ("/zip-solver/", "0.9"),
             ("/mini-sudoku-unlimited/", "1.0"), ("/mini-sudoku-solver/", "0.9"),
             ("/patches-unlimited/", "1.0"), ("/patches-solver/", "0.9"),
+            ("/pips-unlimited/", "1.0"), ("/pips-solver/", "0.9"),
             ("/about/", "0.3"), ("/contact/", "0.3"), ("/privacy-policy/", "0.2"), ("/terms/", "0.2")]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{DOMAIN}{u}</loc><lastmod>{TODAY}</lastmod><priority>{p}</priority></url>\n" for u, p in urls)
