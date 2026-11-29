@@ -25,6 +25,7 @@ Property: sc-domain:unlimiteddailies.com. Data lags 2–3 days.
 | queens unlimited | /queens-unlimited/ | 43 | 2 | 2026-11-28 | in title/H1; page new – recheck |
 | queens solver | /queens-solver/ | 56.5 | 2 | 2026-11-28 | in title/H1; page new – recheck |
 | unlimited linkedin games | /about/ | 86 | 1 | 2026-11-28 | watch – possible home-page phrase if it grows |
+| unlimited queens | /queens-unlimited/ (+ home, about) | 30 / 28 / 23 | 1 / 1 / 1 | 2026-11-29 | covered by title/H1 "Queens Unlimited"; page changed <5 days ago → recheck |
 | infinite daily | / | 5 | 1 | 2026-11-27 | ignore (brand-ish variant) |
 | sumbreak games / sumbreak puzzel | /sumbreak-unlimited/ / solver | 11 / 17 | 2 / 1 | 2026-11-25 | ignore (variants) |
 
@@ -35,3 +36,5 @@ Daily check 2026-11-25 (data to 23 Nov): new queries logged above; no page edite
 Daily check 2026-11-27 (data to 25 Nov): new queries logged above; no keyword edits – every matching page (home, Sumbreak pages) changed in the last 5 days (rule). Next full sweep Thursday 3 Dec.
 
 Daily check 2026-11-28 (data to 26 Nov): "sumbreak game" (/sumbreak-unlimited/ 28.9, 7 impr; home 19.3, 6) worked into /sumbreak-unlimited/ as a new FAQ + JSON-LD ("Can I play the Sumbreak game online for free without LinkedIn?"). No page at pos 1–10 with enough impressions for a CTR title fix (how-to-play-sumbreak 'how to play sumbreak' pos 6.3, 4 impr, 1 click = 25% CTR). Next full sweep Thursday 3 Dec.
+
+Daily check 2026-11-29 (data to ~27 Nov): head term "sumbreak" (/how-to-play-sumbreak/ pos 13.7, 37 impr, 0 clicks) worked into the how-to page as a new FAQ + JSON-LD ("Where can I play Sumbreak?"). Other candidates (sumbreak unlimited 10.7, sumbreak answer 15.3, unlimited queens) skipped – pages changed in the last 5 days. No CTR title fix: no page at pos 1–10 with enough impressions (sumbreak-unlimited sits at 10.7). Next full sweep Thursday 3 Dec.

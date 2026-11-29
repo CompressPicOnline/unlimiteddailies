@@ -188,3 +188,24 @@ We are better:
 Nobody is good at:
 - Shareable emoji result grid (Wordle-style) — candidate for next run.
 - Printable/teacher worksheet page (maths classroom angle) — candidate.
+
+## 2026-11-29 check (main run)
+
+Search Console (28 days to ~27 Nov): "sumbreak unlimited" /sumbreak-unlimited/ pos 10.7 (23 impr; last run ~9.9), home 14.4 (12); "sumbreak" how-to 13.7 (37 impr), unlimited 16.1; "sumbreak game" home 19.3 / unlimited 28.9; "sumbreak answer" solver 15.3; "queens unlimited" 43, "queens solver" 56.5, "unlimited queens" 23–30 (new); "tango unlimited" 37.8 (5 impr); Zip, Mini Sudoku, Patches: no queries yet (pages 1–3 days old). WebSearch (not Google) again returned no Sumbreak fan sites for "sumbreak unlimited" (unrelated results) – known list unchanged.
+
+| Keyword | Our pos (GSC) today vs last run | Non-official sites shown above us (WebSearch) | Likely reasons |
+|---|---|---|---|
+| sumbreak unlimited | 10.7 (was ~9.9) | engine showed none; known: playsumbreak, thesumbreak, bettersumbreak, sumbreakpuzzle, sumbreak.io, sum-break | exact-match domains, older pages |
+| queens game unlimited | 19 → no new data | queensultimate.com, playqueensgame.com, wordle.global/queens/unlimited, sites.google.com clones | older domains, many backlinks, accounts/leaderboards |
+| tango unlimited | 37.8 | tango-unlimited.com (exact-match domain), tango-game.pages.dev, pinpointanswer.pages.dev | EMD, beat-the-clock mode, several guide pages |
+| zip / mini sudoku / patches unlimited | not ranking yet | pinpointanswer.pages.dev (Patches), coolmathgames (Mini Sudoku), guideflow tutorials | pages 1–3 days old |
+| pips unlimited / pips solver (new) | new page today | pipsly.org → redirects to pipsgame.io, pipspuzzle.com, beebom guides; solver: thewordfinder.com dated answer pages (format we do NOT copy), healeycodes/righto blog posts | big US demand, many clones; solver competition = blog posts + daily answer pages, no good "enter your own board" tool visible |
+
+New/re-fetched sites (29 Nov):
+- **tango-unlimited.com/unlimited** – "Play Free Unlimited Tango Puzzles | Tango Unlimited"; H1 "Tango Game Unlimited"; ~650 words; no FAQ, no schema; 6×6 only, E/M/H (+ unexplained Expert), undo/hint/reset, timer, daily + daily archive, "Beat the Clock" mode, shareable seed URLs, learn/tips guides. Lacks: stats/streaks, share result, solver, other sizes, FAQ.
+- **pinpointanswer.pages.dev/linkedin-patches-game-unlimited** – "Patches Game Online - Play LinkedIn Patches Unlimited"; ~400 words; 4 FAQ (what is it, can I play online without LinkedIn, how clues work, is it official); links to daily answer pages. Lacks: hints, undo, timer, stats, share, sizes, solver.
+
+Gap list 2026-11-29:
+- (a) They have, we lacked: "Can I play <game> online without LinkedIn?" FAQ (pinpointanswer, and our Sumbreak page already had it) → **closed today** on Queens, Tango, Zip, Mini Sudoku and Patches (+ JSON-LD). "Beat the clock" timed mode (tango-unlimited, playqueensgame) → still open. Pips game + solver (whole competitor field had it, we didn't) → **closed today** (new game).
+- (b) We are better: only site with game + solver for every game, unique-answer boards, stats/streaks, share result, archives, 4–5 sizes per game, auto-save.
+- (c) Nobody does well: an "enter your own board" Pips solver (only dated answer pages and code blogs) → ours launched today.
