@@ -7,10 +7,10 @@ SITE = "Unlimited Dailies"
 EMAIL = "contact@unlimiteddailies.com"
 TODAY = datetime.date.today().isoformat()
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
-V = "11"  # bump to bust asset cache
+V = "12"  # bump to bust asset cache
 INDEXNOW_KEY = "3753766b9ea89f1d1682ceed22f858eb"  # IndexNow key file served at /<key>.txt
 
-NAV = [("/sumbreak-unlimited/", "Sumbreak"), ("/queens-unlimited/", "Queens"), ("/tango-unlimited/", "Tango"), ("/zip-unlimited/", "Zip"), ("/mini-sudoku-unlimited/", "Mini Sudoku"), ("/patches-unlimited/", "Patches"), ("/pips-unlimited/", "Pips")]
+NAV = [("/sumbreak-unlimited/", "Sumbreak"), ("/queens-unlimited/", "Queens"), ("/tango-unlimited/", "Tango"), ("/zip-unlimited/", "Zip"), ("/mini-sudoku-unlimited/", "Mini Sudoku"), ("/patches-unlimited/", "Patches"), ("/pips-unlimited/", "Pips"), ("/nerdle-unlimited/", "Nerdle")]
 
 def head(title, desc, path, extra_schema=None, noindex=False):
     url = DOMAIN + path
@@ -62,8 +62,8 @@ def head(title, desc, path, extra_schema=None, noindex=False):
 
 FOOT = f"""</div></main>
 <footer class="site"><div class="wrap">
-<p><a href="/">Home</a><a href="/sumbreak-unlimited/">Sumbreak Unlimited</a><a href="/sumbreak-solver/">Sumbreak Solver</a><a href="/how-to-play-sumbreak/">How to Play Sumbreak</a><a href="/queens-unlimited/">Queens Unlimited</a><a href="/queens-solver/">Queens Solver</a><a href="/tango-unlimited/">Tango Unlimited</a><a href="/tango-solver/">Tango Solver</a><a href="/zip-unlimited/">Zip Unlimited</a><a href="/zip-solver/">Zip Solver</a><a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a><a href="/mini-sudoku-solver/">Mini Sudoku Solver</a><a href="/patches-unlimited/">Patches Unlimited</a><a href="/patches-solver/">Patches Solver</a><a href="/pips-unlimited/">Pips Unlimited</a><a href="/pips-solver/">Pips Solver</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></p>
-<p>© {datetime.date.today().year} {SITE}. Free, unofficial practice puzzles. Not affiliated with, endorsed by or connected to LinkedIn Corporation, Microsoft or The New York Times Company. "Sumbreak", "Queens", "Tango", "Zip", "Mini Sudoku", "Patches" and "Pips" are used only to describe puzzle styles.</p>
+<p><a href="/">Home</a><a href="/sumbreak-unlimited/">Sumbreak Unlimited</a><a href="/sumbreak-solver/">Sumbreak Solver</a><a href="/how-to-play-sumbreak/">How to Play Sumbreak</a><a href="/queens-unlimited/">Queens Unlimited</a><a href="/queens-solver/">Queens Solver</a><a href="/tango-unlimited/">Tango Unlimited</a><a href="/tango-solver/">Tango Solver</a><a href="/zip-unlimited/">Zip Unlimited</a><a href="/zip-solver/">Zip Solver</a><a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a><a href="/mini-sudoku-solver/">Mini Sudoku Solver</a><a href="/patches-unlimited/">Patches Unlimited</a><a href="/patches-solver/">Patches Solver</a><a href="/pips-unlimited/">Pips Unlimited</a><a href="/pips-solver/">Pips Solver</a><a href="/nerdle-unlimited/">Nerdle Unlimited</a><a href="/nerdle-solver/">Nerdle Solver</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></p>
+<p>© {datetime.date.today().year} {SITE}. Free, unofficial practice puzzles. Not affiliated with, endorsed by or connected to LinkedIn Corporation, Microsoft, The New York Times Company or the makers of Nerdle. "Sumbreak", "Queens", "Tango", "Zip", "Mini Sudoku", "Patches", "Pips" and "Nerdle" are used only to describe puzzle styles.</p>
 </div></footer>
 """
 
@@ -1447,6 +1447,174 @@ def build():
           "url": DOMAIN + "/pips-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}])
 
+    # ---------- Nerdle unlimited ----------
+    nfaqs = [
+        ("What is Nerdle Unlimited?", "Nerdle Unlimited is a free, unofficial practice version of the Nerdle-style maths guessing game. You have six tries to find a hidden equation such as 12+35=47. After every guess the squares change colour to show which numbers and signs are in the right place. Every equation here is made by our own generator, so you can keep playing instead of waiting for tomorrow."),
+        ("Is this the official Nerdle game?", "No. Unlimited Dailies is an independent website and is not connected to the makers of Nerdle. We only use the general idea of guessing an equation with colour feedback; every puzzle, the colours, the keyboard and all the text on this page are our own."),
+        ("What do the colours mean?", "Green means the number or sign is in exactly the right square. Orange means it is in the equation but in a different square. Grey means it is not in the equation – or, if you typed the same character more times than it appears, that this copy is one too many."),
+        ("What counts as a valid guess?", "Every guess must be a true equation that fills all the squares: digits and + − × ÷ on the left, one = sign, and a single whole number on the right. Numbers cannot start with a zero (05 is not allowed, 0 on its own is), there are no minus signs in front of numbers, and division has to come out as a whole number."),
+        ("Does × and ÷ come before + and −?", "Yes. The usual order of operations applies, so 3+4×2=11, not 14. If an equation looks wrong to you, check whether a multiplication or division should be worked out first."),
+        ("What is the difference between the levels?", "Easy equations are 6 squares long with one sign (like 9×7=63), Medium are 7 squares, and Hard and the Daily use the classic 8 squares with one or two signs. Expert is a long 10-square equation with up to three signs and three-digit numbers."),
+        ("Can I play Nerdle more than once a day?", "Yes. That is the point of this page: press New puzzle as often as you like and a fresh equation appears. There is also one free daily equation of our own that is the same for everyone and keeps a streak."),
+        ("How do I type × and ÷ on a keyboard?", "Use * or x for ×, and / or : for ÷. Enter checks your guess and Backspace deletes the last square. On a phone, use the keys under the board."),
+        ("What does the Hint button do?", "It reveals one square of the equation that you have not yet found in green. The character appears in small green type in your current row, so you still have to type it yourself. Hints are counted in the result you share."),
+        ("Is there a Nerdle solver?", "Yes. If you are stuck on any Nerdle-style puzzle, open our <a href=\"/nerdle-solver/\">Nerdle solver</a>, type the guesses you have made, tap in their colours and it lists every equation that still fits, plus the best next guess."),
+        ("How is this different from Sumbreak or Mini Sudoku?", "Nerdle is a deduction game: you learn about a hidden answer from colour clues. <a href=\"/sumbreak-unlimited/\">Sumbreak</a> is a number-merge puzzle and <a href=\"/mini-sudoku-unlimited/\">Mini Sudoku</a> a 6×6 logic grid – both show you the whole puzzle from the start. All three are free and unlimited here."),
+    ]
+    ngame_schema = {
+        "@context": "https://schema.org", "@type": ["VideoGame", "WebApplication"],
+        "name": "Nerdle Unlimited", "url": DOMAIN + "/nerdle-unlimited/",
+        "description": "Free unlimited Nerdle-style maths puzzles: guess the hidden equation in six tries with colour clues. 6, 7, 8 and 10-square equations and a daily puzzle.",
+        "applicationCategory": "GameApplication", "operatingSystem": "Any (web browser)",
+        "genre": ["Puzzle", "Math puzzle"], "gamePlatform": "Web browser", "playMode": "SinglePlayer",
+        "isAccessibleForFree": True, "inLanguage": "en",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "publisher": {"@type": "Organization", "name": SITE, "url": DOMAIN}
+    }
+    keys = "".join(f'<button type="button" data-k="{k}" aria-label="{a}">{t}</button>' for k, t, a in
+                   [(c, c, c) for c in "1234567890"] + [("+", "+", "plus"), ("-", "−", "minus"), ("*", "×", "times"), ("/", "÷", "divided by"), ("=", "=", "equals")])
+    ngame = f"""
+<div id="ngame" data-default="{{default}}">
+  <div class="levels" role="group" aria-label="Choose difficulty">
+    <button type="button" data-level-btn="daily">Daily</button>
+    <button type="button" data-level-btn="easy">Easy</button>
+    <button type="button" data-level-btn="medium">Medium</button>
+    <button type="button" data-level-btn="hard">Hard</button>
+    <button type="button" data-level-btn="expert">Expert</button>
+  </div>
+  <div class="meta"><span data-puzzle-title>Loading…</span><span>⏱ <span data-timer>0:00</span></span></div>
+  <div class="nboard" role="grid" aria-label="Your guesses"></div>
+  <p class="game-msg" aria-live="polite"></p>
+  <div class="nkeys" aria-label="Keyboard">{keys}<button type="button" class="wide" data-key="Backspace">⌫ Delete</button><button type="button" class="wide" data-key="Enter">Enter</button></div>
+  <div class="ctrl">
+    <button type="button" data-action="restart">Restart</button>
+    <button type="button" data-action="hint">💡 Hint</button>
+    <button type="button" data-action="new">New puzzle →</button>
+  </div>
+  <p class="stats" data-stats></p>
+</div>
+<div class="modal" id="win-modal" hidden role="dialog" aria-modal="true" aria-labelledby="win-title">
+  <div class="card">
+    <h2 id="win-title" style="margin-top:0">🧮 Equation found!</h2>
+    <p data-win-text></p>
+    <a class="btn primary" data-next href="#" style="text-decoration:none;display:inline-block">Next puzzle</a>
+    <button type="button" class="btn" data-share>Share result</button>
+    <button type="button" class="btn" data-close>Close</button>
+    <p class="more-games">Try another game: <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a> – merge numbers to one tile – <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a> or <a href="/pips-unlimited/">Pips Unlimited</a>.</p>
+  </div>
+</div>
+"""
+    body = f"""
+<h1>Nerdle Unlimited – Play Free Nerdle Maths Puzzles With No Daily Limit</h1>
+<p class="lead">Find the hidden equation in six guesses. Every guess must be a true sum; the colours tell you which numbers and signs are right. Unlimited equations, four lengths, a free daily puzzle – no login.</p>
+{ngame.format(default="hard")}
+<div class="ad-slot"></div>
+
+<h2>How to play Nerdle</h2>
+<ol>
+<li><strong>Type a true equation.</strong> Fill every square with digits, signs (+ − × ÷) and one = sign, for example <strong>12+35=47</strong>. The right side must be a single number, and the equation has to be correct.</li>
+<li><strong>Press Enter and read the colours.</strong> <span style="color:#16866b;font-weight:700">Green</span>: right character, right square. <span style="color:#d9822b;font-weight:700">Orange</span>: the character is in the answer, but somewhere else. Grey: it is not in the answer (or not that many times).</li>
+<li><strong>Use what you learned.</strong> Keep greens where they are, move oranges to new squares and avoid greys. Each new equation narrows the answer down.</li>
+<li><strong>Find it within six tries.</strong> When every square turns green you win. Run out of guesses and the answer is shown, so you can learn from it and try a new one straight away.</li>
+</ol>
+<p>Stuck on a board – perhaps today's official one? Type your guesses and colours into the <a href="/nerdle-solver/">Nerdle solver</a> and it lists every equation that still fits.</p>
+
+<h2>Why play unlimited Nerdle?</h2>
+<p>One equation a day is a nice ritual, but it is not much practice. Good Nerdle players are not better at arithmetic; they are better at choosing the first guess, reading a mix of orange and grey, and spotting where the = sign has to go. Those habits only come from repetition. Here you can play ten equations in a row, switch to the short 6-square Easy board to warm up, or try a 10-square Expert equation with three signs when the classic size feels too easy.</p>
+
+<h2>Features</h2>
+<ul>
+<li><strong>Unlimited equations</strong> at four lengths – Easy 6, Medium 7, Hard 8 and Expert 10 squares – each with a puzzle number you can share.</li>
+<li><strong>Daily Nerdle-style puzzle</strong> – one 8-square equation for everyone each day, with a streak counter.</li>
+<li><strong>Clear error messages</strong>: if a guess is not a valid equation, you are told why (and what the left side really equals).</li>
+<li><strong>Hint</strong> that reveals one square you have not found yet, without filling it in for you.</li>
+<li><strong>Coloured keyboard</strong> that remembers what you have learned about every digit and sign.</li>
+<li><strong>Share button</strong> with an emoji grid of your guesses – no spoilers – plus a timer, best times and solve rate per level.</li>
+</ul>
+
+<h2>Nerdle strategy: how to find the equation in three or four guesses</h2>
+<h3>1. Start with many different characters</h3>
+<p>A first guess with eight different characters tests eight things at once. Equations such as 48-29=19 repeat a digit and waste a square; something like 57-48=9 on a 7-square board or 9×8-7=65 on 8 squares tests more. Using two different signs in the first guess also tells you early whether the answer has a × or ÷.</p>
+<h3>2. Find the = sign first</h3>
+<p>On an 8-square board the = sign is almost always in square 6 or 7, because the answer has one or two digits. If your = turns green, you know how long the result is; if it turns orange, move it one square. Knowing the length of the result removes most possible equations.</p>
+<h3>3. Let the result do the arithmetic</h3>
+<p>Once you know the last two squares, work backwards. If the answer ends in =72, ask which small sums or products make 72 and still use the digits you know are in the equation. A short list of candidates is easier than guessing from the front.</p>
+<h3>4. Remember grey can mean "no more copies"</h3>
+<p>If you guess 11+22=33 and the first 1 is orange while the second 1 is grey, the answer has exactly one 1. Grey on a repeated character limits how many times it appears; it does not always mean the character is missing.</p>
+<h3>5. Mind the order of operations</h3>
+<p>× and ÷ are worked out before + and −. 3+4×5 is 23, not 35. Many "this should be right" mistakes come from reading the equation left to right.</p>
+
+<h2>Worked example</h2>
+<p>Say the hidden equation is 8 squares long. You start with <strong>12+35=47</strong>. The 2 turns green, the 5, = , 4 and 7 turn orange, and 1, + and 3 are grey. So square 2 is a 2, there is no + and no 1 or 3, and the = sits somewhere else – most likely square 7, which would make the result a single digit. Next you try <strong>9×8−1=71</strong>: the − and = are orange, the 8 and 7 are orange, the rest grey. Now you know the answer has a − but no ×, so it probably uses ÷ with a 7, 8, 4 and 5 left to place. Putting 2 in square 2 and = in square 7 leaves very few options: <strong>72÷8−4=5</strong> or <strong>72÷8−5=4</strong>. One more guess settles it. That is the kind of reasoning the <a href="/nerdle-solver/">solver</a> also shows you.</p>
+
+<h2>Nerdle daily archive</h2>
+<p>Every daily equation we have published stays here. Archive puzzles count towards your stats; only today's puzzle extends your streak.</p>
+{game_archive(datetime.date(2026, 12, 1), "/nerdle-unlimited/")}
+
+<h2>Frequently asked questions</h2>
+{faq_html(nfaqs)}
+<p class="disclaimer">Unlimited Dailies is an independent website. It is not affiliated with, sponsored by or endorsed by Nerdle or its makers. "Nerdle" is used only to describe the puzzle style. Every equation on this page is created by our own code.</p>
+"""
+    page("/nerdle-unlimited/", "Nerdle Unlimited – Free Nerdle Maths Puzzles, No Limit",
+         "Play Nerdle unlimited for free: guess the hidden equation in six tries using colour clues. Easy to Expert lengths, a daily puzzle, hints, no sign-up.",
+         body, f'<script src="/assets/nerdle-core.js?v={V}"></script>\n<script src="/assets/nerdle.js?v={V}"></script>', [ngame_schema, faq_schema(nfaqs)])
+
+    # ---------- Nerdle solver ----------
+    nsfaqs = [
+        ("How do I get help with today's Nerdle?", "Choose the length of your puzzle (8 squares for the classic game), type the first equation you guessed and press Add guess. Tap each square until it has the same colour as in your game – grey, orange or green – and press Find the answer. Add your other guesses the same way to narrow it down."),
+        ("What does \"best next guess\" mean?", "Out of all the equations that still fit, the solver picks the one that would split the rest into the smallest groups, whatever colours come back. Playing it usually leaves only a handful of possibilities."),
+        ("Why does the solver say no equation fits?", "Usually one square has the wrong colour, or the guess was typed differently from the one in your game. Check each row; a single orange that should be grey is enough to rule everything out."),
+        ("Which equations does the solver know?", "Every equation that follows the standard rules: digits and + − × ÷ on the left, one = sign, a single whole number on the right, no leading zeros, no minus sign in front of a number and only whole-number division. It builds that list itself in your browser; nothing is downloaded from another site."),
+        ("Which lengths are supported?", "6, 7 and 8 squares – the short mini format, the 7-square format and the classic 8-square format."),
+        ("Is my game sent anywhere?", "No. The solver runs completely in your browser. The guesses you type are not uploaded or stored."),
+    ]
+    body = """
+<h1>Nerdle Solver – Find Today's Nerdle Answer From Your Clues</h1>
+<p class="lead">Stuck on a Nerdle puzzle? Type the guesses you made, tap in their colours and see every equation that still fits – plus the smartest next guess.</p>
+<form id="nsolver" class="card" autocomplete="off" style="--nl:8">
+  <label>Length:
+    <select name="len"><option value="6">6 squares (mini)</option><option value="7">7 squares</option><option value="8" selected>8 squares (classic)</option></select>
+  </label>
+  <p><label>Your guess: <input name="guess" inputmode="text" maxlength="12" placeholder="e.g. 12+35=47" style="font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;width:12em;background:var(--card);color:var(--ink)"></label>
+  <button class="btn" type="submit">Add guess</button></p>
+  <div class="nsrows"></div>
+  <p style="font-size:.9rem;color:var(--muted)">Tap a square to change its colour: grey → orange → green. Use * or x for ×, / for ÷.</p>
+  <button class="btn primary" type="button" data-solve>Find the answer</button>
+  <button class="btn" type="button" data-example>Load example</button>
+  <button class="btn" type="button" data-clear>Clear</button>
+</form>
+<div id="nsolver-out" aria-live="polite"></div>
+<div class="ad-slot"></div>
+
+<h2>Stuck on today's Nerdle? Three steps to the answer</h2>
+<ol>
+<li><strong>Pick the length.</strong> The classic daily Nerdle has 8 squares, which is already selected. Choose 6 for the mini format or 7 for a 7-square game.</li>
+<li><strong>Enter your guesses.</strong> Type the first equation you played and press Add guess. Tap each square until its colour matches your game, then add your next guess the same way.</li>
+<li><strong>Press Find the answer.</strong> You see how many equations are still possible, the best guess to play next and a list of the candidates. When only one is left, the solver shows it as the answer.</li>
+</ol>
+
+<h2>How the Nerdle solver works</h2>
+<p>There are only so many true equations of a given length. For 8 squares the solver writes out every one of them – a little over 65,000 under the standard rules – in a background thread so the page stays responsive. Then it replays each of your guesses against every candidate: if the candidate had been the answer, would your guess have produced exactly the colours you entered? Candidates that would have produced different colours are thrown away.</p>
+<p>What is left is the list of possible answers. To suggest a next guess, the solver tries candidates one by one and groups the rest by the colours each would show. The guess whose groups are smallest on average is the most informative one to play. In our tests this finds the 8-square answer in about three guesses on average.</p>
+<p>The colour rules follow the usual convention: green squares are matched first, and a repeated character only gets as many orange squares as there are unmatched copies of it in the answer. That is why a second copy of a digit can be grey even when the first one is orange.</p>
+
+<h2>Worked example</h2>
+<p>Press <em>Load example</em> to see two guesses from a real game. After <strong>12+35=47</strong> (2 green; 5, =, 4 and 7 orange) and <strong>9×8−1=71</strong> (−, =, 8 and 7 orange), only two equations remain: 72÷8−4=5 and 72÷8−5=4. The solver suggests one of them; if it is not right, the other one is.</p>
+
+<h2>Solve it yourself next time</h2>
+<p>Three habits make the solver unnecessary most days: start with eight different characters, pin down the = sign early so you know how long the result is, and work backwards from the result once you have it. Practise them on fresh equations in <a href="/nerdle-unlimited/">Nerdle Unlimited</a> – as many as you like, at four different lengths.</p>
+
+<h2>FAQ</h2>
+""" + faq_html(nsfaqs) + """
+<p class="disclaimer">Unofficial tool. Not affiliated with Nerdle or its makers. The solver runs entirely in your browser; your guesses are not sent anywhere.</p>
+"""
+    page("/nerdle-solver/", "Nerdle Solver – Today's Nerdle Answer From Your Clues",
+         "Free Nerdle solver: enter your guesses and their green, orange and grey colours to see every equation that still fits and the best next guess.",
+         body, f'<script src="/assets/nerdle-core.js?v={V}"></script>\n<script src="/assets/nerdle-solver.js?v={V}"></script>',
+         [faq_schema(nsfaqs), {"@context": "https://schema.org", "@type": "WebApplication", "name": "Nerdle Solver",
+          "url": DOMAIN + "/nerdle-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}])
+
     # ---------- Home ----------
     launch = datetime.date(2026, 11, 21)
     today_n = (datetime.date.today() - launch).days + 1
@@ -1477,6 +1645,8 @@ def build():
   <a class="card" href="/patches-solver/"><strong>Patches Solver</strong><small>Tap in your clues and reveal the answer one rectangle at a time.</small></a>
   <a class="card" href="/pips-unlimited/"><strong>Pips Unlimited <span class="tag">New</span></strong><small>Lay every domino so each region meets its total, &lt;, &gt;, = or ≠ condition. 5 to 12 dominoes & a daily.</small></a>
   <a class="card" href="/pips-solver/"><strong>Pips Solver</strong><small>Tap in your board, regions and dominoes and reveal the answer one domino at a time.</small></a>
+  <a class="card" href="/nerdle-unlimited/"><strong>Nerdle Unlimited <span class="tag">New</span></strong><small>Guess the hidden equation in six tries with colour clues. 6 to 10 squares & a daily.</small></a>
+  <a class="card" href="/nerdle-solver/"><strong>Nerdle Solver</strong><small>Enter your guesses and colours to see every equation that still fits.</small></a>
   <a class="card" href="/how-to-play-sumbreak/"><strong>How to Play Sumbreak</strong><small>Rules, dead spots and strategy tips.</small></a>
 </div>
 <h2>Today's free puzzle</h2>
@@ -1489,7 +1659,7 @@ def build():
 <li><strong>Always solvable</strong> puzzles, with hints and undo.</li>
 <li><strong>Fast and private</strong> – everything runs in your browser.</li>
 </ul>
-<p>Right now you can play <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, the newest daily number-merge puzzle, <a href="/queens-unlimited/">Queens Unlimited</a>, the colour-region logic puzzle with one queen per row, column and region, <a href="/tango-unlimited/">Tango Unlimited</a>, the sun-and-moon balance grid, <a href="/zip-unlimited/">Zip Unlimited</a>, the one-line path puzzle, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, the 6×6 number grid, <a href="/patches-unlimited/">Patches Unlimited</a>, the rectangle-splitting puzzle, and <a href="/pips-unlimited/">Pips Unlimited</a>, the domino logic puzzle – each with its own step-by-step solver. More puzzle styles are on the way.</p>
+<p>Right now you can play <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, the newest daily number-merge puzzle, <a href="/queens-unlimited/">Queens Unlimited</a>, the colour-region logic puzzle with one queen per row, column and region, <a href="/tango-unlimited/">Tango Unlimited</a>, the sun-and-moon balance grid, <a href="/zip-unlimited/">Zip Unlimited</a>, the one-line path puzzle, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, the 6×6 number grid, <a href="/patches-unlimited/">Patches Unlimited</a>, the rectangle-splitting puzzle, <a href="/pips-unlimited/">Pips Unlimited</a>, the domino logic puzzle, and <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, the equation-guessing maths game – each with its own solver. More puzzle styles are on the way.</p>
 <h2 id="archive">Daily puzzle archive</h2>
 <p>Missed a day? Every daily puzzle we have published stays here. Pick a number to replay it – the ones you have solved on this device are ticked. Only today's puzzle counts towards your streak.</p>
 <ul class="archive" data-archive>{archive_html}</ul>
@@ -1508,7 +1678,7 @@ def build():
     # ---------- About / Contact / Privacy / Terms ----------
     page("/about/", "About Unlimited Dailies", "About Unlimited Dailies: free unlimited practice versions of popular daily puzzle games.", f"""
 <h1>About Unlimited Dailies</h1>
-<p>Unlimited Dailies is a small independent website that makes free, unlimited practice versions of popular daily puzzle styles. Our games are <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, a number-merge logic puzzle with a <a href="/sumbreak-solver/">solver</a> and a <a href="/how-to-play-sumbreak/">strategy guide</a>, <a href="/queens-unlimited/">Queens Unlimited</a>, a colour-region queen-placement puzzle with its own <a href="/queens-solver/">Queens solver</a>, <a href="/tango-unlimited/">Tango Unlimited</a>, a sun-and-moon binary grid with a <a href="/tango-solver/">Tango solver</a>, <a href="/zip-unlimited/">Zip Unlimited</a>, a numbered path puzzle with a <a href="/zip-solver/">Zip solver</a>, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, a 6×6 sudoku with a <a href="/mini-sudoku-solver/">Mini Sudoku solver</a>, <a href="/patches-unlimited/">Patches Unlimited</a>, a rectangle-splitting puzzle with a <a href="/patches-solver/">Patches solver</a>, and <a href="/pips-unlimited/">Pips Unlimited</a>, a domino logic puzzle with a <a href="/pips-solver/">Pips solver</a>.</p>
+<p>Unlimited Dailies is a small independent website that makes free, unlimited practice versions of popular daily puzzle styles. Our games are <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, a number-merge logic puzzle with a <a href="/sumbreak-solver/">solver</a> and a <a href="/how-to-play-sumbreak/">strategy guide</a>, <a href="/queens-unlimited/">Queens Unlimited</a>, a colour-region queen-placement puzzle with its own <a href="/queens-solver/">Queens solver</a>, <a href="/tango-unlimited/">Tango Unlimited</a>, a sun-and-moon binary grid with a <a href="/tango-solver/">Tango solver</a>, <a href="/zip-unlimited/">Zip Unlimited</a>, a numbered path puzzle with a <a href="/zip-solver/">Zip solver</a>, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, a 6×6 sudoku with a <a href="/mini-sudoku-solver/">Mini Sudoku solver</a>, <a href="/patches-unlimited/">Patches Unlimited</a>, a rectangle-splitting puzzle with a <a href="/patches-solver/">Patches solver</a>, <a href="/pips-unlimited/">Pips Unlimited</a>, a domino logic puzzle with a <a href="/pips-solver/">Pips solver</a>, and <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, an equation-guessing maths game with a <a href="/nerdle-solver/">Nerdle solver</a>.</p>
 <p>All puzzles are created by our own generator, and every board is checked to be solvable. The site is free to use and is supported by advertising.</p>
 <p>We are not affiliated with LinkedIn, Microsoft, The New York Times or any other game publisher. Game names are used only to describe the style of puzzle.</p>
 <p>Questions or ideas for the next game? <a href="/contact/">Contact us</a>.</p>
@@ -1555,6 +1725,7 @@ def build():
             ("/mini-sudoku-unlimited/", "1.0"), ("/mini-sudoku-solver/", "0.9"),
             ("/patches-unlimited/", "1.0"), ("/patches-solver/", "0.9"),
             ("/pips-unlimited/", "1.0"), ("/pips-solver/", "0.9"),
+            ("/nerdle-unlimited/", "1.0"), ("/nerdle-solver/", "0.9"),
             ("/about/", "0.3"), ("/contact/", "0.3"), ("/privacy-policy/", "0.2"), ("/terms/", "0.2")]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{DOMAIN}{u}</loc><lastmod>{TODAY}</lastmod><priority>{p}</priority></url>\n" for u, p in urls)

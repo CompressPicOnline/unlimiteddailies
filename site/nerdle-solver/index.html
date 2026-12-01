@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  function gtag(){dataLayer.push(arguments);}
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-52WF64FM"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nerdle Solver – Today's Nerdle Answer From Your Clues</title>
+<meta name="description" content="Free Nerdle solver: enter your guesses and their green, orange and grey colours to see every equation that still fits and the best next guess.">
+<link rel="canonical" href="https://unlimiteddailies.com/nerdle-solver/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Unlimited Dailies">
+<meta property="og:title" content="Nerdle Solver – Today's Nerdle Answer From Your Clues">
+<meta property="og:description" content="Free Nerdle solver: enter your guesses and their green, orange and grey colours to see every equation that still fits and the best next guess.">
+<meta property="og:url" content="https://unlimiteddailies.com/nerdle-solver/">
+<meta property="og:image" content="https://unlimiteddailies.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2f6fed">
+<meta name="monetag" content="c643b64e9fb0e1e28f59dc44caa0c5cc">
+<meta name="msvalidate.01" content="DCD9377743936F2F6B4B5754198E0DD4">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css?v=12">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "name": "Nerdle Solver breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Unlimited Dailies", "item": "https://unlimiteddailies.com/"}, {"@type": "ListItem", "position": 2, "name": "Nerdle Solver", "item": "https://unlimiteddailies.com/nerdle-solver/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I get help with today's Nerdle?", "acceptedAnswer": {"@type": "Answer", "text": "Choose the length of your puzzle (8 squares for the classic game), type the first equation you guessed and press Add guess. Tap each square until it has the same colour as in your game – grey, orange or green – and press Find the answer. Add your other guesses the same way to narrow it down."}}, {"@type": "Question", "name": "What does \"best next guess\" mean?", "acceptedAnswer": {"@type": "Answer", "text": "Out of all the equations that still fit, the solver picks the one that would split the rest into the smallest groups, whatever colours come back. Playing it usually leaves only a handful of possibilities."}}, {"@type": "Question", "name": "Why does the solver say no equation fits?", "acceptedAnswer": {"@type": "Answer", "text": "Usually one square has the wrong colour, or the guess was typed differently from the one in your game. Check each row; a single orange that should be grey is enough to rule everything out."}}, {"@type": "Question", "name": "Which equations does the solver know?", "acceptedAnswer": {"@type": "Answer", "text": "Every equation that follows the standard rules: digits and + − × ÷ on the left, one = sign, a single whole number on the right, no leading zeros, no minus sign in front of a number and only whole-number division. It builds that list itself in your browser; nothing is downloaded from another site."}}, {"@type": "Question", "name": "Which lengths are supported?", "acceptedAnswer": {"@type": "Answer", "text": "6, 7 and 8 squares – the short mini format, the 7-square format and the classic 8-square format."}}, {"@type": "Question", "name": "Is my game sent anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The solver runs completely in your browser. The guesses you type are not uploaded or stored."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Nerdle Solver", "url": "https://unlimiteddailies.com/nerdle-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><span>∞</span> Unlimited Dailies</a>
+<nav class="top"><a href="/sumbreak-unlimited/">Sumbreak</a><a href="/queens-unlimited/">Queens</a><a href="/tango-unlimited/">Tango</a><a href="/zip-unlimited/">Zip</a><a href="/mini-sudoku-unlimited/">Mini Sudoku</a><a href="/patches-unlimited/">Patches</a><a href="/pips-unlimited/">Pips</a><a href="/nerdle-unlimited/">Nerdle</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>Nerdle Solver – Find Today's Nerdle Answer From Your Clues</h1>
+<p class="lead">Stuck on a Nerdle puzzle? Type the guesses you made, tap in their colours and see every equation that still fits – plus the smartest next guess.</p>
+<form id="nsolver" class="card" autocomplete="off" style="--nl:8">
+  <label>Length:
+    <select name="len"><option value="6">6 squares (mini)</option><option value="7">7 squares</option><option value="8" selected>8 squares (classic)</option></select>
+  </label>
+  <p><label>Your guess: <input name="guess" inputmode="text" maxlength="12" placeholder="e.g. 12+35=47" style="font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;width:12em;background:var(--card);color:var(--ink)"></label>
+  <button class="btn" type="submit">Add guess</button></p>
+  <div class="nsrows"></div>
+  <p style="font-size:.9rem;color:var(--muted)">Tap a square to change its colour: grey → orange → green. Use * or x for ×, / for ÷.</p>
+  <button class="btn primary" type="button" data-solve>Find the answer</button>
+  <button class="btn" type="button" data-example>Load example</button>
+  <button class="btn" type="button" data-clear>Clear</button>
+</form>
+<div id="nsolver-out" aria-live="polite"></div>
+<div class="ad-slot"></div>
+
+<h2>Stuck on today's Nerdle? Three steps to the answer</h2>
+<ol>
+<li><strong>Pick the length.</strong> The classic daily Nerdle has 8 squares, which is already selected. Choose 6 for the mini format or 7 for a 7-square game.</li>
+<li><strong>Enter your guesses.</strong> Type the first equation you played and press Add guess. Tap each square until its colour matches your game, then add your next guess the same way.</li>
+<li><strong>Press Find the answer.</strong> You see how many equations are still possible, the best guess to play next and a list of the candidates. When only one is left, the solver shows it as the answer.</li>
+</ol>
+
+<h2>How the Nerdle solver works</h2>
+<p>There are only so many true equations of a given length. For 8 squares the solver writes out every one of them – a little over 65,000 under the standard rules – in a background thread so the page stays responsive. Then it replays each of your guesses against every candidate: if the candidate had been the answer, would your guess have produced exactly the colours you entered? Candidates that would have produced different colours are thrown away.</p>
+<p>What is left is the list of possible answers. To suggest a next guess, the solver tries candidates one by one and groups the rest by the colours each would show. The guess whose groups are smallest on average is the most informative one to play. In our tests this finds the 8-square answer in about three guesses on average.</p>
+<p>The colour rules follow the usual convention: green squares are matched first, and a repeated character only gets as many orange squares as there are unmatched copies of it in the answer. That is why a second copy of a digit can be grey even when the first one is orange.</p>
+
+<h2>Worked example</h2>
+<p>Press <em>Load example</em> to see two guesses from a real game. After <strong>12+35=47</strong> (2 green; 5, =, 4 and 7 orange) and <strong>9×8−1=71</strong> (−, =, 8 and 7 orange), only two equations remain: 72÷8−4=5 and 72÷8−5=4. The solver suggests one of them; if it is not right, the other one is.</p>
+
+<h2>Solve it yourself next time</h2>
+<p>Three habits make the solver unnecessary most days: start with eight different characters, pin down the = sign early so you know how long the result is, and work backwards from the result once you have it. Practise them on fresh equations in <a href="/nerdle-unlimited/">Nerdle Unlimited</a> – as many as you like, at four different lengths.</p>
+
+<h2>FAQ</h2>
+<div class="faq"><details><summary>How do I get help with today's Nerdle?</summary><p>Choose the length of your puzzle (8 squares for the classic game), type the first equation you guessed and press Add guess. Tap each square until it has the same colour as in your game – grey, orange or green – and press Find the answer. Add your other guesses the same way to narrow it down.</p></details><details><summary>What does "best next guess" mean?</summary><p>Out of all the equations that still fit, the solver picks the one that would split the rest into the smallest groups, whatever colours come back. Playing it usually leaves only a handful of possibilities.</p></details><details><summary>Why does the solver say no equation fits?</summary><p>Usually one square has the wrong colour, or the guess was typed differently from the one in your game. Check each row; a single orange that should be grey is enough to rule everything out.</p></details><details><summary>Which equations does the solver know?</summary><p>Every equation that follows the standard rules: digits and + − × ÷ on the left, one = sign, a single whole number on the right, no leading zeros, no minus sign in front of a number and only whole-number division. It builds that list itself in your browser; nothing is downloaded from another site.</p></details><details><summary>Which lengths are supported?</summary><p>6, 7 and 8 squares – the short mini format, the 7-square format and the classic 8-square format.</p></details><details><summary>Is my game sent anywhere?</summary><p>No. The solver runs completely in your browser. The guesses you type are not uploaded or stored.</p></details></div>
+<p class="disclaimer">Unofficial tool. Not affiliated with Nerdle or its makers. The solver runs entirely in your browser; your guesses are not sent anywhere.</p>
+</div></main>
+<footer class="site"><div class="wrap">
+<p><a href="/">Home</a><a href="/sumbreak-unlimited/">Sumbreak Unlimited</a><a href="/sumbreak-solver/">Sumbreak Solver</a><a href="/how-to-play-sumbreak/">How to Play Sumbreak</a><a href="/queens-unlimited/">Queens Unlimited</a><a href="/queens-solver/">Queens Solver</a><a href="/tango-unlimited/">Tango Unlimited</a><a href="/tango-solver/">Tango Solver</a><a href="/zip-unlimited/">Zip Unlimited</a><a href="/zip-solver/">Zip Solver</a><a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a><a href="/mini-sudoku-solver/">Mini Sudoku Solver</a><a href="/patches-unlimited/">Patches Unlimited</a><a href="/patches-solver/">Patches Solver</a><a href="/pips-unlimited/">Pips Unlimited</a><a href="/pips-solver/">Pips Solver</a><a href="/nerdle-unlimited/">Nerdle Unlimited</a><a href="/nerdle-solver/">Nerdle Solver</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></p>
+<p>© 2026 Unlimited Dailies. Free, unofficial practice puzzles. Not affiliated with, endorsed by or connected to LinkedIn Corporation, Microsoft, The New York Times Company or the makers of Nerdle. "Sumbreak", "Queens", "Tango", "Zip", "Mini Sudoku", "Patches", "Pips" and "Nerdle" are used only to describe puzzle styles.</p>
+</div></footer>
+<script src="/assets/nerdle-core.js?v=12"></script>
+<script src="/assets/nerdle-solver.js?v=12"></script><script>
+/* Monetag vignette: loaded a few seconds after the page opens so the first view is never blocked.
+   Vignette ads only appear when the visitor follows a link (e.g. "Next puzzle" after a win),
+   never in the middle of a game. */
+(function(){var load=function(){var s=document.createElement('script');s.dataset.zone='12312406';s.src='https://n6wxm.com/vignette.min.js';s.async=true;document.body.appendChild(s);};
+if(document.readyState==='complete')setTimeout(load,4000);else window.addEventListener('load',function(){setTimeout(load,4000);});})();
+</script>
+</body>
+</html>
