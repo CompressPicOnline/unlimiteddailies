@@ -1301,6 +1301,8 @@ def build():
         ("Is there a Pips solver?", "Yes. If you are stuck on any board, open our Pips solver, tap in the board shape and its regions, type the dominoes and reveal the answer one domino at a time."),
         ("Is my progress saved if I close the page?", "Yes. The dominoes you have placed, your hints and your time are saved in this browser as you play, so you can come back to the same board and carry on. Restart clears it."),
         ("Can I play Pips more than once a day?", "Yes. Our daily board is one shared puzzle per day, but the Easy, Medium, Hard and Expert levels never run out – every New puzzle press gives a fresh board, and each one has a number you can share."),
+        ("Can I play old Pips puzzles?", "Yes. Every daily board we have published since Pips Unlimited started is listed in the daily archive on this page. Tap any number to replay it as often as you like – archive boards count towards your solved total, while only today's board extends your streak. These are our own boards, not the official New York Times archive."),
+        ("Are there other games like Pips?", "If you like placing pieces to meet conditions, try <a href=\"/patches-unlimited/\">Patches Unlimited</a>, where you split a grid into rectangles that match each clue, or <a href=\"/mini-sudoku-unlimited/\">Mini Sudoku Unlimited</a> for a pure number grid. For a maths puzzle with a different twist, <a href=\"/nerdle-unlimited/\">Nerdle Unlimited</a> asks you to find a hidden equation from colour clues."),
     ]
     dgame_schema = {
         "@context": "https://schema.org", "@type": ["VideoGame", "WebApplication"],

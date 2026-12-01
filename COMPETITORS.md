@@ -1,6 +1,27 @@
 # Competitors
 
-Updated: 2026-11-28 (Asia/Karachi). Facts summarised from their public pages; nothing copied.
+Updated: 2026-12-01 (Asia/Karachi). Facts summarised from their public pages; nothing copied.
+
+## 2026-12-01 check (main run, Tuesday)
+
+Search Console (data to 29 Nov): daily impressions 26/28/44/52/40/56 (24–29 Nov), clicks 0/1/2/0/0/2; 29 Nov avg pos 20.6 (more pages, more long-tail impressions at lower positions).
+| Keyword | Our pos (GSC 28d) | last check (28 Nov) | Non-official sites above us (WebSearch, not Google) | Likely reasons |
+|---|---|---|---|---|
+| sumbreak unlimited | 10.8 (/sumbreak-unlimited/, 31 impr), 14.6 (home, 14) | 10.4 | engine shows no Sumbreak sites today; known list stands | exact-match domains, older |
+| sumbreak (head) | 13.6 (how-to, 38 impr) | 14.5 | – | official LinkedIn + news first |
+| tango unlimited | 39.3 (7 impr) | 37.5 | 8tango.com, tango-unlimited.com, tango-game.pages.dev | exact-match domains; tango-unlimited.com has a 2,400-word how-to page |
+| queens unlimited | 43 (2) / queens game unlimited 19 (1) | 43 / 19 | queensultimate.com blog, wordle.global/en/queens/unlimited, playqueensgame.com | older domains, blog content |
+| pips unlimited | 33.5 (2 impr) | new | beebom/nerdschalk listicles, pipspuzzle.com (guide + game), alternativeto PlayPips | news authority; pipspuzzle long guide |
+| zip unlimited | 43 (2) | – | (not rechecked; no impressions change) | – |
+
+New sites analysed today:
+- **pipspuzzle.com/blog/nyt-pips-game-guide-2025** – "Pips Game: Everything You Need to Know in 2025"; ~1,800 words, H2s on rules/where to play/strategy tiers/mistakes/FAQ; 6 FAQ (free?, what does pips mean, get better, **old puzzles?**, hardest, **games like Pips?**); game on same domain with Easy/Medium/Hard, daily, archive. Lacks hints, undo, stats, share, solver, NYT disclaimer; stale ("2025").
+- **tango-unlimited.com/how-to-play** – "How to Play Tango: 4 Rules, 2-Minute Guide + Strategy"; ~2,400 words, step-by-step example, 8 techniques, mistakes, 4 FAQ; game has 4 levels, daily + archive, hint, undo, timer, share link, Discord. Lacks stats/streaks, solver with reasons, printable.
+
+Gap list 2026-12-01:
+- (a) they have, we lacked: Pips FAQ "old puzzles?" and "games like Pips?" (pipspuzzle) → **added today** to /pips-unlimited/ (+ FAQPage JSON-LD). tango-unlimited.com has a separate long how-to-play page – ours lives on the game page; a /how-to-play-tango/ page only if Search Console shows demand (Thursday 4B).
+- (b) we are better: explained hints + solvers with reasons for every game, stats/streaks, share grid, archive for every daily, 8 games on one site (new today: Nerdle Unlimited + Nerdle Solver).
+- (c) nobody does well: Nerdle-style solver that lists every fitting equation + best next guess in the browser (added today).
 
 ## 2026-11-28 check (main run)
 
