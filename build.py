@@ -7,10 +7,10 @@ SITE = "Unlimited Dailies"
 EMAIL = "contact@unlimiteddailies.com"
 TODAY = datetime.date.today().isoformat()
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
-V = "12"  # bump to bust asset cache
+V = "13"  # bump to bust asset cache
 INDEXNOW_KEY = "3753766b9ea89f1d1682ceed22f858eb"  # IndexNow key file served at /<key>.txt
 
-NAV = [("/sumbreak-unlimited/", "Sumbreak"), ("/queens-unlimited/", "Queens"), ("/tango-unlimited/", "Tango"), ("/zip-unlimited/", "Zip"), ("/mini-sudoku-unlimited/", "Mini Sudoku"), ("/patches-unlimited/", "Patches"), ("/pips-unlimited/", "Pips"), ("/nerdle-unlimited/", "Nerdle")]
+NAV = [("/sumbreak-unlimited/", "Sumbreak"), ("/queens-unlimited/", "Queens"), ("/tango-unlimited/", "Tango"), ("/zip-unlimited/", "Zip"), ("/mini-sudoku-unlimited/", "Mini Sudoku"), ("/patches-unlimited/", "Patches"), ("/pips-unlimited/", "Pips"), ("/nerdle-unlimited/", "Nerdle"), ("/mathler-unlimited/", "Mathler")]
 
 def head(title, desc, path, extra_schema=None, noindex=False):
     url = DOMAIN + path
@@ -62,8 +62,8 @@ def head(title, desc, path, extra_schema=None, noindex=False):
 
 FOOT = f"""</div></main>
 <footer class="site"><div class="wrap">
-<p><a href="/">Home</a><a href="/sumbreak-unlimited/">Sumbreak Unlimited</a><a href="/sumbreak-solver/">Sumbreak Solver</a><a href="/how-to-play-sumbreak/">How to Play Sumbreak</a><a href="/queens-unlimited/">Queens Unlimited</a><a href="/queens-solver/">Queens Solver</a><a href="/tango-unlimited/">Tango Unlimited</a><a href="/tango-solver/">Tango Solver</a><a href="/zip-unlimited/">Zip Unlimited</a><a href="/zip-solver/">Zip Solver</a><a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a><a href="/mini-sudoku-solver/">Mini Sudoku Solver</a><a href="/patches-unlimited/">Patches Unlimited</a><a href="/patches-solver/">Patches Solver</a><a href="/pips-unlimited/">Pips Unlimited</a><a href="/pips-solver/">Pips Solver</a><a href="/nerdle-unlimited/">Nerdle Unlimited</a><a href="/nerdle-solver/">Nerdle Solver</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></p>
-<p>© {datetime.date.today().year} {SITE}. Free, unofficial practice puzzles. Not affiliated with, endorsed by or connected to LinkedIn Corporation, Microsoft, The New York Times Company or the makers of Nerdle. "Sumbreak", "Queens", "Tango", "Zip", "Mini Sudoku", "Patches", "Pips" and "Nerdle" are used only to describe puzzle styles.</p>
+<p><a href="/">Home</a><a href="/sumbreak-unlimited/">Sumbreak Unlimited</a><a href="/sumbreak-solver/">Sumbreak Solver</a><a href="/how-to-play-sumbreak/">How to Play Sumbreak</a><a href="/queens-unlimited/">Queens Unlimited</a><a href="/queens-solver/">Queens Solver</a><a href="/tango-unlimited/">Tango Unlimited</a><a href="/tango-solver/">Tango Solver</a><a href="/zip-unlimited/">Zip Unlimited</a><a href="/zip-solver/">Zip Solver</a><a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a><a href="/mini-sudoku-solver/">Mini Sudoku Solver</a><a href="/patches-unlimited/">Patches Unlimited</a><a href="/patches-solver/">Patches Solver</a><a href="/pips-unlimited/">Pips Unlimited</a><a href="/pips-solver/">Pips Solver</a><a href="/nerdle-unlimited/">Nerdle Unlimited</a><a href="/nerdle-solver/">Nerdle Solver</a><a href="/mathler-unlimited/">Mathler Unlimited</a><a href="/mathler-solver/">Mathler Solver</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></p>
+<p>© {datetime.date.today().year} {SITE}. Free, unofficial practice puzzles. Not affiliated with, endorsed by or connected to LinkedIn Corporation, Microsoft, The New York Times Company or the makers of Nerdle or Mathler. "Sumbreak", "Queens", "Tango", "Zip", "Mini Sudoku", "Patches", "Pips", "Nerdle" and "Mathler" are used only to describe puzzle styles.</p>
 </div></footer>
 """
 
@@ -1548,6 +1548,7 @@ def build():
 
 <h2>Worked example</h2>
 <p>Say the hidden equation is 8 squares long. You start with <strong>12+35=47</strong>. The 2 turns green, the 5, = , 4 and 7 turn orange, and 1, + and 3 are grey. So square 2 is a 2, there is no + and no 1 or 3, and the = sits somewhere else – most likely square 7, which would make the result a single digit. Next you try <strong>9×8−1=71</strong>: the − and = are orange, the 8 and 7 are orange, the rest grey. Now you know the answer has a − but no ×, so it probably uses ÷ with a 7, 8, 4 and 5 left to place. Putting 2 in square 2 and = in square 7 leaves very few options: <strong>72÷8−4=5</strong> or <strong>72÷8−5=4</strong>. One more guess settles it. That is the kind of reasoning the <a href="/nerdle-solver/">solver</a> also shows you.</p>
+<p>Prefer a puzzle where you are given the result and only have to find the calculation? Try <a href="/mathler-unlimited/">Mathler Unlimited</a>, our target-number version.</p>
 
 <h2>Nerdle daily archive</h2>
 <p>Every daily equation we have published stays here. Archive puzzles count towards your stats; only today's puzzle extends your streak.</p>
@@ -1617,6 +1618,147 @@ def build():
           "url": DOMAIN + "/nerdle-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}])
 
+    # ---------- Mathler unlimited ----------
+    mfaqs = [
+        ("What is Mathler Unlimited?", "Mathler Unlimited is a free, unofficial practice version of the Mathler-style maths puzzle. You are given a target number and six tries to find the hidden calculation that makes it, such as 3×12+5 for 41. After each guess the squares change colour to show which digits and signs are in the right place. Every puzzle is made by our own generator, so you never run out."),
+        ("Is this the official Mathler game?", "No. Unlimited Dailies is an independent website and has no connection to the makers of Mathler. We only use the general idea of finding a calculation for a target number with colour feedback; the puzzles, colours, keyboard and text here are our own."),
+        ("How is Mathler different from Nerdle?", "In <a href=\"/nerdle-unlimited/\">Nerdle Unlimited</a> you must find a whole equation, including the result and the = sign, without knowing the answer. Here the result is given: you only type the left-hand side, and every guess has to equal the target. Knowing the target changes the strategy completely – you reason from the number backwards."),
+        ("What counts as a valid guess?", "A guess must fill every square, use digits and at least one of + − × ÷, and come out exactly to the target. Numbers cannot start with a zero, there are no minus signs in front of numbers and division must give a whole number."),
+        ("Is 12×3+5 accepted if the answer is 3×12+5?", "Yes. If your guess uses exactly the same digits and signs as the answer and still equals the target, it counts as solved and every square turns green. Swapping the order of a sum or product does not cost you the puzzle."),
+        ("What do the colours mean?", "Green: the character is in the right square. Orange: it is in the answer but in another square. Grey: it is not in the answer, or you used it more times than it appears."),
+        ("Does × and ÷ come before + and −?", "Yes. Multiplication and division are worked out first, so 2+3×4 is 14, not 20. Our error message tells you what your guess really equals if it misses the target."),
+        ("What are the difficulty levels?", "Easy has 5 squares, Medium and the Daily have the classic 6 squares, Hard has 7 and Expert 8 squares with up to four numbers. Longer puzzles allow many more ways to reach the target, so the colours matter more."),
+        ("Is there a Mathler solver?", "Yes. Open the <a href=\"/mathler-solver/\">Mathler solver</a>, type the target and your guesses, tap in the colours and it lists every calculation that still fits plus the best next guess."),
+    ]
+    mgame_schema = {
+        "@context": "https://schema.org", "@type": ["VideoGame", "WebApplication"],
+        "name": "Mathler Unlimited", "url": DOMAIN + "/mathler-unlimited/",
+        "description": "Free unlimited Mathler-style maths puzzles: find the calculation that equals the target number in six tries with colour clues. 5 to 8 squares and a daily puzzle.",
+        "applicationCategory": "GameApplication", "operatingSystem": "Any (web browser)",
+        "genre": ["Puzzle", "Math puzzle"], "gamePlatform": "Web browser", "playMode": "SinglePlayer",
+        "isAccessibleForFree": True, "inLanguage": "en",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "publisher": {"@type": "Organization", "name": SITE, "url": DOMAIN}
+    }
+    mkeys = "".join(f'<button type="button" data-k="{k}" aria-label="{a}">{t}</button>' for k, t, a in
+                    [(c, c, c) for c in "1234567890"] + [("+", "+", "plus"), ("-", "−", "minus"), ("*", "×", "times"), ("/", "÷", "divided by")])
+    mgame = ngame.format(default="medium").replace('id="ngame"', 'id="mgame"').replace(
+        '<div class="nboard"', '<p class="mtarget">Target: <strong data-target>?</strong></p>\n  <div class="nboard"').replace(
+        keys + '<button', mkeys + '<button').replace('🧮 Equation found!', '🎯 Target hit!').replace(
+        '<a href="/sumbreak-unlimited/">Sumbreak Unlimited</a> – merge numbers to one tile – <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a> or <a href="/pips-unlimited/">Pips Unlimited</a>',
+        '<a href="/nerdle-unlimited/">Nerdle Unlimited</a> – find a whole equation – <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a> or <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>')
+    body = f"""
+<h1>Mathler Unlimited – Free Target-Number Maths Puzzles, Play Without Limits</h1>
+<p class="lead">You get the number; find the calculation. Six guesses, colour clues after each one, endless new puzzles and a free daily – no login, no app.</p>
+{mgame}
+<div class="ad-slot"></div>
+
+<h2>How to play Mathler</h2>
+<ol>
+<li><strong>Look at the target.</strong> The number above the board, for example 41, is what the hidden calculation equals.</li>
+<li><strong>Type a calculation that hits it.</strong> Fill every square with digits and + − × ÷ – for instance <strong>21+4×5</strong> on a 6-square board. A guess that does not equal the target is not accepted, and you are told what it does equal.</li>
+<li><strong>Read the colours.</strong> <span style="color:#16866b;font-weight:700">Green</span>: right character, right square. <span style="color:#d9822b;font-weight:700">Orange</span>: in the answer, wrong square. Grey: not in the answer (or not that many times).</li>
+<li><strong>Solve within six tries.</strong> Any guess with the same digits and signs as the answer that still equals the target wins, so 12×3+5 is as good as 3×12+5.</li>
+</ol>
+<p>Already playing a target-number puzzle somewhere else and stuck? Enter the target and your guesses in the <a href="/mathler-solver/">Mathler solver</a>.</p>
+
+<h2>Why practise with unlimited puzzles?</h2>
+<p>With one puzzle a day you see perhaps thirty targets a month. The skills that make the game easy – splitting a number into a product plus a small correction, spotting which square must hold a sign, knowing when a division is possible – come from seeing hundreds of targets. Here you can play as many as you like, start on the short 5-square board, and move up to 8 squares when 6 feels routine. It also works well as a short mental-maths warm-up for students: each puzzle takes two or three minutes and practises order of operations without feeling like homework.</p>
+
+<h2>Features</h2>
+<ul>
+<li><strong>Unlimited puzzles</strong> at four sizes: Easy 5, Medium 6, Hard 7 and Expert 8 squares, each with a number you can share.</li>
+<li><strong>Daily target puzzle</strong> of our own – the same 6-square puzzle for everyone each day – with a streak and an archive of every past daily.</li>
+<li><strong>Helpful messages</strong>: if a guess misses the target you see what it really equals.</li>
+<li><strong>Swapped answers count</strong>: 5+3×12 wins if the answer is 3×12+5.</li>
+<li><strong>Hint button</strong> that shows one unknown square in small type, a coloured keyboard, a timer and per-level stats.</li>
+<li><strong>Share your result</strong> as an emoji grid with your time and the target – no answer is given away.</li>
+</ul>
+
+<h2>Mathler strategy: from the target to the answer</h2>
+<h3>1. Break the target into a product and a correction</h3>
+<p>Most targets are easiest to reach as "something times something, plus or minus a little". For 41 that gives 6×7−1, 8×5+1, 4×10+1 or 3×12+5. Writing two or three of these down before the first guess gives you a pool of guesses that test different digits.</p>
+<h3>2. Choose a first guess with no repeated characters</h3>
+<p>Every square should test something new. 21+4×5 checks five different digits and two signs at once; 20+21 repeats the 2 and wastes a square.</p>
+<h3>3. Place the signs early</h3>
+<p>On a 6-square board a sign can only sit in squares 2 to 5, and two signs can never be next to each other. Once one sign is green, the possible shapes of the answer – two-digit numbers versus single digits – drop to a handful.</p>
+<h3>4. Use the target to rule things out</h3>
+<p>If × is grey and the target is 87 on 6 squares, the answer must be a sum or difference of two- and one-digit numbers, such as 90−3 written with three numbers. If ÷ is green, the number before it must be divisible by the number after it. The target constrains far more than the colours alone.</p>
+<h3>5. Remember swaps are free</h3>
+<p>Because a rearranged answer counts, you do not need to know the exact order when two numbers are being added or multiplied. Concentrate on finding the right numbers and signs first.</p>
+
+<h2>Worked example</h2>
+<p>The target is <strong>41</strong> on 6 squares. You open with <strong>21+4×5</strong>. The 5 at the end turns green; 2, 1, + and × turn orange; the 4 is grey. So the answer ends in 5, contains a 2, a 1, a + and a ×, and has no 4. With the 5 fixed, the calculation must look like "a product + 5" with a product of 36 made from a 1 and a 2: 12×3 or 18×2, or the same written as 3×12. Only three answers fit – 12×3+5, 18×2+5 and 3×12+5 – and two of them are the same numbers swapped. Guess 12×3+5: if the 3 and 1, 2 fall into place you have won; if the 8 was needed, 18×2+5 is the only one left.</p>
+
+<h2>Mathler daily archive</h2>
+<p>Our past daily puzzles stay playable here. Archive puzzles count towards your stats; only today's puzzle extends your streak.</p>
+{game_archive(datetime.date(2026, 12, 2), "/mathler-unlimited/")}
+
+<h2>Frequently asked questions</h2>
+{faq_html(mfaqs)}
+<p class="disclaimer">Unlimited Dailies is an independent website. It is not affiliated with, sponsored by or endorsed by Mathler or its makers. "Mathler" is used only to describe the puzzle style. Every puzzle on this page is created by our own code.</p>
+"""
+    page("/mathler-unlimited/", "Mathler Unlimited – Free Maths Puzzles, No Daily Limit",
+         "Play Mathler unlimited for free: find the calculation that equals the target number in six tries with colour clues. 4 sizes, a daily puzzle, no sign-up.",
+         body, f'<script src="/assets/nerdle-core.js?v={V}"></script>\n<script src="/assets/mathler-core.js?v={V}"></script>\n<script src="/assets/mathler.js?v={V}"></script>', [mgame_schema, faq_schema(mfaqs)])
+
+    # ---------- Mathler solver ----------
+    msfaqs = [
+        ("How do I get help with today's Mathler?", "Type the target number from your game, keep 6 squares selected (or choose 5), enter the first calculation you guessed and press Add guess. Tap each square until its colour matches your game and press Find the answer. Add more guesses the same way to narrow it down."),
+        ("What does \"best next guess\" mean?", "Of all the calculations that still fit, it is the one that splits the rest into the smallest groups whatever colours come back – usually leaving one or two possibilities."),
+        ("Why does it say no answer fits?", "Usually a square has the wrong colour, the target was typed wrongly, or the guess differs from the one in your game. One wrong orange is enough to rule out everything."),
+        ("Which calculations does the solver check?", "Every calculation of the chosen length that equals your target: digits and + − × ÷, no leading zeros, no minus sign in front of a number, whole-number division only and the usual order of operations. It builds the list in your browser."),
+        ("Which lengths are supported?", "5 and 6 squares. Six squares is the classic size; five is the short easy format."),
+        ("Is my game sent anywhere?", "No. Everything runs in your browser and nothing you type is uploaded or stored."),
+    ]
+    body = """
+<h1>Mathler Solver – Get Today's Mathler Answer From Your Target and Clues</h1>
+<p class="lead">Stuck on a target-number maths puzzle? Enter the target, your guesses and their colours to see every calculation that still works – and the smartest next guess.</p>
+<form id="msolver" class="card" autocomplete="off" style="--nl:6">
+  <label>Target: <input name="target" inputmode="numeric" maxlength="5" placeholder="e.g. 41" style="font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;width:6em;background:var(--card);color:var(--ink)"></label>
+  <label>Length:
+    <select name="len"><option value="5">5 squares (easy)</option><option value="6" selected>6 squares (classic)</option></select>
+  </label>
+  <p><label>Your guess: <input name="guess" inputmode="text" maxlength="10" placeholder="e.g. 21+4*5" style="font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;width:12em;background:var(--card);color:var(--ink)"></label>
+  <button class="btn" type="submit">Add guess</button></p>
+  <div class="nsrows"></div>
+  <p style="font-size:.9rem;color:var(--muted)">Tap a square to change its colour: grey → orange → green. Use * or x for ×, / for ÷.</p>
+  <button class="btn primary" type="button" data-solve>Find the answer</button>
+  <button class="btn" type="button" data-example>Load example</button>
+  <button class="btn" type="button" data-clear>Clear</button>
+</form>
+<div id="msolver-out" aria-live="polite"></div>
+<div class="ad-slot"></div>
+
+<h2>Stuck on today's Mathler? Get the answer in three steps</h2>
+<ol>
+<li><strong>Type the target</strong> shown in your game and pick the length – 6 squares is the classic size.</li>
+<li><strong>Add your guesses.</strong> Type each calculation you played, press Add guess, then tap its squares until the colours match your game.</li>
+<li><strong>Press Find the answer.</strong> You see how many calculations are still possible, the best one to play next and the full list. When only one is left, it is shown as the answer.</li>
+</ol>
+
+<h2>How the solver works</h2>
+<p>A 6-square calculation can only be written in about a million ways, and only a few hundred to a few thousand of them equal any given target – for 41 there are 1,428. The solver writes out all of them in a background thread, so the page never freezes, and replays your guesses against each one: if this calculation were the answer, would your guess have shown exactly the colours you entered? Anything that would not is removed.</p>
+<p>To choose a next guess it groups the remaining calculations by the colours each guess would produce and picks the guess with the smallest groups. In our tests on our own puzzles this reaches the answer in at most three guesses on 5- and 6-square boards.</p>
+<p>Colours follow the usual rule: greens are matched first, and a repeated character only gets as many oranges as there are unmatched copies in the answer.</p>
+
+<h2>Worked example</h2>
+<p>Press <em>Load example</em>. The target is 41 and the first guess <strong>21+4×5</strong> showed the final 5 green, the 4 grey and everything else orange. Of 1,428 calculations that make 41, only three survive: 12×3+5, 18×2+5 and 3×12+5. Since swapped answers are accepted in most target-number games, there are really just two choices left.</p>
+
+<h2>Learn to solve without help</h2>
+<p>Split the target into a product plus a small correction, open with a guess that repeats nothing, and fix the position of the signs early. You can practise exactly that on endless fresh targets in <a href="/mathler-unlimited/">Mathler Unlimited</a>. If you prefer finding a complete equation, try the <a href="/nerdle-solver/">Nerdle solver</a> instead.</p>
+
+<h2>FAQ</h2>
+""" + faq_html(msfaqs) + """
+<p class="disclaimer">Unofficial tool. Not affiliated with Mathler or its makers. The solver runs entirely in your browser; your guesses are not sent anywhere.</p>
+"""
+    page("/mathler-solver/", "Mathler Solver – Today's Mathler Answer From Your Clues",
+         "Free Mathler solver: enter the target number, your guesses and their colours to see every calculation that still fits and the best next guess.",
+         body, f'<script src="/assets/nerdle-core.js?v={V}"></script>\n<script src="/assets/mathler-core.js?v={V}"></script>\n<script src="/assets/mathler-solver.js?v={V}"></script>',
+         [faq_schema(msfaqs), {"@context": "https://schema.org", "@type": "WebApplication", "name": "Mathler Solver",
+          "url": DOMAIN + "/mathler-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}])
+
     # ---------- Home ----------
     launch = datetime.date(2026, 11, 21)
     today_n = (datetime.date.today() - launch).days + 1
@@ -1649,6 +1791,8 @@ def build():
   <a class="card" href="/pips-solver/"><strong>Pips Solver</strong><small>Tap in your board, regions and dominoes and reveal the answer one domino at a time.</small></a>
   <a class="card" href="/nerdle-unlimited/"><strong>Nerdle Unlimited <span class="tag">New</span></strong><small>Guess the hidden equation in six tries with colour clues. 6 to 10 squares & a daily.</small></a>
   <a class="card" href="/nerdle-solver/"><strong>Nerdle Solver</strong><small>Enter your guesses and colours to see every equation that still fits.</small></a>
+  <a class="card" href="/mathler-unlimited/"><strong>Mathler Unlimited <span class="tag">New</span></strong><small>Find the calculation that equals the target in six tries. 5 to 8 squares & a daily.</small></a>
+  <a class="card" href="/mathler-solver/"><strong>Mathler Solver</strong><small>Enter the target, your guesses and colours to see every answer that still fits.</small></a>
   <a class="card" href="/how-to-play-sumbreak/"><strong>How to Play Sumbreak</strong><small>Rules, dead spots and strategy tips.</small></a>
 </div>
 <h2>Today's free puzzle</h2>
@@ -1661,7 +1805,7 @@ def build():
 <li><strong>Always solvable</strong> puzzles, with hints and undo.</li>
 <li><strong>Fast and private</strong> – everything runs in your browser.</li>
 </ul>
-<p>Right now you can play <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, the newest daily number-merge puzzle, <a href="/queens-unlimited/">Queens Unlimited</a>, the colour-region logic puzzle with one queen per row, column and region, <a href="/tango-unlimited/">Tango Unlimited</a>, the sun-and-moon balance grid, <a href="/zip-unlimited/">Zip Unlimited</a>, the one-line path puzzle, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, the 6×6 number grid, <a href="/patches-unlimited/">Patches Unlimited</a>, the rectangle-splitting puzzle, <a href="/pips-unlimited/">Pips Unlimited</a>, the domino logic puzzle, and <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, the equation-guessing maths game – each with its own solver. More puzzle styles are on the way.</p>
+<p>Right now you can play <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, the newest daily number-merge puzzle, <a href="/queens-unlimited/">Queens Unlimited</a>, the colour-region logic puzzle with one queen per row, column and region, <a href="/tango-unlimited/">Tango Unlimited</a>, the sun-and-moon balance grid, <a href="/zip-unlimited/">Zip Unlimited</a>, the one-line path puzzle, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, the 6×6 number grid, <a href="/patches-unlimited/">Patches Unlimited</a>, the rectangle-splitting puzzle, <a href="/pips-unlimited/">Pips Unlimited</a>, the domino logic puzzle, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, the equation-guessing maths game, and <a href="/mathler-unlimited/">Mathler Unlimited</a>, the target-number maths puzzle – each with its own solver. More puzzle styles are on the way.</p>
 <h2 id="archive">Daily puzzle archive</h2>
 <p>Missed a day? Every daily puzzle we have published stays here. Pick a number to replay it – the ones you have solved on this device are ticked. Only today's puzzle counts towards your streak.</p>
 <ul class="archive" data-archive>{archive_html}</ul>
@@ -1680,7 +1824,7 @@ def build():
     # ---------- About / Contact / Privacy / Terms ----------
     page("/about/", "About Unlimited Dailies", "About Unlimited Dailies: free unlimited practice versions of popular daily puzzle games.", f"""
 <h1>About Unlimited Dailies</h1>
-<p>Unlimited Dailies is a small independent website that makes free, unlimited practice versions of popular daily puzzle styles. Our games are <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, a number-merge logic puzzle with a <a href="/sumbreak-solver/">solver</a> and a <a href="/how-to-play-sumbreak/">strategy guide</a>, <a href="/queens-unlimited/">Queens Unlimited</a>, a colour-region queen-placement puzzle with its own <a href="/queens-solver/">Queens solver</a>, <a href="/tango-unlimited/">Tango Unlimited</a>, a sun-and-moon binary grid with a <a href="/tango-solver/">Tango solver</a>, <a href="/zip-unlimited/">Zip Unlimited</a>, a numbered path puzzle with a <a href="/zip-solver/">Zip solver</a>, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, a 6×6 sudoku with a <a href="/mini-sudoku-solver/">Mini Sudoku solver</a>, <a href="/patches-unlimited/">Patches Unlimited</a>, a rectangle-splitting puzzle with a <a href="/patches-solver/">Patches solver</a>, <a href="/pips-unlimited/">Pips Unlimited</a>, a domino logic puzzle with a <a href="/pips-solver/">Pips solver</a>, and <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, an equation-guessing maths game with a <a href="/nerdle-solver/">Nerdle solver</a>.</p>
+<p>Unlimited Dailies is a small independent website that makes free, unlimited practice versions of popular daily puzzle styles. Our games are <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, a number-merge logic puzzle with a <a href="/sumbreak-solver/">solver</a> and a <a href="/how-to-play-sumbreak/">strategy guide</a>, <a href="/queens-unlimited/">Queens Unlimited</a>, a colour-region queen-placement puzzle with its own <a href="/queens-solver/">Queens solver</a>, <a href="/tango-unlimited/">Tango Unlimited</a>, a sun-and-moon binary grid with a <a href="/tango-solver/">Tango solver</a>, <a href="/zip-unlimited/">Zip Unlimited</a>, a numbered path puzzle with a <a href="/zip-solver/">Zip solver</a>, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, a 6×6 sudoku with a <a href="/mini-sudoku-solver/">Mini Sudoku solver</a>, <a href="/patches-unlimited/">Patches Unlimited</a>, a rectangle-splitting puzzle with a <a href="/patches-solver/">Patches solver</a>, <a href="/pips-unlimited/">Pips Unlimited</a>, a domino logic puzzle with a <a href="/pips-solver/">Pips solver</a>, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, an equation-guessing maths game with a <a href="/nerdle-solver/">Nerdle solver</a>, and <a href="/mathler-unlimited/">Mathler Unlimited</a>, a target-number maths puzzle with a <a href="/mathler-solver/">Mathler solver</a>.</p>
 <p>All puzzles are created by our own generator, and every board is checked to be solvable. The site is free to use and is supported by advertising.</p>
 <p>We are not affiliated with LinkedIn, Microsoft, The New York Times or any other game publisher. Game names are used only to describe the style of puzzle.</p>
 <p>Questions or ideas for the next game? <a href="/contact/">Contact us</a>.</p>
@@ -1728,6 +1872,7 @@ def build():
             ("/patches-unlimited/", "1.0"), ("/patches-solver/", "0.9"),
             ("/pips-unlimited/", "1.0"), ("/pips-solver/", "0.9"),
             ("/nerdle-unlimited/", "1.0"), ("/nerdle-solver/", "0.9"),
+            ("/mathler-unlimited/", "1.0"), ("/mathler-solver/", "0.9"),
             ("/about/", "0.3"), ("/contact/", "0.3"), ("/privacy-policy/", "0.2"), ("/terms/", "0.2")]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{DOMAIN}{u}</loc><lastmod>{TODAY}</lastmod><priority>{p}</priority></url>\n" for u, p in urls)

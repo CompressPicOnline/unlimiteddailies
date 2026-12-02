@@ -227,3 +227,4 @@ nav.top a{margin-left:0;white-space:nowrap}
 .nkeys button.wide{flex-basis:30%}
 .nsdel{border:0;background:none;color:var(--muted);font-size:1.1rem;cursor:pointer}
 .nslist{word-spacing:2px;font-family:ui-monospace,monospace}
+.mtarget{text-align:center;font-size:1.15rem;margin:4px 0 8px}.mtarget strong{font-size:1.7rem}
