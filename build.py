@@ -423,6 +423,7 @@ def build():
     # ---------- Solver ----------
     sfaqs = [
         ("How do I get today's Sumbreak answer?", "Open today's puzzle on LinkedIn, choose the matching board size here, type each number into the same position (leave dead spots blank) and press Solve. You will get the full list of merges in order."),
+        ("Can it find Sumbreak answers for older puzzles too?", "Yes. The solver does not look anything up – it works out the answer from the numbers you type. So it gives the answer for yesterday's board, a screenshot a friend sent you or any older puzzle just as well as for today's. If a board can be finished in more than one way, it shows one correct order of merges."),
         ("Why does the solver say there is no solution?", "Usually one number was typed in the wrong cell or a wildcard is missing. On boards without wildcards, all the numbers add up to a power of two such as 64, 128, 256 or 512 – a quick way to check your typing."),
         ("Does the solver handle the ×2 and +3 wildcard tiles?", "Yes. Type a wildcard as x2, ×2 or +3 (or use the wildcard buttons under the grid). The solver knows that a wildcard can merge with any neighbouring number and that two wildcards cannot merge with each other."),
         ("What board sizes are supported?", "Every size from 3×3 up to 6×6, including rectangular boards such as 4×5 and 5×6. Leave empty or dead spots blank."),
