@@ -7,10 +7,10 @@ SITE = "Unlimited Dailies"
 EMAIL = "contact@unlimiteddailies.com"
 TODAY = datetime.date.today().isoformat()
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
-V = "13"  # bump to bust asset cache
+V = "14"  # bump to bust asset cache
 INDEXNOW_KEY = "3753766b9ea89f1d1682ceed22f858eb"  # IndexNow key file served at /<key>.txt
 
-NAV = [("/sumbreak-unlimited/", "Sumbreak"), ("/queens-unlimited/", "Queens"), ("/tango-unlimited/", "Tango"), ("/zip-unlimited/", "Zip"), ("/mini-sudoku-unlimited/", "Mini Sudoku"), ("/patches-unlimited/", "Patches"), ("/pips-unlimited/", "Pips"), ("/nerdle-unlimited/", "Nerdle"), ("/mathler-unlimited/", "Mathler")]
+NAV = [("/sumbreak-unlimited/", "Sumbreak"), ("/queens-unlimited/", "Queens"), ("/tango-unlimited/", "Tango"), ("/zip-unlimited/", "Zip"), ("/mini-sudoku-unlimited/", "Mini Sudoku"), ("/patches-unlimited/", "Patches"), ("/pips-unlimited/", "Pips"), ("/nerdle-unlimited/", "Nerdle"), ("/mathler-unlimited/", "Mathler"), ("/digits-unlimited/", "Digits")]
 
 def head(title, desc, path, extra_schema=None, noindex=False):
     url = DOMAIN + path
@@ -62,8 +62,8 @@ def head(title, desc, path, extra_schema=None, noindex=False):
 
 FOOT = f"""</div></main>
 <footer class="site"><div class="wrap">
-<p><a href="/">Home</a><a href="/sumbreak-unlimited/">Sumbreak Unlimited</a><a href="/sumbreak-solver/">Sumbreak Solver</a><a href="/how-to-play-sumbreak/">How to Play Sumbreak</a><a href="/queens-unlimited/">Queens Unlimited</a><a href="/queens-solver/">Queens Solver</a><a href="/tango-unlimited/">Tango Unlimited</a><a href="/tango-solver/">Tango Solver</a><a href="/zip-unlimited/">Zip Unlimited</a><a href="/zip-solver/">Zip Solver</a><a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a><a href="/mini-sudoku-solver/">Mini Sudoku Solver</a><a href="/patches-unlimited/">Patches Unlimited</a><a href="/patches-solver/">Patches Solver</a><a href="/pips-unlimited/">Pips Unlimited</a><a href="/pips-solver/">Pips Solver</a><a href="/nerdle-unlimited/">Nerdle Unlimited</a><a href="/nerdle-solver/">Nerdle Solver</a><a href="/mathler-unlimited/">Mathler Unlimited</a><a href="/mathler-solver/">Mathler Solver</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></p>
-<p>© {datetime.date.today().year} {SITE}. Free, unofficial practice puzzles. Not affiliated with, endorsed by or connected to LinkedIn Corporation, Microsoft, The New York Times Company or the makers of Nerdle or Mathler. "Sumbreak", "Queens", "Tango", "Zip", "Mini Sudoku", "Patches", "Pips", "Nerdle" and "Mathler" are used only to describe puzzle styles.</p>
+<p><a href="/">Home</a><a href="/sumbreak-unlimited/">Sumbreak Unlimited</a><a href="/sumbreak-solver/">Sumbreak Solver</a><a href="/how-to-play-sumbreak/">How to Play Sumbreak</a><a href="/queens-unlimited/">Queens Unlimited</a><a href="/queens-solver/">Queens Solver</a><a href="/tango-unlimited/">Tango Unlimited</a><a href="/tango-solver/">Tango Solver</a><a href="/zip-unlimited/">Zip Unlimited</a><a href="/zip-solver/">Zip Solver</a><a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a><a href="/mini-sudoku-solver/">Mini Sudoku Solver</a><a href="/patches-unlimited/">Patches Unlimited</a><a href="/patches-solver/">Patches Solver</a><a href="/pips-unlimited/">Pips Unlimited</a><a href="/pips-solver/">Pips Solver</a><a href="/nerdle-unlimited/">Nerdle Unlimited</a><a href="/nerdle-solver/">Nerdle Solver</a><a href="/mathler-unlimited/">Mathler Unlimited</a><a href="/mathler-solver/">Mathler Solver</a><a href="/digits-unlimited/">Digits Unlimited</a><a href="/digits-solver/">Digits Solver</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></p>
+<p>© {datetime.date.today().year} {SITE}. Free, unofficial practice puzzles. Not affiliated with, endorsed by or connected to LinkedIn Corporation, Microsoft, The New York Times Company or the makers of Nerdle or Mathler. "Sumbreak", "Queens", "Tango", "Zip", "Mini Sudoku", "Patches", "Pips", "Nerdle", "Mathler" and "Digits" are used only to describe puzzle styles.</p>
 </div></footer>
 """
 
@@ -359,6 +359,7 @@ def build():
         ("Does using a hint or undo affect my streak?", "No. Hints and undo are there to help you learn, so they never reset your streak or your stats. Your best time is simply the time on the clock when you finish."),
         ("Can I play with a keyboard?", "Yes. Press Tab to move between tiles, Enter or Space to pick a tile, then Enter or Space on a neighbour to merge. On touch screens you can drag, or tap one tile and then the other."),
         ("I'm stuck – what does the Hint button do?", "Hint highlights the next merge on a correct path. If your current position can no longer be finished, it takes you back to your last good position first and then shows the next merge, so you never have to restart from scratch."),
+        ("Are there games like Sumbreak?", "Yes. If you enjoy planning number moves, try <a href=\"/digits-unlimited/\">Digits Unlimited</a>, where you combine six numbers with + − × ÷ to hit a target, or <a href=\"/pips-unlimited/\">Pips Unlimited</a>, where dominoes must meet number conditions. For a pure logic grid with numbers, <a href=\"/mini-sudoku-unlimited/\">Mini Sudoku Unlimited</a> is a quick 6×6 challenge. All of them are free and unlimited here."),
     ]
     game_schema = {
         "@context": "https://schema.org", "@type": ["VideoGame", "WebApplication"],
@@ -1664,7 +1665,7 @@ def build():
 <p>Already playing a target-number puzzle somewhere else and stuck? Enter the target and your guesses in the <a href="/mathler-solver/">Mathler solver</a>.</p>
 
 <h2>Why practise with unlimited puzzles?</h2>
-<p>With one puzzle a day you see perhaps thirty targets a month. The skills that make the game easy – splitting a number into a product plus a small correction, spotting which square must hold a sign, knowing when a division is possible – come from seeing hundreds of targets. Here you can play as many as you like, start on the short 5-square board, and move up to 8 squares when 6 feels routine. It also works well as a short mental-maths warm-up for students: each puzzle takes two or three minutes and practises order of operations without feeling like homework.</p>
+<p>With one puzzle a day you see perhaps thirty targets a month. The skills that make the game easy – splitting a number into a product plus a small correction, spotting which square must hold a sign, knowing when a division is possible – come from seeing hundreds of targets. Here you can play as many as you like, start on the short 5-square board, and move up to 8 squares when 6 feels routine. It also works well as a short mental-maths warm-up for students: each puzzle takes two or three minutes and practises order of operations without feeling like homework. If you would rather build the calculation step by step from a set of given numbers, try <a href="/digits-unlimited/">Digits Unlimited</a>.</p>
 
 <h2>Features</h2>
 <ul>
@@ -1760,6 +1761,167 @@ def build():
           "url": DOMAIN + "/mathler-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}])
 
+    # ---------- Digits unlimited ----------
+    dfaqs2 = [
+        ("What is Digits Unlimited?", "Digits Unlimited is a free, unofficial practice version of the Digits-style numbers puzzle. You get six numbers and a target, and you combine the numbers two at a time with +, −, × and ÷ until one of them equals the target. Every puzzle is made by our own generator, so you can play as many as you like."),
+        ("Is this the New York Times Digits game?", "No. The New York Times tested a daily maths game called Digits in 2023 and later retired it. Unlimited Dailies is an independent website with no connection to The New York Times; we only use the general idea of reaching a target from a handful of numbers. The puzzles, design and text here are our own."),
+        ("Do I have to use all six numbers?", "No. Each number can be used at most once, but you can stop as soon as any tile shows the target. Many puzzles can be solved with three or four of the six numbers."),
+        ("Which calculations are allowed?", "Any two numbers can be added or multiplied. Subtraction is allowed when the result stays positive, and division only when it comes out as a whole number. The result replaces the second number you tapped, so you can keep building on it."),
+        ("Is every puzzle solvable?", "Yes. Before a puzzle is shown, our solver checks that the target can be made exactly, and that it needs at least two steps on Easy, three on Medium, Hard and the Daily, and four on Expert, so no level is solved by accident."),
+        ("What is the difference between the levels?", "Easy targets are between 20 and 99, Medium between 100 and 249, Hard between 200 and 499 and Expert between 300 and 999 with less friendly large numbers. The Daily puzzle has a target between 100 and 399 and is the same for everyone each day."),
+        ("What does the Hint button do?", "It works out a shortest route from the numbers you have left and shows only the next step. If your earlier steps made the target impossible, it tells you to undo instead. Hints are counted in the result you share."),
+        ("Is there a Digits solver?", "Yes. In the <a href=\"/digits-solver/\">Digits solver</a> you type any six numbers and a target, and it shows the shortest calculation it can find – or the closest possible number when the target cannot be reached."),
+        ("Can I play on my phone?", "Yes. The game works in any modern browser on phone, tablet or computer with no app, account or download. Your stats and streak are kept only on your own device."),
+    ]
+    dgame_schema = {
+        "@context": "https://schema.org", "@type": ["VideoGame", "WebApplication"],
+        "name": "Digits Unlimited", "url": DOMAIN + "/digits-unlimited/",
+        "description": "Free unlimited Digits-style numbers puzzles: combine six numbers with + − × ÷ to reach the target. Four levels and a daily puzzle.",
+        "applicationCategory": "GameApplication", "operatingSystem": "Any (web browser)",
+        "genre": ["Puzzle", "Math puzzle"], "gamePlatform": "Web browser", "playMode": "SinglePlayer",
+        "isAccessibleForFree": True, "inLanguage": "en",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "publisher": {"@type": "Organization", "name": SITE, "url": DOMAIN}
+    }
+    dgame = """
+<div id="dgame" data-default="easy">
+  <div class="levels" role="group" aria-label="Choose difficulty">
+    <button type="button" data-level-btn="daily">Daily</button>
+    <button type="button" data-level-btn="easy">Easy</button>
+    <button type="button" data-level-btn="medium">Medium</button>
+    <button type="button" data-level-btn="hard">Hard</button>
+    <button type="button" data-level-btn="expert">Expert</button>
+  </div>
+  <div class="meta"><span data-puzzle-title>Loading…</span><span>⏱ <span data-timer>0:00</span></span></div>
+  <p class="mtarget">Target: <strong data-target>?</strong></p>
+  <div class="dtiles" aria-label="Your numbers"></div>
+  <div class="dops" role="group" aria-label="Signs"><button type="button" data-op="+" aria-label="plus">+</button><button type="button" data-op="-" aria-label="minus">−</button><button type="button" data-op="*" aria-label="times">×</button><button type="button" data-op="/" aria-label="divided by">÷</button></div>
+  <p class="game-msg" aria-live="polite"></p>
+  <ol class="dlog" aria-label="Your steps"></ol>
+  <div class="ctrl">
+    <button type="button" data-action="undo">↶ Undo</button>
+    <button type="button" data-action="restart">Restart</button>
+    <button type="button" data-action="hint">💡 Hint</button>
+    <button type="button" data-action="new">New puzzle →</button>
+  </div>
+  <p class="stats" data-stats></p>
+</div>
+<div class="modal" id="win-modal" hidden role="dialog" aria-modal="true" aria-labelledby="win-title">
+  <div class="card">
+    <h2 id="win-title" style="margin-top:0">🎯 Target reached!</h2>
+    <p data-win-text></p>
+    <a class="btn primary" data-next href="#" style="text-decoration:none;display:inline-block">Next puzzle</a>
+    <button type="button" class="btn" data-share>Share result</button>
+    <button type="button" class="btn" data-close>Close</button>
+    <p class="more-games">Try another game: <a href="/mathler-unlimited/">Mathler Unlimited</a> – find the calculation for a target – <a href="/nerdle-unlimited/">Nerdle Unlimited</a> or <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>.</p>
+  </div>
+</div>
+"""
+    body = f"""
+<h1>Digits Unlimited – Free Numbers Game: Reach the Target With + − × ÷</h1>
+<p class="lead">Six numbers, one target. Combine them two at a time until you hit it exactly – endless new puzzles, four levels and a free daily, no login.</p>
+{dgame}
+<div class="ad-slot"></div>
+
+<h2>How to play Digits</h2>
+<ol>
+<li><strong>Look at the target</strong> above the six round number tiles – for example 196.</li>
+<li><strong>Tap a number, a sign, then a second number.</strong> Tapping 7, + and 15 replaces the 15 with 22 and empties the 7's spot.</li>
+<li><strong>Keep combining.</strong> Use each number once at most. Subtraction must stay positive and division must come out whole.</li>
+<li><strong>Win when any tile shows the target.</strong> You do not need to use every number. Made a wrong turn? Undo takes back one step.</li>
+</ol>
+<p>Stuck on a numbers puzzle somewhere else? Type its numbers into the <a href="/digits-solver/">Digits solver</a> and see the shortest way to the target.</p>
+
+<h2>Why play unlimited Digits puzzles?</h2>
+<p>A target-from-six-numbers puzzle is one of the best quick workouts for mental arithmetic: in two or three minutes you estimate, multiply, look for factors and correct small differences. With a single puzzle a day you never build real speed. Here you can play one puzzle after another, start with two-digit targets on Easy and climb to three-digit targets on Expert that need four or more steps. Teachers and parents use this kind of puzzle as a warm-up because it rewards number sense, not memorised facts – there is usually more than one route to the answer.</p>
+
+<h2>Features</h2>
+<ul>
+<li><strong>Unlimited puzzles</strong> on four levels – Easy, Medium, Hard and Expert – each with a number you can share.</li>
+<li><strong>Every puzzle checked by our solver</strong>, so the target can always be reached exactly and no level is solved in one lucky step.</li>
+<li><strong>Daily Digits puzzle</strong> of our own, the same for everyone, with a streak and an archive of every past daily.</li>
+<li><strong>Undo, restart and a hint</strong> that shows only the next step of a shortest solution.</li>
+<li><strong>Share your result</strong> as a row of sign emojis with your time – the numbers stay a secret.</li>
+<li>Works on phone and desktop, fast, no sign-up; stats stay on your device.</li>
+</ul>
+
+<h2>Strategy: how to reach the target faster</h2>
+<h3>1. Find the nearest multiple</h3>
+<p>Most targets are a product plus or minus something small. For 196, look for numbers that multiply close to it: 9 × 22 = 198, 20 × 10 = 200, 15 × 13 = 195. Once you are within a few, the small numbers you still have can fix the difference.</p>
+<h3>2. Build the factor you need</h3>
+<p>If no single tile gives the right multiplier, make one. With 7 and 15 you can make 22; with 9 and 2 you can make 11 or 18. Building one useful factor is often the whole puzzle.</p>
+<h3>3. Keep the small numbers for the end</h3>
+<p>Ones, twos and threes are the best correction tools. Spend the big numbers on multiplication first and save the small ones to add or subtract at the last step.</p>
+<h3>4. Work backwards from the target</h3>
+<p>Ask what the last step could be. If the target is 252 and you have a 9, is 252 ÷ 9 = 28 something you can make? Dividing the target by a tile you hold often reveals a much easier sub-target.</p>
+<h3>5. Use Undo freely</h3>
+<p>Because every step is reversible, trying an idea costs nothing. Strong players test two or three routes quickly instead of planning the whole solution in their head.</p>
+
+<h2>Worked example</h2>
+<p>Medium puzzle #1 gives <strong>15, 10, 2, 9, 9, 7</strong> and the target <strong>196</strong>. The nearest easy product is 9 × 22 = 198, which is just 2 too many – and there is a 2 among the numbers. So the plan is: make 22, multiply by 9, subtract 2. Step 1: 7 + 15 = 22. Step 2: 9 × 22 = 198. Step 3: 198 − 2 = 196. Three steps, and the 10 and the second 9 were never needed. Other routes exist too – for example 10 × 20 would also work if you could make 20 and 4 – which is what makes this puzzle style so replayable.</p>
+
+<h2>Digits daily archive</h2>
+<p>Past daily puzzles stay playable here. Archive puzzles count towards your stats; only today's puzzle extends your streak.</p>
+{{game_archive(datetime.date(2026, 12, 3), "/digits-unlimited/")}}
+
+<h2>Frequently asked questions</h2>
+{{faq_html(dfaqs2)}}
+<p class="disclaimer">Unlimited Dailies is an independent website. It is not affiliated with, sponsored by or endorsed by The New York Times Company. "Digits" is used only to describe the puzzle style. Every puzzle on this page is created by our own code.</p>
+"""
+    page("/digits-unlimited/", "Digits Unlimited – Free Digits Numbers Game, No Limit",
+         "Play Digits unlimited for free: combine six numbers with + − × ÷ to hit the target. Easy to Expert, a daily puzzle, hints and undo, no sign-up.",
+         body, f'<script src="/assets/digits-core.js?v={V}"></script>\n<script src="/assets/digits.js?v={V}"></script>', [dgame_schema, faq_schema(dfaqs2)])
+
+    # ---------- Digits solver ----------
+    dsfaqs = [
+        ("How do I solve today's Digits-style puzzle?", "Type the six numbers from your puzzle, separated by spaces or commas, and the target, then press Solve. The solver shows the shortest list of steps it found, one calculation per line, so you can copy them into your game."),
+        ("What if the target cannot be reached?", "Then the solver says so and shows the closest number you can make and how. In games that give stars or points for getting close, that is the best answer available."),
+        ("Does it follow the usual rules?", "Yes. Each number is used at most once, subtraction must stay positive, division must be exact and only whole numbers are produced – the same rules as our <a href=\"/digits-unlimited/\">Digits Unlimited</a> game and most target-number puzzles."),
+        ("How many numbers can I enter?", "From two to six numbers, each up to 9999, and a target up to 99999. Six numbers is the usual size."),
+        ("Is it fast?", "Usually it answers in well under a second. It searches short solutions first and runs in a background thread, so the page never freezes; very large searches stop after eight seconds with the closest result."),
+        ("Is my puzzle sent anywhere?", "No. The search runs entirely in your browser and nothing you type is uploaded or stored."),
+    ]
+    body = """
+<h1>Digits Solver – Find the Answer to Any Target Numbers Puzzle</h1>
+<p class="lead">Enter your six numbers and the target. The solver finds the shortest way to make it with + − × ÷ – or the closest number if it cannot be made.</p>
+<form id="dsolver" class="card" autocomplete="off">
+  <p><label>Your numbers: <input name="nums" inputmode="numeric" placeholder="e.g. 3 5 9 10 15 20" style="font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;width:14em;max-width:100%;background:var(--card);color:var(--ink)"></label></p>
+  <p><label>Target: <input name="target" inputmode="numeric" maxlength="5" placeholder="e.g. 254" style="font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;width:6em;background:var(--card);color:var(--ink)"></label></p>
+  <button class="btn primary" type="submit">Solve</button>
+  <button class="btn" type="button" data-example>Load example</button>
+  <button class="btn" type="button" data-clear>Clear</button>
+</form>
+<div id="dsolver-out" aria-live="polite"></div>
+<div class="ad-slot"></div>
+
+<h2>Stuck on today's Digits? Get the answer in two steps</h2>
+<ol>
+<li><strong>Type the numbers</strong> from your puzzle in any order, separated by spaces or commas.</li>
+<li><strong>Type the target and press Solve.</strong> You get a numbered list of calculations such as "3 × 5 = 15". Do them in order in your game and the last one lands on the target.</li>
+</ol>
+<p>Want to check your own idea instead? Work out the first step yourself, then enter the numbers you have left – the solver tells you whether the target is still reachable from there.</p>
+
+<h2>How the solver works</h2>
+<p>The solver tries every pair of numbers with every allowed sign, replaces the pair with the result and repeats. It looks for one-step answers first, then two-step answers, and so on, so the first solution it finds is also one of the shortest. Sets of numbers it has already examined are remembered and skipped, which cuts millions of combinations down to a few thousand. Because addition and multiplication do not depend on order, it only tries those once per pair, and it never multiplies or divides by 1 because that changes nothing.</p>
+<p>While searching it also keeps the number that came closest to the target. If no exact answer exists, that closest value and its steps are shown instead.</p>
+
+<h2>Worked example</h2>
+<p>Press <em>Load example</em>: the numbers are 3, 5, 9, 10, 15 and 20 and the target is 254. No two-step or three-step route works, but there is a four-step one: 3 × 5 = 15, then 9 + 20 = 29, then 15 × 15 = 225, and finally 29 + 225 = 254. Notice the trick – the solver made a second 15 so it could square it, then added the 29 it had built on the side. That "build two parts, then join them" pattern solves a lot of hard targets.</p>
+
+<h2>Get better without the solver</h2>
+<p>Look for the multiple nearest the target, build the factor you are missing, and keep small numbers for the final correction. You can practise those habits on endless fresh puzzles in <a href="/digits-unlimited/">Digits Unlimited</a>. If you like target-number puzzles with colour clues instead, try the <a href="/mathler-solver/">Mathler solver</a>.</p>
+
+<h2>FAQ</h2>
+""" + faq_html(dsfaqs) + """
+<p class="disclaimer">Unofficial tool. Not affiliated with The New York Times Company. The solver runs entirely in your browser; your numbers are not sent anywhere.</p>
+"""
+    page("/digits-solver/", "Digits Solver – Today's Digits Answer, Step by Step",
+         "Free Digits solver: enter your six numbers and the target to get the shortest + − × ÷ solution, or the closest number when it cannot be made.",
+         body, f'<script src="/assets/digits-core.js?v={V}"></script>\n<script src="/assets/digits-solver.js?v={V}"></script>',
+         [faq_schema(dsfaqs), {"@context": "https://schema.org", "@type": "WebApplication", "name": "Digits Solver",
+          "url": DOMAIN + "/digits-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}])
+
     # ---------- Home ----------
     launch = datetime.date(2026, 11, 21)
     today_n = (datetime.date.today() - launch).days + 1
@@ -1794,6 +1956,8 @@ def build():
   <a class="card" href="/nerdle-solver/"><strong>Nerdle Solver</strong><small>Enter your guesses and colours to see every equation that still fits.</small></a>
   <a class="card" href="/mathler-unlimited/"><strong>Mathler Unlimited <span class="tag">New</span></strong><small>Find the calculation that equals the target in six tries. 5 to 8 squares & a daily.</small></a>
   <a class="card" href="/mathler-solver/"><strong>Mathler Solver</strong><small>Enter the target, your guesses and colours to see every answer that still fits.</small></a>
+  <a class="card" href="/digits-unlimited/"><strong>Digits Unlimited <span class="tag">New</span></strong><small>Combine six numbers with + − × ÷ to hit the target. 4 levels & a daily.</small></a>
+  <a class="card" href="/digits-solver/"><strong>Digits Solver</strong><small>Enter your numbers and target to get the shortest step-by-step answer.</small></a>
   <a class="card" href="/how-to-play-sumbreak/"><strong>How to Play Sumbreak</strong><small>Rules, dead spots and strategy tips.</small></a>
 </div>
 <h2>Today's free puzzle</h2>
@@ -1806,7 +1970,7 @@ def build():
 <li><strong>Always solvable</strong> puzzles, with hints and undo.</li>
 <li><strong>Fast and private</strong> – everything runs in your browser.</li>
 </ul>
-<p>Right now you can play <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, the newest daily number-merge puzzle, <a href="/queens-unlimited/">Queens Unlimited</a>, the colour-region logic puzzle with one queen per row, column and region, <a href="/tango-unlimited/">Tango Unlimited</a>, the sun-and-moon balance grid, <a href="/zip-unlimited/">Zip Unlimited</a>, the one-line path puzzle, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, the 6×6 number grid, <a href="/patches-unlimited/">Patches Unlimited</a>, the rectangle-splitting puzzle, <a href="/pips-unlimited/">Pips Unlimited</a>, the domino logic puzzle, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, the equation-guessing maths game, and <a href="/mathler-unlimited/">Mathler Unlimited</a>, the target-number maths puzzle – each with its own solver. More puzzle styles are on the way.</p>
+<p>Right now you can play <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, the newest daily number-merge puzzle, <a href="/queens-unlimited/">Queens Unlimited</a>, the colour-region logic puzzle with one queen per row, column and region, <a href="/tango-unlimited/">Tango Unlimited</a>, the sun-and-moon balance grid, <a href="/zip-unlimited/">Zip Unlimited</a>, the one-line path puzzle, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, the 6×6 number grid, <a href="/patches-unlimited/">Patches Unlimited</a>, the rectangle-splitting puzzle, <a href="/pips-unlimited/">Pips Unlimited</a>, the domino logic puzzle, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, the equation-guessing maths game, <a href="/mathler-unlimited/">Mathler Unlimited</a>, the target-number maths puzzle, and <a href="/digits-unlimited/">Digits Unlimited</a>, the reach-the-target numbers game – each with its own solver. More puzzle styles are on the way.</p>
 <h2 id="archive">Daily puzzle archive</h2>
 <p>Missed a day? Every daily puzzle we have published stays here. Pick a number to replay it – the ones you have solved on this device are ticked. Only today's puzzle counts towards your streak.</p>
 <ul class="archive" data-archive>{archive_html}</ul>
@@ -1825,7 +1989,7 @@ def build():
     # ---------- About / Contact / Privacy / Terms ----------
     page("/about/", "About Unlimited Dailies", "About Unlimited Dailies: free unlimited practice versions of popular daily puzzle games.", f"""
 <h1>About Unlimited Dailies</h1>
-<p>Unlimited Dailies is a small independent website that makes free, unlimited practice versions of popular daily puzzle styles. Our games are <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, a number-merge logic puzzle with a <a href="/sumbreak-solver/">solver</a> and a <a href="/how-to-play-sumbreak/">strategy guide</a>, <a href="/queens-unlimited/">Queens Unlimited</a>, a colour-region queen-placement puzzle with its own <a href="/queens-solver/">Queens solver</a>, <a href="/tango-unlimited/">Tango Unlimited</a>, a sun-and-moon binary grid with a <a href="/tango-solver/">Tango solver</a>, <a href="/zip-unlimited/">Zip Unlimited</a>, a numbered path puzzle with a <a href="/zip-solver/">Zip solver</a>, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, a 6×6 sudoku with a <a href="/mini-sudoku-solver/">Mini Sudoku solver</a>, <a href="/patches-unlimited/">Patches Unlimited</a>, a rectangle-splitting puzzle with a <a href="/patches-solver/">Patches solver</a>, <a href="/pips-unlimited/">Pips Unlimited</a>, a domino logic puzzle with a <a href="/pips-solver/">Pips solver</a>, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, an equation-guessing maths game with a <a href="/nerdle-solver/">Nerdle solver</a>, and <a href="/mathler-unlimited/">Mathler Unlimited</a>, a target-number maths puzzle with a <a href="/mathler-solver/">Mathler solver</a>.</p>
+<p>Unlimited Dailies is a small independent website that makes free, unlimited practice versions of popular daily puzzle styles. Our games are <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, a number-merge logic puzzle with a <a href="/sumbreak-solver/">solver</a> and a <a href="/how-to-play-sumbreak/">strategy guide</a>, <a href="/queens-unlimited/">Queens Unlimited</a>, a colour-region queen-placement puzzle with its own <a href="/queens-solver/">Queens solver</a>, <a href="/tango-unlimited/">Tango Unlimited</a>, a sun-and-moon binary grid with a <a href="/tango-solver/">Tango solver</a>, <a href="/zip-unlimited/">Zip Unlimited</a>, a numbered path puzzle with a <a href="/zip-solver/">Zip solver</a>, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, a 6×6 sudoku with a <a href="/mini-sudoku-solver/">Mini Sudoku solver</a>, <a href="/patches-unlimited/">Patches Unlimited</a>, a rectangle-splitting puzzle with a <a href="/patches-solver/">Patches solver</a>, <a href="/pips-unlimited/">Pips Unlimited</a>, a domino logic puzzle with a <a href="/pips-solver/">Pips solver</a>, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, an equation-guessing maths game with a <a href="/nerdle-solver/">Nerdle solver</a>, <a href="/mathler-unlimited/">Mathler Unlimited</a>, a target-number maths puzzle with a <a href="/mathler-solver/">Mathler solver</a>, and <a href="/digits-unlimited/">Digits Unlimited</a>, a reach-the-target numbers game with a <a href="/digits-solver/">Digits solver</a>.</p>
 <p>All puzzles are created by our own generator, and every board is checked to be solvable. The site is free to use and is supported by advertising.</p>
 <p>We are not affiliated with LinkedIn, Microsoft, The New York Times or any other game publisher. Game names are used only to describe the style of puzzle.</p>
 <p>Questions or ideas for the next game? <a href="/contact/">Contact us</a>.</p>
@@ -1874,6 +2038,7 @@ def build():
             ("/pips-unlimited/", "1.0"), ("/pips-solver/", "0.9"),
             ("/nerdle-unlimited/", "1.0"), ("/nerdle-solver/", "0.9"),
             ("/mathler-unlimited/", "1.0"), ("/mathler-solver/", "0.9"),
+            ("/digits-unlimited/", "1.0"), ("/digits-solver/", "0.9"),
             ("/about/", "0.3"), ("/contact/", "0.3"), ("/privacy-policy/", "0.2"), ("/terms/", "0.2")]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{DOMAIN}{u}</loc><lastmod>{TODAY}</lastmod><priority>{p}</priority></url>\n" for u, p in urls)

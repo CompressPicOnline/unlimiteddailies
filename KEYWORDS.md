@@ -29,7 +29,16 @@ Property: sc-domain:unlimiteddailies.com. Data lags 2–3 days.
 | infinite daily | / | 5 | 1 | 2026-11-27 | ignore (brand-ish variant) |
 | sumbreak games / sumbreak puzzel | /sumbreak-unlimited/ / solver | 11 / 17 | 2 / 1 | 2026-11-25 | ignore (variants) |
 
-Last full sweep: 2026-11-26 (Thursday; 28 days, data to 24 Nov, 21 query+page rows). Worked in: /sumbreak-solver/ title+meta CTR fix (56 impr, pos 8.9, 0 clicks) and new worked example (sumbreak solution/answer). "sumbreak" head term slipped to ~14 (how-to 33 impr). No query yet deserves its own page (4B skipped: no proven demand).
+| sumbreak puzzles | /sumbreak-unlimited/ | 12 | 3 | 2026-12-03 | already covered (H2 "Why play unlimited Sumbreak puzzles?") |
+| games like sumbreak | /sumbreak-unlimited/ | 1 | 1 | 2026-12-03 | worked in 3 Dec (FAQ "Are there games like Sumbreak?" + JSON-LD) |
+| nerdle answer / nerdle unlimited / nerdle solver | /nerdle-solver/, /nerdle-unlimited/ | 10 / 6.3 / 19 | 4 / 5 / 2 | 2026-12-03 | covered by titles/H1; pages new (<5 days) – recheck |
+| pips unlimited | /pips-unlimited/ | 26.5 | 4 | 2026-12-03 | in title/H1; page changed 1 Dec – recheck |
+| tango unlimited | /tango-unlimited/ | 39 | 7 | 2026-11-27 | in title/H1; pos >30 – recheck |
+| sumbreak hint / sumbreak rules | /sumbreak-solver/ / /how-to-play-sumbreak/ | 30 / 10 | 1 / 1 | 2026-12-03 | covered (hint section / rules H2); low volume |
+| mini pips, guess what nerdle, pips unlimited unblocked, online mini sudoku, zip solution, todays tango | various | 8–86 | 1–2 | 2026-12-03 | watch (1–2 impressions) |
+
+Last full sweep: 2026-12-03 (Thursday; 28 days to 2 Dec, 62 query+page rows). Worked in: "games like sumbreak" → FAQ on /sumbreak-unlimited/. Other candidates covered or on pages changed <5 days. Cannibalization seen for Monday 6B: "sumbreak unlimited" (/sumbreak-unlimited/ 10.8, 42 impr vs home 14.4, 16), "sumbreak game" (home 19.3, 6 vs /sumbreak-unlimited/ 33, 8), "sumbreak game unlimited" (home 12.3, 6 vs unlimited 9, 2), "sumbreak" (how-to 15, 41 vs unlimited 16, 13). 4B guide skipped: no query with proven demand for its own page.
+Previous full sweep: 2026-11-26 (Thursday; 28 days, data to 24 Nov, 21 query+page rows). Worked in: /sumbreak-solver/ title+meta CTR fix (56 impr, pos 8.9, 0 clicks) and new worked example (sumbreak solution/answer). "sumbreak" head term slipped to ~14 (how-to 33 impr). No query yet deserves its own page (4B skipped: no proven demand).
 Previous full sweep: 2026-11-24 (file created; data to 2026-11-21 only).
 Daily check 2026-11-25 (data to 23 Nov): new queries logged above; no page edited for keywords because every page changed in the last 5 days (rule) – next full sweep Thursday 26 Nov.
 

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  function gtag(){dataLayer.push(arguments);}
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-52WF64FM"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Digits Solver – Today's Digits Answer, Step by Step</title>
+<meta name="description" content="Free Digits solver: enter your six numbers and the target to get the shortest + − × ÷ solution, or the closest number when it cannot be made.">
+<link rel="canonical" href="https://unlimiteddailies.com/digits-solver/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Unlimited Dailies">
+<meta property="og:title" content="Digits Solver – Today's Digits Answer, Step by Step">
+<meta property="og:description" content="Free Digits solver: enter your six numbers and the target to get the shortest + − × ÷ solution, or the closest number when it cannot be made.">
+<meta property="og:url" content="https://unlimiteddailies.com/digits-solver/">
+<meta property="og:image" content="https://unlimiteddailies.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2f6fed">
+<meta name="monetag" content="c643b64e9fb0e1e28f59dc44caa0c5cc">
+<meta name="msvalidate.01" content="DCD9377743936F2F6B4B5754198E0DD4">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css?v=14">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "name": "Digits Solver breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Unlimited Dailies", "item": "https://unlimiteddailies.com/"}, {"@type": "ListItem", "position": 2, "name": "Digits Solver", "item": "https://unlimiteddailies.com/digits-solver/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I solve today's Digits-style puzzle?", "acceptedAnswer": {"@type": "Answer", "text": "Type the six numbers from your puzzle, separated by spaces or commas, and the target, then press Solve. The solver shows the shortest list of steps it found, one calculation per line, so you can copy them into your game."}}, {"@type": "Question", "name": "What if the target cannot be reached?", "acceptedAnswer": {"@type": "Answer", "text": "Then the solver says so and shows the closest number you can make and how. In games that give stars or points for getting close, that is the best answer available."}}, {"@type": "Question", "name": "Does it follow the usual rules?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Each number is used at most once, subtraction must stay positive, division must be exact and only whole numbers are produced – the same rules as our <a href=\"/digits-unlimited/\">Digits Unlimited</a> game and most target-number puzzles."}}, {"@type": "Question", "name": "How many numbers can I enter?", "acceptedAnswer": {"@type": "Answer", "text": "From two to six numbers, each up to 9999, and a target up to 99999. Six numbers is the usual size."}}, {"@type": "Question", "name": "Is it fast?", "acceptedAnswer": {"@type": "Answer", "text": "Usually it answers in well under a second. It searches short solutions first and runs in a background thread, so the page never freezes; very large searches stop after eight seconds with the closest result."}}, {"@type": "Question", "name": "Is my puzzle sent anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The search runs entirely in your browser and nothing you type is uploaded or stored."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Digits Solver", "url": "https://unlimiteddailies.com/digits-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><span>∞</span> Unlimited Dailies</a>
+<nav class="top"><a href="/sumbreak-unlimited/">Sumbreak</a><a href="/queens-unlimited/">Queens</a><a href="/tango-unlimited/">Tango</a><a href="/zip-unlimited/">Zip</a><a href="/mini-sudoku-unlimited/">Mini Sudoku</a><a href="/patches-unlimited/">Patches</a><a href="/pips-unlimited/">Pips</a><a href="/nerdle-unlimited/">Nerdle</a><a href="/mathler-unlimited/">Mathler</a><a href="/digits-unlimited/">Digits</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>Digits Solver – Find the Answer to Any Target Numbers Puzzle</h1>
+<p class="lead">Enter your six numbers and the target. The solver finds the shortest way to make it with + − × ÷ – or the closest number if it cannot be made.</p>
+<form id="dsolver" class="card" autocomplete="off">
+  <p><label>Your numbers: <input name="nums" inputmode="numeric" placeholder="e.g. 3 5 9 10 15 20" style="font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;width:14em;max-width:100%;background:var(--card);color:var(--ink)"></label></p>
+  <p><label>Target: <input name="target" inputmode="numeric" maxlength="5" placeholder="e.g. 254" style="font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;width:6em;background:var(--card);color:var(--ink)"></label></p>
+  <button class="btn primary" type="submit">Solve</button>
+  <button class="btn" type="button" data-example>Load example</button>
+  <button class="btn" type="button" data-clear>Clear</button>
+</form>
+<div id="dsolver-out" aria-live="polite"></div>
+<div class="ad-slot"></div>
+
+<h2>Stuck on today's Digits? Get the answer in two steps</h2>
+<ol>
+<li><strong>Type the numbers</strong> from your puzzle in any order, separated by spaces or commas.</li>
+<li><strong>Type the target and press Solve.</strong> You get a numbered list of calculations such as "3 × 5 = 15". Do them in order in your game and the last one lands on the target.</li>
+</ol>
+<p>Want to check your own idea instead? Work out the first step yourself, then enter the numbers you have left – the solver tells you whether the target is still reachable from there.</p>
+
+<h2>How the solver works</h2>
+<p>The solver tries every pair of numbers with every allowed sign, replaces the pair with the result and repeats. It looks for one-step answers first, then two-step answers, and so on, so the first solution it finds is also one of the shortest. Sets of numbers it has already examined are remembered and skipped, which cuts millions of combinations down to a few thousand. Because addition and multiplication do not depend on order, it only tries those once per pair, and it never multiplies or divides by 1 because that changes nothing.</p>
+<p>While searching it also keeps the number that came closest to the target. If no exact answer exists, that closest value and its steps are shown instead.</p>
+
+<h2>Worked example</h2>
+<p>Press <em>Load example</em>: the numbers are 3, 5, 9, 10, 15 and 20 and the target is 254. No two-step or three-step route works, but there is a four-step one: 3 × 5 = 15, then 9 + 20 = 29, then 15 × 15 = 225, and finally 29 + 225 = 254. Notice the trick – the solver made a second 15 so it could square it, then added the 29 it had built on the side. That "build two parts, then join them" pattern solves a lot of hard targets.</p>
+
+<h2>Get better without the solver</h2>
+<p>Look for the multiple nearest the target, build the factor you are missing, and keep small numbers for the final correction. You can practise those habits on endless fresh puzzles in <a href="/digits-unlimited/">Digits Unlimited</a>. If you like target-number puzzles with colour clues instead, try the <a href="/mathler-solver/">Mathler solver</a>.</p>
+
+<h2>FAQ</h2>
+<div class="faq"><details><summary>How do I solve today's Digits-style puzzle?</summary><p>Type the six numbers from your puzzle, separated by spaces or commas, and the target, then press Solve. The solver shows the shortest list of steps it found, one calculation per line, so you can copy them into your game.</p></details><details><summary>What if the target cannot be reached?</summary><p>Then the solver says so and shows the closest number you can make and how. In games that give stars or points for getting close, that is the best answer available.</p></details><details><summary>Does it follow the usual rules?</summary><p>Yes. Each number is used at most once, subtraction must stay positive, division must be exact and only whole numbers are produced – the same rules as our <a href="/digits-unlimited/">Digits Unlimited</a> game and most target-number puzzles.</p></details><details><summary>How many numbers can I enter?</summary><p>From two to six numbers, each up to 9999, and a target up to 99999. Six numbers is the usual size.</p></details><details><summary>Is it fast?</summary><p>Usually it answers in well under a second. It searches short solutions first and runs in a background thread, so the page never freezes; very large searches stop after eight seconds with the closest result.</p></details><details><summary>Is my puzzle sent anywhere?</summary><p>No. The search runs entirely in your browser and nothing you type is uploaded or stored.</p></details></div>
+<p class="disclaimer">Unofficial tool. Not affiliated with The New York Times Company. The solver runs entirely in your browser; your numbers are not sent anywhere.</p>
+</div></main>
+<footer class="site"><div class="wrap">
+<p><a href="/">Home</a><a href="/sumbreak-unlimited/">Sumbreak Unlimited</a><a href="/sumbreak-solver/">Sumbreak Solver</a><a href="/how-to-play-sumbreak/">How to Play Sumbreak</a><a href="/queens-unlimited/">Queens Unlimited</a><a href="/queens-solver/">Queens Solver</a><a href="/tango-unlimited/">Tango Unlimited</a><a href="/tango-solver/">Tango Solver</a><a href="/zip-unlimited/">Zip Unlimited</a><a href="/zip-solver/">Zip Solver</a><a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a><a href="/mini-sudoku-solver/">Mini Sudoku Solver</a><a href="/patches-unlimited/">Patches Unlimited</a><a href="/patches-solver/">Patches Solver</a><a href="/pips-unlimited/">Pips Unlimited</a><a href="/pips-solver/">Pips Solver</a><a href="/nerdle-unlimited/">Nerdle Unlimited</a><a href="/nerdle-solver/">Nerdle Solver</a><a href="/mathler-unlimited/">Mathler Unlimited</a><a href="/mathler-solver/">Mathler Solver</a><a href="/digits-unlimited/">Digits Unlimited</a><a href="/digits-solver/">Digits Solver</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></p>
+<p>© 2026 Unlimited Dailies. Free, unofficial practice puzzles. Not affiliated with, endorsed by or connected to LinkedIn Corporation, Microsoft, The New York Times Company or the makers of Nerdle or Mathler. "Sumbreak", "Queens", "Tango", "Zip", "Mini Sudoku", "Patches", "Pips", "Nerdle", "Mathler" and "Digits" are used only to describe puzzle styles.</p>
+</div></footer>
+<script src="/assets/digits-core.js?v=14"></script>
+<script src="/assets/digits-solver.js?v=14"></script><script>
+/* Monetag vignette: loaded a few seconds after the page opens so the first view is never blocked.
+   Vignette ads only appear when the visitor follows a link (e.g. "Next puzzle" after a win),
+   never in the middle of a game. */
+(function(){var load=function(){var s=document.createElement('script');s.dataset.zone='12312406';s.src='https://n6wxm.com/vignette.min.js';s.async=true;document.body.appendChild(s);};
+if(document.readyState==='complete')setTimeout(load,4000);else window.addEventListener('load',function(){setTimeout(load,4000);});})();
+</script>
+</body>
+</html>

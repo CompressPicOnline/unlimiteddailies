@@ -228,3 +228,12 @@ nav.top a{margin-left:0;white-space:nowrap}
 .nsdel{border:0;background:none;color:var(--muted);font-size:1.1rem;cursor:pointer}
 .nslist{word-spacing:2px;font-family:ui-monospace,monospace}
 .mtarget{text-align:center;font-size:1.15rem;margin:4px 0 8px}.mtarget strong{font-size:1.7rem}
+.dtiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:330px;margin:8px auto}
+.dtile{aspect-ratio:1.4;display:flex;align-items:center;justify-content:center;font:800 clamp(1.2rem,6vw,1.7rem) system-ui,sans-serif;border:2px solid var(--line);border-radius:50px;background:var(--card);color:var(--ink);cursor:pointer;padding:0}
+.dtile.empty{border-style:dashed;opacity:.35;cursor:default}
+.dtile.sel{border-color:#2f6fd6;background:#2f6fd6;color:#fff}
+.dtile.hit{border-color:#16866b;background:#16866b;color:#fff}
+.dops{display:flex;gap:8px;justify-content:center;margin:10px auto}
+.dops button{font:800 1.4rem system-ui,sans-serif;width:56px;height:48px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer}
+.dops button[aria-pressed=true]{background:#2f6fd6;border-color:#2f6fd6;color:#fff}
+.dlog{max-width:330px;margin:6px auto;padding-left:1.4em;color:var(--muted);font-size:.95rem}
