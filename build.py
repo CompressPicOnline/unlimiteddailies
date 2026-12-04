@@ -7,10 +7,10 @@ SITE = "Unlimited Dailies"
 EMAIL = "contact@unlimiteddailies.com"
 TODAY = datetime.date.today().isoformat()
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
-V = "14"  # bump to bust asset cache
+V = "15"  # bump to bust asset cache
 INDEXNOW_KEY = "3753766b9ea89f1d1682ceed22f858eb"  # IndexNow key file served at /<key>.txt
 
-NAV = [("/sumbreak-unlimited/", "Sumbreak"), ("/queens-unlimited/", "Queens"), ("/tango-unlimited/", "Tango"), ("/zip-unlimited/", "Zip"), ("/mini-sudoku-unlimited/", "Mini Sudoku"), ("/patches-unlimited/", "Patches"), ("/pips-unlimited/", "Pips"), ("/nerdle-unlimited/", "Nerdle"), ("/mathler-unlimited/", "Mathler"), ("/digits-unlimited/", "Digits")]
+NAV = [("/sumbreak-unlimited/", "Sumbreak"), ("/queens-unlimited/", "Queens"), ("/tango-unlimited/", "Tango"), ("/zip-unlimited/", "Zip"), ("/mini-sudoku-unlimited/", "Mini Sudoku"), ("/patches-unlimited/", "Patches"), ("/pips-unlimited/", "Pips"), ("/nerdle-unlimited/", "Nerdle"), ("/mathler-unlimited/", "Mathler"), ("/digits-unlimited/", "Digits"), ("/sumplete-unlimited/", "Sumplete")]
 
 def head(title, desc, path, extra_schema=None, noindex=False):
     url = DOMAIN + path
@@ -62,7 +62,7 @@ def head(title, desc, path, extra_schema=None, noindex=False):
 
 FOOT = f"""</div></main>
 <footer class="site"><div class="wrap">
-<p><a href="/">Home</a><a href="/sumbreak-unlimited/">Sumbreak Unlimited</a><a href="/sumbreak-solver/">Sumbreak Solver</a><a href="/how-to-play-sumbreak/">How to Play Sumbreak</a><a href="/queens-unlimited/">Queens Unlimited</a><a href="/queens-solver/">Queens Solver</a><a href="/tango-unlimited/">Tango Unlimited</a><a href="/tango-solver/">Tango Solver</a><a href="/zip-unlimited/">Zip Unlimited</a><a href="/zip-solver/">Zip Solver</a><a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a><a href="/mini-sudoku-solver/">Mini Sudoku Solver</a><a href="/patches-unlimited/">Patches Unlimited</a><a href="/patches-solver/">Patches Solver</a><a href="/pips-unlimited/">Pips Unlimited</a><a href="/pips-solver/">Pips Solver</a><a href="/nerdle-unlimited/">Nerdle Unlimited</a><a href="/nerdle-solver/">Nerdle Solver</a><a href="/mathler-unlimited/">Mathler Unlimited</a><a href="/mathler-solver/">Mathler Solver</a><a href="/digits-unlimited/">Digits Unlimited</a><a href="/digits-solver/">Digits Solver</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></p>
+<p><a href="/">Home</a><a href="/sumbreak-unlimited/">Sumbreak Unlimited</a><a href="/sumbreak-solver/">Sumbreak Solver</a><a href="/how-to-play-sumbreak/">How to Play Sumbreak</a><a href="/queens-unlimited/">Queens Unlimited</a><a href="/queens-solver/">Queens Solver</a><a href="/tango-unlimited/">Tango Unlimited</a><a href="/tango-solver/">Tango Solver</a><a href="/zip-unlimited/">Zip Unlimited</a><a href="/zip-solver/">Zip Solver</a><a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a><a href="/mini-sudoku-solver/">Mini Sudoku Solver</a><a href="/patches-unlimited/">Patches Unlimited</a><a href="/patches-solver/">Patches Solver</a><a href="/pips-unlimited/">Pips Unlimited</a><a href="/pips-solver/">Pips Solver</a><a href="/nerdle-unlimited/">Nerdle Unlimited</a><a href="/nerdle-solver/">Nerdle Solver</a><a href="/mathler-unlimited/">Mathler Unlimited</a><a href="/mathler-solver/">Mathler Solver</a><a href="/digits-unlimited/">Digits Unlimited</a><a href="/digits-solver/">Digits Solver</a><a href="/sumplete-unlimited/">Sumplete Unlimited</a><a href="/sumplete-solver/">Sumplete Solver</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></p>
 <p>© {datetime.date.today().year} {SITE}. Free, unofficial practice puzzles. Not affiliated with, endorsed by or connected to LinkedIn Corporation, Microsoft, The New York Times Company or the makers of Nerdle or Mathler. "Sumbreak", "Queens", "Tango", "Zip", "Mini Sudoku", "Patches", "Pips", "Nerdle", "Mathler" and "Digits" are used only to describe puzzle styles.</p>
 </div></footer>
 """
@@ -1922,6 +1922,163 @@ def build():
           "url": DOMAIN + "/digits-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}])
 
+    # ---------- Sumplete unlimited ----------
+    spfaqs = [
+        ("What is Sumplete Unlimited?", "Sumplete Unlimited is a free, unofficial practice version of the Sumplete-style number puzzle. You get a square grid of numbers with a total beside every row and below every column, and you cross out numbers until each row and column adds up to its total. Every grid is made by our own generator, so you can play as many as you like."),
+        ("How do I play Sumplete?", "Tap a number once to cross it out and tap it again to circle it as a number you are sure stays. A third tap clears it. The totals turn green as soon as the numbers you have not crossed out add up to them. When every row and column total is green, the puzzle is solved."),
+        ("Does every puzzle have exactly one answer?", "Yes. Before a grid is shown, our solver tries every possible way of crossing out numbers and only keeps the grid if exactly one way matches all the totals. That means every puzzle can be solved by reasoning, without guessing."),
+        ("What is the difference between the levels?", "Easy is a 4×4 grid, Medium 5×5 and Hard 6×6, all with numbers from 1 to 9. Expert is a 7×7 grid with numbers up to 19, so the sums are bigger and there are many more combinations to consider. The Daily puzzle is a 5×5 grid that is the same for everyone each day."),
+        ("What does circling a number do?", "Circling is just a note for yourself: it marks a number you have proved must stay. It does not change the sums, because a number that is not crossed out always counts. Circles help you keep track on bigger grids."),
+        ("What does the Hint button do?", "It fixes the first number that you marked the wrong way. If nothing is wrong, it crosses out or circles the next number for you and tells you which one it was. Hints are counted in the result you share."),
+        ("Is there a Sumplete solver?", "Yes. In the <a href=\"/sumplete-solver/\">Sumplete solver</a> you type the numbers and totals of any grid from 2×2 to 8×8, and it shows which numbers to cross out."),
+        ("Is this the official Sumplete game?", "No. Unlimited Dailies is an independent website and is not connected to the makers of Sumplete. We only use the general rule of crossing out numbers to match row and column totals; the puzzles, design and text here are our own."),
+        ("Can I play on my phone?", "Yes. The game works in any modern browser on a phone, tablet or computer with no app, account or download. Your stats and daily streak are kept only on your own device."),
+    ]
+    spgame_schema = {
+        "@context": "https://schema.org", "@type": ["VideoGame", "WebApplication"],
+        "name": "Sumplete Unlimited", "url": DOMAIN + "/sumplete-unlimited/",
+        "description": "Free unlimited Sumplete-style puzzles: cross out numbers until every row and column matches its total. Four levels and a daily puzzle.",
+        "applicationCategory": "GameApplication", "operatingSystem": "Any (web browser)",
+        "genre": ["Puzzle", "Math puzzle", "Logic puzzle"], "gamePlatform": "Web browser", "playMode": "SinglePlayer",
+        "isAccessibleForFree": True, "inLanguage": "en",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "publisher": {"@type": "Organization", "name": SITE, "url": DOMAIN}
+    }
+    spgame = """
+<div id="sgame" data-default="easy">
+  <div class="levels" role="group" aria-label="Choose difficulty">
+    <button type="button" data-level-btn="daily">Daily</button>
+    <button type="button" data-level-btn="easy">Easy</button>
+    <button type="button" data-level-btn="medium">Medium</button>
+    <button type="button" data-level-btn="hard">Hard</button>
+    <button type="button" data-level-btn="expert">Expert</button>
+  </div>
+  <div class="meta"><span data-puzzle-title>Loading…</span><span>⏱ <span data-timer>0:00</span></span></div>
+  <div class="sgrid" aria-label="Number grid with row and column totals"></div>
+  <p class="game-msg" aria-live="polite"></p>
+  <div class="ctrl">
+    <button type="button" data-action="undo">↶ Undo</button>
+    <button type="button" data-action="restart">Restart</button>
+    <button type="button" data-action="hint">💡 Hint</button>
+    <button type="button" data-action="new">New puzzle →</button>
+  </div>
+  <p class="stats" data-stats></p>
+</div>
+<div class="modal" id="win-modal" hidden role="dialog" aria-modal="true" aria-labelledby="win-title">
+  <div class="card">
+    <h2 id="win-title" style="margin-top:0">✅ Grid balanced!</h2>
+    <p data-win-text></p>
+    <a class="btn primary" data-next href="#" style="text-decoration:none;display:inline-block">Next puzzle</a>
+    <button type="button" class="btn" data-share>Share result</button>
+    <button type="button" class="btn" data-close>Close</button>
+    <p class="more-games">Try another game: <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a> – merge numbers to one tile – <a href="/digits-unlimited/">Digits Unlimited</a> or <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>.</p>
+  </div>
+</div>
+"""
+    body = f"""
+<h1>Sumplete Unlimited – Free Sumplete Game Online, Endless Grids</h1>
+<p class="lead">Cross out numbers until every row and column adds up to its total. Endless new grids from 4×4 to 7×7, a free daily puzzle, hints and undo – no login.</p>
+{spgame}
+<div class="ad-slot"></div>
+
+<h2>How to play Sumplete</h2>
+<ol>
+<li><strong>Read the totals.</strong> The number at the end of each row and below each column is the sum that row or column must reach.</li>
+<li><strong>Cross out numbers that do not belong.</strong> Tap a number once to cross it out. Everything you do not cross out counts towards the sums.</li>
+<li><strong>Circle the numbers you are sure about.</strong> Tap again to circle a number that must stay; a third tap clears it. Circles are only notes for you.</li>
+<li><strong>Balance the whole grid.</strong> A total turns green when its row or column adds up. When all of them are green, you win.</li>
+</ol>
+<p>Already playing a Sumplete grid somewhere else and stuck? Type it into the <a href="/sumplete-solver/">Sumplete solver</a> to see which numbers go.</p>
+
+<h2>Why play unlimited Sumplete?</h2>
+<p>Sumplete looks like simple addition, but every grid is really a small logic puzzle: each row has several ways to reach its total, and only one of them also fits every column. Solving one grid a day is a nice habit; solving ten in a row is how you start to see the patterns – which numbers are too big to stay, which pairs always go together, which columns are already finished. Here there is no daily limit. Start on the 4×4 Easy grids, move up when they take under a minute, and try Expert when you want sums in the fifties and numbers up to 19. It is also a handy addition warm-up for students, because it trains quick mental sums and checking without feeling like a worksheet.</p>
+
+<h2>Features</h2>
+<ul>
+<li><strong>Unlimited grids</strong> on four levels – Easy 4×4, Medium 5×5, Hard 6×6 and Expert 7×7 – each with a number you can share.</li>
+<li><strong>Exactly one answer per grid</strong>, checked by our own solver before you see it, so logic always works and guessing is never needed.</li>
+<li><strong>A daily Sumplete-style puzzle</strong> of our own, the same for everyone, with a streak and an archive of past dailies.</li>
+<li><strong>Live totals</strong> that turn green when a row or column is right, plus undo, restart and a hint that fixes your first mistake.</li>
+<li><strong>Share your result</strong> with your time and grid size – no answers are given away.</li>
+<li>Works on phone and desktop, loads fast, no sign-up; stats stay on your device.</li>
+</ul>
+
+<h2>Sumplete strategy: tips that solve most grids</h2>
+<h3>1. Start with the tightest row or column</h3>
+<p>Compare each total with the sum of all numbers in that line. If a row of 7, 2 and 5 has a total of 12, the difference is 2 – so exactly the numbers adding to 2 must be crossed out, and here that can only be the 2. Lines where the difference is small or equal to a single number are the easiest place to begin.</p>
+<h3>2. Cross out anything bigger than the gap it would leave</h3>
+<p>If a column total is 9 and the column holds a 13 (on Expert), the 13 can never stay. In the same way, a number larger than the whole total of its row is always crossed out. Clearing these first makes the remaining combinations much shorter.</p>
+<h3>3. Count the combinations, then check the crossing line</h3>
+<p>When a row has two or three possible ways to reach its total, write them down mentally and test each against the columns the numbers sit in. Usually only one option leaves every column still reachable. The cell where the options disagree is the one to look at next.</p>
+<h3>4. Use parity</h3>
+<p>If a row's total is odd, the numbers you keep must contain an odd count of odd numbers. That simple even/odd check often rules out half the options on big grids.</p>
+<h3>5. Circle as you prove</h3>
+<p>On 6×6 and 7×7 grids it is easy to forget why you decided a number must stay. Circle it the moment you are sure. Then, when a row's circled numbers already reach the total, every other number in that row can be crossed out at once.</p>
+
+<h2>Worked example</h2>
+<p>Medium puzzle #1 starts with the top row <strong>7 9 3 6 3</strong> and a row total of <strong>25</strong>. The whole row adds to 28, so numbers worth exactly 3 must go – one of the two 3s. Now look at row 4: <strong>2 5 2 5 9</strong> with a total of only <strong>7</strong>. The 9 is bigger than 7, so it is crossed out at once, and the kept numbers must be a 2 and a 5. The fourth column (6, 5, 8, 5, 1) must reach 20; its numbers add to 25, so a 5 has to go – and testing both 5s against their rows shows that the one in row 4 is the one to cross out. Keep chaining like this – row gap, column check, cross or circle – and the whole grid falls into place without a single guess.</p>
+
+<h2>Sumplete daily archive</h2>
+<p>Past daily puzzles stay playable here. Archive puzzles count towards your stats; only today's puzzle extends your streak.</p>
+{{game_archive(datetime.date(2026, 12, 4), "/sumplete-unlimited/")}}
+
+<h2>Frequently asked questions</h2>
+{{faq_html(spfaqs)}}
+<p class="disclaimer">Unlimited Dailies is an independent website. It is not affiliated with, sponsored by or endorsed by the makers of Sumplete. "Sumplete" is used only to describe the puzzle style. Every puzzle on this page is created by our own code.</p>
+"""
+    page("/sumplete-unlimited/", "Sumplete Unlimited – Free Sumplete Game, Endless Grids",
+         "Play Sumplete unlimited for free: cross out numbers so every row and column hits its total. 4×4 to 7×7 grids, a daily puzzle, hints, no sign-up.",
+         body, f'<script src="/assets/sumplete-core.js?v={V}"></script>\n<script src="/assets/sumplete.js?v={V}"></script>', [spgame_schema, faq_schema(spfaqs)])
+
+    # ---------- Sumplete solver ----------
+    spsfaqs = [
+        ("How do I solve today's Sumplete puzzle?", "Choose the grid size, type every number of your grid, the total at the end of each row and the total below each column, then press Solve. The numbers to cross out are shown struck through and listed by row and column."),
+        ("What if the solver says there is no answer?", "Then no set of crossed-out numbers can match all the totals you typed. Almost always that means one number or total was typed wrong – check the row and column it reports as you compare with your game."),
+        ("What if a grid has more than one answer?", "Well-made Sumplete grids have exactly one answer, and the solver tells you when that is the case. If your grid has several, it shows one of them and says so."),
+        ("Which grid sizes are supported?", "Any square grid from 2×2 to 8×8, with numbers and totals from 1 to 999. That covers the usual 3×3 to 7×7 Sumplete-style grids and bigger custom ones."),
+        ("Is my grid sent anywhere?", "No. The solver runs completely in your browser. Nothing you type is uploaded or stored."),
+    ]
+    body = """
+<h1>Sumplete Solver – Find Which Numbers to Cross Out</h1>
+<p class="lead">Type your grid and its row and column totals. The solver finds which numbers to delete – and tells you if the answer is unique.</p>
+<form id="spsolver" class="card" autocomplete="off">
+  <p><label>Grid size: <select name="size" style="font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)"><option value="3">3×3</option><option value="4">4×4</option><option value="5" selected>5×5</option><option value="6">6×6</option><option value="7">7×7</option><option value="8">8×8</option><option value="2">2×2</option></select></label></p>
+  <div class="sgrid" aria-label="Your grid: numbers, row totals on the right, column totals at the bottom"></div>
+  <button class="btn primary" type="submit">Solve</button>
+  <button class="btn" type="button" data-example>Load example</button>
+  <button class="btn" type="button" data-clear>Clear</button>
+</form>
+<div id="spsolver-out" aria-live="polite"></div>
+<div class="ad-slot"></div>
+
+<h2>Stuck on today's Sumplete? Get the answer in three steps</h2>
+<ol>
+<li><strong>Pick the grid size</strong> of your puzzle.</li>
+<li><strong>Type the numbers row by row.</strong> The last box of each row is that row's total; the bottom row of boxes holds the column totals.</li>
+<li><strong>Press Solve.</strong> Numbers to cross out are struck through, the ones that stay get a green ring, and a list below names each one by row and column.</li>
+</ol>
+<p>Want only a nudge? Look at a single row in the answer, cross those numbers out in your game, and solve the rest yourself.</p>
+
+<h2>How the solver works</h2>
+<p>For every row, the solver first lists each way of keeping numbers that reaches the row total – on a 5×5 grid that is at most 32 options per row, usually far fewer. It then builds the grid row by row, choosing one option per row, and keeps a running count of what each column still needs. As soon as a column would go below zero, or would need more than the numbers left beneath it can give, that branch is dropped. This pruning makes even 8×8 grids solve in a few milliseconds. The search does not stop at the first answer: it looks for a second one, which is how it can tell you whether your puzzle's answer is unique.</p>
+
+<h2>Worked example</h2>
+<p>Press <em>Load example</em> to fill a 4×4 grid. Row 1 is <strong>1 5 3 8</strong> with a total of 6. The 8 is already too big, and among 1, 5 and 3 only 1 + 5 makes 6, so the 3 and the 8 are crossed out. Row 3, <strong>9 3 5 6</strong>, has a total of 23 – exactly the sum of all four numbers – so nothing there is crossed out. In row 2, <strong>3 6 3 7</strong> must reach 13: that could be 6 + 7 or 3 + 3 + 7. The second column decides it: 5 + 6 + 3 + 8 = 22 but the total is 16, so a 6 must go, and the 6 in row 2 is the only one. Row 4, <strong>8 8 4 4</strong> with total 16, must lose 8 – either one 8 or both 4s – and the first column (1 + 3 + 9 + 8 = 21, total 13) shows it is the first 8. Four rows, four quick deductions – the solver confirms this is the only answer.</p>
+
+<h2>Practise without the solver</h2>
+<p>The fastest way to need the solver less is to play lots of small grids: the gap between a row's sum and its total tells you most of what you need. You can play endless grids with exactly one answer each in <a href="/sumplete-unlimited/">Sumplete Unlimited</a>. If you like number logic with merging tiles instead, try the <a href="/sumbreak-solver/">Sumbreak solver</a>.</p>
+
+<h2>FAQ</h2>
+""" + faq_html(spsfaqs) + """
+<p class="disclaimer">Unofficial tool. Not affiliated with the makers of Sumplete. The solver runs entirely in your browser; your grid is not sent anywhere.</p>
+"""
+    page("/sumplete-solver/", "Sumplete Solver – Today's Sumplete Answer in Seconds",
+         "Free Sumplete solver: enter your grid with its row and column totals to see which numbers to cross out, from 2×2 to 8×8, and whether it is unique.",
+         body, f'<script src="/assets/sumplete-core.js?v={V}"></script>\n<script src="/assets/sumplete-solver.js?v={V}"></script>',
+         [faq_schema(spsfaqs), {"@context": "https://schema.org", "@type": "WebApplication", "name": "Sumplete Solver",
+          "url": DOMAIN + "/sumplete-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}])
+
     # ---------- Home ----------
     launch = datetime.date(2026, 11, 21)
     today_n = (datetime.date.today() - launch).days + 1
@@ -1958,6 +2115,8 @@ def build():
   <a class="card" href="/mathler-solver/"><strong>Mathler Solver</strong><small>Enter the target, your guesses and colours to see every answer that still fits.</small></a>
   <a class="card" href="/digits-unlimited/"><strong>Digits Unlimited <span class="tag">New</span></strong><small>Combine six numbers with + − × ÷ to hit the target. 4 levels & a daily.</small></a>
   <a class="card" href="/digits-solver/"><strong>Digits Solver</strong><small>Enter your numbers and target to get the shortest step-by-step answer.</small></a>
+  <a class="card" href="/sumplete-unlimited/"><strong>Sumplete Unlimited <span class="tag">New</span></strong><small>Cross out numbers until every row and column hits its total. 4×4 to 7×7 & a daily.</small></a>
+  <a class="card" href="/sumplete-solver/"><strong>Sumplete Solver</strong><small>Type your grid and totals to see which numbers to cross out.</small></a>
   <a class="card" href="/how-to-play-sumbreak/"><strong>How to Play Sumbreak</strong><small>Rules, dead spots and strategy tips.</small></a>
 </div>
 <h2>Today's free puzzle</h2>
@@ -1970,7 +2129,7 @@ def build():
 <li><strong>Always solvable</strong> puzzles, with hints and undo.</li>
 <li><strong>Fast and private</strong> – everything runs in your browser.</li>
 </ul>
-<p>Right now you can play <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, the newest daily number-merge puzzle, <a href="/queens-unlimited/">Queens Unlimited</a>, the colour-region logic puzzle with one queen per row, column and region, <a href="/tango-unlimited/">Tango Unlimited</a>, the sun-and-moon balance grid, <a href="/zip-unlimited/">Zip Unlimited</a>, the one-line path puzzle, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, the 6×6 number grid, <a href="/patches-unlimited/">Patches Unlimited</a>, the rectangle-splitting puzzle, <a href="/pips-unlimited/">Pips Unlimited</a>, the domino logic puzzle, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, the equation-guessing maths game, <a href="/mathler-unlimited/">Mathler Unlimited</a>, the target-number maths puzzle, and <a href="/digits-unlimited/">Digits Unlimited</a>, the reach-the-target numbers game – each with its own solver. More puzzle styles are on the way.</p>
+<p>Right now you can play <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, the newest daily number-merge puzzle, <a href="/queens-unlimited/">Queens Unlimited</a>, the colour-region logic puzzle with one queen per row, column and region, <a href="/tango-unlimited/">Tango Unlimited</a>, the sun-and-moon balance grid, <a href="/zip-unlimited/">Zip Unlimited</a>, the one-line path puzzle, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, the 6×6 number grid, <a href="/patches-unlimited/">Patches Unlimited</a>, the rectangle-splitting puzzle, <a href="/pips-unlimited/">Pips Unlimited</a>, the domino logic puzzle, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, the equation-guessing maths game, <a href="/mathler-unlimited/">Mathler Unlimited</a>, the target-number maths puzzle, <a href="/digits-unlimited/">Digits Unlimited</a>, the reach-the-target numbers game, and <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, the cross-out-to-match-the-totals grid – each with its own solver. More puzzle styles are on the way.</p>
 <h2 id="archive">Daily puzzle archive</h2>
 <p>Missed a day? Every daily puzzle we have published stays here. Pick a number to replay it – the ones you have solved on this device are ticked. Only today's puzzle counts towards your streak.</p>
 <ul class="archive" data-archive>{archive_html}</ul>
@@ -1989,7 +2148,7 @@ def build():
     # ---------- About / Contact / Privacy / Terms ----------
     page("/about/", "About Unlimited Dailies", "About Unlimited Dailies: free unlimited practice versions of popular daily puzzle games.", f"""
 <h1>About Unlimited Dailies</h1>
-<p>Unlimited Dailies is a small independent website that makes free, unlimited practice versions of popular daily puzzle styles. Our games are <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, a number-merge logic puzzle with a <a href="/sumbreak-solver/">solver</a> and a <a href="/how-to-play-sumbreak/">strategy guide</a>, <a href="/queens-unlimited/">Queens Unlimited</a>, a colour-region queen-placement puzzle with its own <a href="/queens-solver/">Queens solver</a>, <a href="/tango-unlimited/">Tango Unlimited</a>, a sun-and-moon binary grid with a <a href="/tango-solver/">Tango solver</a>, <a href="/zip-unlimited/">Zip Unlimited</a>, a numbered path puzzle with a <a href="/zip-solver/">Zip solver</a>, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, a 6×6 sudoku with a <a href="/mini-sudoku-solver/">Mini Sudoku solver</a>, <a href="/patches-unlimited/">Patches Unlimited</a>, a rectangle-splitting puzzle with a <a href="/patches-solver/">Patches solver</a>, <a href="/pips-unlimited/">Pips Unlimited</a>, a domino logic puzzle with a <a href="/pips-solver/">Pips solver</a>, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, an equation-guessing maths game with a <a href="/nerdle-solver/">Nerdle solver</a>, <a href="/mathler-unlimited/">Mathler Unlimited</a>, a target-number maths puzzle with a <a href="/mathler-solver/">Mathler solver</a>, and <a href="/digits-unlimited/">Digits Unlimited</a>, a reach-the-target numbers game with a <a href="/digits-solver/">Digits solver</a>.</p>
+<p>Unlimited Dailies is a small independent website that makes free, unlimited practice versions of popular daily puzzle styles. Our games are <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, a number-merge logic puzzle with a <a href="/sumbreak-solver/">solver</a> and a <a href="/how-to-play-sumbreak/">strategy guide</a>, <a href="/queens-unlimited/">Queens Unlimited</a>, a colour-region queen-placement puzzle with its own <a href="/queens-solver/">Queens solver</a>, <a href="/tango-unlimited/">Tango Unlimited</a>, a sun-and-moon binary grid with a <a href="/tango-solver/">Tango solver</a>, <a href="/zip-unlimited/">Zip Unlimited</a>, a numbered path puzzle with a <a href="/zip-solver/">Zip solver</a>, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, a 6×6 sudoku with a <a href="/mini-sudoku-solver/">Mini Sudoku solver</a>, <a href="/patches-unlimited/">Patches Unlimited</a>, a rectangle-splitting puzzle with a <a href="/patches-solver/">Patches solver</a>, <a href="/pips-unlimited/">Pips Unlimited</a>, a domino logic puzzle with a <a href="/pips-solver/">Pips solver</a>, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, an equation-guessing maths game with a <a href="/nerdle-solver/">Nerdle solver</a>, <a href="/mathler-unlimited/">Mathler Unlimited</a>, a target-number maths puzzle with a <a href="/mathler-solver/">Mathler solver</a>, <a href="/digits-unlimited/">Digits Unlimited</a>, a reach-the-target numbers game with a <a href="/digits-solver/">Digits solver</a>, and <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, a sum-grid puzzle with a <a href="/sumplete-solver/">Sumplete solver</a>.</p>
 <p>All puzzles are created by our own generator, and every board is checked to be solvable. The site is free to use and is supported by advertising.</p>
 <p>We are not affiliated with LinkedIn, Microsoft, The New York Times or any other game publisher. Game names are used only to describe the style of puzzle.</p>
 <p>Questions or ideas for the next game? <a href="/contact/">Contact us</a>.</p>
@@ -2039,6 +2198,7 @@ def build():
             ("/nerdle-unlimited/", "1.0"), ("/nerdle-solver/", "0.9"),
             ("/mathler-unlimited/", "1.0"), ("/mathler-solver/", "0.9"),
             ("/digits-unlimited/", "1.0"), ("/digits-solver/", "0.9"),
+            ("/sumplete-unlimited/", "1.0"), ("/sumplete-solver/", "0.9"),
             ("/about/", "0.3"), ("/contact/", "0.3"), ("/privacy-policy/", "0.2"), ("/terms/", "0.2")]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{DOMAIN}{u}</loc><lastmod>{TODAY}</lastmod><priority>{p}</priority></url>\n" for u, p in urls)

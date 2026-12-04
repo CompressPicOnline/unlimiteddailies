@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  function gtag(){dataLayer.push(arguments);}
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-52WF64FM"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sumplete Solver – Today's Sumplete Answer in Seconds</title>
+<meta name="description" content="Free Sumplete solver: enter your grid with its row and column totals to see which numbers to cross out, from 2×2 to 8×8, and whether it is unique.">
+<link rel="canonical" href="https://unlimiteddailies.com/sumplete-solver/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Unlimited Dailies">
+<meta property="og:title" content="Sumplete Solver – Today's Sumplete Answer in Seconds">
+<meta property="og:description" content="Free Sumplete solver: enter your grid with its row and column totals to see which numbers to cross out, from 2×2 to 8×8, and whether it is unique.">
+<meta property="og:url" content="https://unlimiteddailies.com/sumplete-solver/">
+<meta property="og:image" content="https://unlimiteddailies.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2f6fed">
+<meta name="monetag" content="c643b64e9fb0e1e28f59dc44caa0c5cc">
+<meta name="msvalidate.01" content="DCD9377743936F2F6B4B5754198E0DD4">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css?v=15">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "name": "Sumplete Solver breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Unlimited Dailies", "item": "https://unlimiteddailies.com/"}, {"@type": "ListItem", "position": 2, "name": "Sumplete Solver", "item": "https://unlimiteddailies.com/sumplete-solver/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I solve today's Sumplete puzzle?", "acceptedAnswer": {"@type": "Answer", "text": "Choose the grid size, type every number of your grid, the total at the end of each row and the total below each column, then press Solve. The numbers to cross out are shown struck through and listed by row and column."}}, {"@type": "Question", "name": "What if the solver says there is no answer?", "acceptedAnswer": {"@type": "Answer", "text": "Then no set of crossed-out numbers can match all the totals you typed. Almost always that means one number or total was typed wrong – check the row and column it reports as you compare with your game."}}, {"@type": "Question", "name": "What if a grid has more than one answer?", "acceptedAnswer": {"@type": "Answer", "text": "Well-made Sumplete grids have exactly one answer, and the solver tells you when that is the case. If your grid has several, it shows one of them and says so."}}, {"@type": "Question", "name": "Which grid sizes are supported?", "acceptedAnswer": {"@type": "Answer", "text": "Any square grid from 2×2 to 8×8, with numbers and totals from 1 to 999. That covers the usual 3×3 to 7×7 Sumplete-style grids and bigger custom ones."}}, {"@type": "Question", "name": "Is my grid sent anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The solver runs completely in your browser. Nothing you type is uploaded or stored."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Sumplete Solver", "url": "https://unlimiteddailies.com/sumplete-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><span>∞</span> Unlimited Dailies</a>
+<nav class="top"><a href="/sumbreak-unlimited/">Sumbreak</a><a href="/queens-unlimited/">Queens</a><a href="/tango-unlimited/">Tango</a><a href="/zip-unlimited/">Zip</a><a href="/mini-sudoku-unlimited/">Mini Sudoku</a><a href="/patches-unlimited/">Patches</a><a href="/pips-unlimited/">Pips</a><a href="/nerdle-unlimited/">Nerdle</a><a href="/mathler-unlimited/">Mathler</a><a href="/digits-unlimited/">Digits</a><a href="/sumplete-unlimited/">Sumplete</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>Sumplete Solver – Find Which Numbers to Cross Out</h1>
+<p class="lead">Type your grid and its row and column totals. The solver finds which numbers to delete – and tells you if the answer is unique.</p>
+<form id="spsolver" class="card" autocomplete="off">
+  <p><label>Grid size: <select name="size" style="font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)"><option value="3">3×3</option><option value="4">4×4</option><option value="5" selected>5×5</option><option value="6">6×6</option><option value="7">7×7</option><option value="8">8×8</option><option value="2">2×2</option></select></label></p>
+  <div class="sgrid" aria-label="Your grid: numbers, row totals on the right, column totals at the bottom"></div>
+  <button class="btn primary" type="submit">Solve</button>
+  <button class="btn" type="button" data-example>Load example</button>
+  <button class="btn" type="button" data-clear>Clear</button>
+</form>
+<div id="spsolver-out" aria-live="polite"></div>
+<div class="ad-slot"></div>
+
+<h2>Stuck on today's Sumplete? Get the answer in three steps</h2>
+<ol>
+<li><strong>Pick the grid size</strong> of your puzzle.</li>
+<li><strong>Type the numbers row by row.</strong> The last box of each row is that row's total; the bottom row of boxes holds the column totals.</li>
+<li><strong>Press Solve.</strong> Numbers to cross out are struck through, the ones that stay get a green ring, and a list below names each one by row and column.</li>
+</ol>
+<p>Want only a nudge? Look at a single row in the answer, cross those numbers out in your game, and solve the rest yourself.</p>
+
+<h2>How the solver works</h2>
+<p>For every row, the solver first lists each way of keeping numbers that reaches the row total – on a 5×5 grid that is at most 32 options per row, usually far fewer. It then builds the grid row by row, choosing one option per row, and keeps a running count of what each column still needs. As soon as a column would go below zero, or would need more than the numbers left beneath it can give, that branch is dropped. This pruning makes even 8×8 grids solve in a few milliseconds. The search does not stop at the first answer: it looks for a second one, which is how it can tell you whether your puzzle's answer is unique.</p>
+
+<h2>Worked example</h2>
+<p>Press <em>Load example</em> to fill a 4×4 grid. Row 1 is <strong>1 5 3 8</strong> with a total of 6. The 8 is already too big, and among 1, 5 and 3 only 1 + 5 makes 6, so the 3 and the 8 are crossed out. Row 3, <strong>9 3 5 6</strong>, has a total of 23 – exactly the sum of all four numbers – so nothing there is crossed out. In row 2, <strong>3 6 3 7</strong> must reach 13: that could be 6 + 7 or 3 + 3 + 7. The second column decides it: 5 + 6 + 3 + 8 = 22 but the total is 16, so a 6 must go, and the 6 in row 2 is the only one. Row 4, <strong>8 8 4 4</strong> with total 16, must lose 8 – either one 8 or both 4s – and the first column (1 + 3 + 9 + 8 = 21, total 13) shows it is the first 8. Four rows, four quick deductions – the solver confirms this is the only answer.</p>
+
+<h2>Practise without the solver</h2>
+<p>The fastest way to need the solver less is to play lots of small grids: the gap between a row's sum and its total tells you most of what you need. You can play endless grids with exactly one answer each in <a href="/sumplete-unlimited/">Sumplete Unlimited</a>. If you like number logic with merging tiles instead, try the <a href="/sumbreak-solver/">Sumbreak solver</a>.</p>
+
+<h2>FAQ</h2>
+<div class="faq"><details><summary>How do I solve today's Sumplete puzzle?</summary><p>Choose the grid size, type every number of your grid, the total at the end of each row and the total below each column, then press Solve. The numbers to cross out are shown struck through and listed by row and column.</p></details><details><summary>What if the solver says there is no answer?</summary><p>Then no set of crossed-out numbers can match all the totals you typed. Almost always that means one number or total was typed wrong – check the row and column it reports as you compare with your game.</p></details><details><summary>What if a grid has more than one answer?</summary><p>Well-made Sumplete grids have exactly one answer, and the solver tells you when that is the case. If your grid has several, it shows one of them and says so.</p></details><details><summary>Which grid sizes are supported?</summary><p>Any square grid from 2×2 to 8×8, with numbers and totals from 1 to 999. That covers the usual 3×3 to 7×7 Sumplete-style grids and bigger custom ones.</p></details><details><summary>Is my grid sent anywhere?</summary><p>No. The solver runs completely in your browser. Nothing you type is uploaded or stored.</p></details></div>
+<p class="disclaimer">Unofficial tool. Not affiliated with the makers of Sumplete. The solver runs entirely in your browser; your grid is not sent anywhere.</p>
+</div></main>
+<footer class="site"><div class="wrap">
+<p><a href="/">Home</a><a href="/sumbreak-unlimited/">Sumbreak Unlimited</a><a href="/sumbreak-solver/">Sumbreak Solver</a><a href="/how-to-play-sumbreak/">How to Play Sumbreak</a><a href="/queens-unlimited/">Queens Unlimited</a><a href="/queens-solver/">Queens Solver</a><a href="/tango-unlimited/">Tango Unlimited</a><a href="/tango-solver/">Tango Solver</a><a href="/zip-unlimited/">Zip Unlimited</a><a href="/zip-solver/">Zip Solver</a><a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a><a href="/mini-sudoku-solver/">Mini Sudoku Solver</a><a href="/patches-unlimited/">Patches Unlimited</a><a href="/patches-solver/">Patches Solver</a><a href="/pips-unlimited/">Pips Unlimited</a><a href="/pips-solver/">Pips Solver</a><a href="/nerdle-unlimited/">Nerdle Unlimited</a><a href="/nerdle-solver/">Nerdle Solver</a><a href="/mathler-unlimited/">Mathler Unlimited</a><a href="/mathler-solver/">Mathler Solver</a><a href="/digits-unlimited/">Digits Unlimited</a><a href="/digits-solver/">Digits Solver</a><a href="/sumplete-unlimited/">Sumplete Unlimited</a><a href="/sumplete-solver/">Sumplete Solver</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></p>
+<p>© 2026 Unlimited Dailies. Free, unofficial practice puzzles. Not affiliated with, endorsed by or connected to LinkedIn Corporation, Microsoft, The New York Times Company or the makers of Nerdle or Mathler. "Sumbreak", "Queens", "Tango", "Zip", "Mini Sudoku", "Patches", "Pips", "Nerdle", "Mathler" and "Digits" are used only to describe puzzle styles.</p>
+</div></footer>
+<script src="/assets/sumplete-core.js?v=15"></script>
+<script src="/assets/sumplete-solver.js?v=15"></script><script>
+/* Monetag vignette: loaded a few seconds after the page opens so the first view is never blocked.
+   Vignette ads only appear when the visitor follows a link (e.g. "Next puzzle" after a win),
+   never in the middle of a game. */
+(function(){var load=function(){var s=document.createElement('script');s.dataset.zone='12312406';s.src='https://n6wxm.com/vignette.min.js';s.async=true;document.body.appendChild(s);};
+if(document.readyState==='complete')setTimeout(load,4000);else window.addEventListener('load',function(){setTimeout(load,4000);});})();
+</script>
+</body>
+</html>
