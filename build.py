@@ -1464,6 +1464,8 @@ def build():
         ("What does the Hint button do?", "It reveals one square of the equation that you have not yet found in green. The character appears in small green type in your current row, so you still have to type it yourself. Hints are counted in the result you share."),
         ("Is there a Nerdle solver?", "Yes. If you are stuck on any Nerdle-style puzzle, open our <a href=\"/nerdle-solver/\">Nerdle solver</a>, type the guesses you have made, tap in their colours and it lists every equation that still fits, plus the best next guess."),
         ("How is this different from Sumbreak or Mini Sudoku?", "Nerdle is a deduction game: you learn about a hidden answer from colour clues. <a href=\"/sumbreak-unlimited/\">Sumbreak</a> is a number-merge puzzle and <a href=\"/mini-sudoku-unlimited/\">Mini Sudoku</a> a 6×6 logic grid – both show you the whole puzzle from the start. All three are free and unlimited here."),
+        ("Do unlimited games count towards my streak?", "No. Only the Daily equation, solved on its own day, adds to your streak, so it means the same for everyone. Every other game you finish – on any level, or an older daily from the archive – still counts in your solved total and best time for that level."),
+        ("What is the difference between Nerdle and Mathler?", "In Nerdle you must find the whole equation, including the answer after the = sign, and you get no starting help. In a Mathler-style puzzle the result is shown from the start and you only look for the calculation on the left, such as 3×12+5 for 41. Nerdle trains spotting where the = sign goes; Mathler trains building a number from parts. You can try both: <a href=\"/mathler-unlimited/\">Mathler Unlimited</a> uses the same colours and keyboard as this page."),
     ]
     ngame_schema = {
         "@context": "https://schema.org", "@type": ["VideoGame", "WebApplication"],
@@ -1560,7 +1562,7 @@ def build():
 {faq_html(nfaqs)}
 <p class="disclaimer">Unlimited Dailies is an independent website. It is not affiliated with, sponsored by or endorsed by Nerdle or its makers. "Nerdle" is used only to describe the puzzle style. Every equation on this page is created by our own code.</p>
 """
-    page("/nerdle-unlimited/", "Nerdle Unlimited – Free Nerdle Maths Puzzles, No Limit",
+    page("/nerdle-unlimited/", "Nerdle Unlimited – Free Nerdle Game, Endless Equations",
          "Play Nerdle unlimited for free: guess the hidden equation in six tries using colour clues. Easy to Expert lengths, a daily puzzle, hints, no sign-up.",
          body, f'<script src="/assets/nerdle-core.js?v={V}"></script>\n<script src="/assets/nerdle.js?v={V}"></script>', [ngame_schema, faq_schema(nfaqs)])
 

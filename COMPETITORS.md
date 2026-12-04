@@ -230,3 +230,23 @@ Gap list 2026-11-29:
 - (a) They have, we lacked: "Can I play <game> online without LinkedIn?" FAQ (pinpointanswer, and our Sumbreak page already had it) → **closed today** on Queens, Tango, Zip, Mini Sudoku and Patches (+ JSON-LD). "Beat the clock" timed mode (tango-unlimited, playqueensgame) → still open. Pips game + solver (whole competitor field had it, we didn't) → **closed today** (new game).
 - (b) We are better: only site with game + solver for every game, unique-answer boards, stats/streaks, share result, archives, 4–5 sizes per game, auto-save.
 - (c) Nobody does well: an "enter your own board" Pips solver (only dated answer pages and code blogs) → ours launched today.
+
+## 2026-12-04 check (main run, Friday)
+
+Search Console (28 days to ~1 Dec): "sumbreak unlimited" /sumbreak-unlimited/ pos 10.8 (42 impr, 1 click; 29 Nov: 10.7); "how to play sumbreak" 6.5 (1 click); "sumbreak" how-to 15.0; "sumbreak answer" solver 19; "nerdle unlimited" 5–6.3 (6 impr, 0 clicks; new); "nerdle answer" nerdle-solver 10 (www host!); "pips unlimited" 26.5; "tango unlimited" 39.3; "queens unlimited" 43; "queens solver" 56.5; "zip unlimited" 43. Mathler/Digits/Sumplete: no data yet.
+
+| Keyword | Our pos today vs last | Non-official sites above us (WebSearch, not Google) | Likely reasons |
+|---|---|---|---|
+| nerdle unlimited | 5–6 (new) | wordle.global/en/mathle/unlimited, nerdschalk guide | big multi-game domain, long page (~1,600 words), comparison table |
+| nerdle answer / solver | 10 / 19 | nerdlegame.com dated answer pages (official), ggrecon/sportsdunia daily answers (format we do NOT copy) | daily answer format, news-site authority |
+| mathler unlimited | none yet | wordle.global mathle, mathler.com blog (official) | page 2 days old |
+| sumbreak unlimited | 10.8 (10.7) | engine returned no Sumbreak sites; known list unchanged | EMDs, older pages |
+| pips unlimited | 26.5 | engine shows only trading sites | — |
+
+Fetched 4 Dec: **wordle.global/en/mathle/unlimited** – "Mathle Unlimited - Endless Equation Puzzles, No Wait"; H3s: How to play, How it works, Mathle vs Nerdle, Tips & Strategy, More modes, FAQ (5: what is it, does unlimited count toward streak, same as Nerdle practice, free, vs daily); 8 squares only, no levels, no hints, no solver, no visible share button, no visible schema.
+
+Gap list 2026-12-04:
+- (a) They have, we lacked: Nerdle-vs-Mathler comparison + "does unlimited count toward my streak" answer → **closed today** as 2 new FAQs (+ JSON-LD) on /nerdle-unlimited/ with a link to Mathler; title made clearer for CTR. Sumplete game + solver (sumplete.com unlimited only, no strong solver) → **closed today** (new game).
+- (b) We are better: 4–5 lengths/levels, hints, solver per game, share, stats, archive.
+- (c) Nobody does well: "enter your own grid" Sumplete solver with uniqueness check → ours launched today.
+- SEO issue found: www.unlimiteddailies.com serves a 200 duplicate; Google chose https://www.unlimiteddailies.com/nerdle-unlimited/ as canonical (inspect_url). Needs Cloudflare 301 www → apex (Yasir).
