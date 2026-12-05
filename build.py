@@ -7,10 +7,10 @@ SITE = "Unlimited Dailies"
 EMAIL = "contact@unlimiteddailies.com"
 TODAY = datetime.date.today().isoformat()
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
-V = "15"  # bump to bust asset cache
+V = "16"  # bump to bust asset cache
 INDEXNOW_KEY = "3753766b9ea89f1d1682ceed22f858eb"  # IndexNow key file served at /<key>.txt
 
-NAV = [("/sumbreak-unlimited/", "Sumbreak"), ("/queens-unlimited/", "Queens"), ("/tango-unlimited/", "Tango"), ("/zip-unlimited/", "Zip"), ("/mini-sudoku-unlimited/", "Mini Sudoku"), ("/patches-unlimited/", "Patches"), ("/pips-unlimited/", "Pips"), ("/nerdle-unlimited/", "Nerdle"), ("/mathler-unlimited/", "Mathler"), ("/digits-unlimited/", "Digits"), ("/sumplete-unlimited/", "Sumplete")]
+NAV = [("/sumbreak-unlimited/", "Sumbreak"), ("/queens-unlimited/", "Queens"), ("/tango-unlimited/", "Tango"), ("/zip-unlimited/", "Zip"), ("/mini-sudoku-unlimited/", "Mini Sudoku"), ("/patches-unlimited/", "Patches"), ("/pips-unlimited/", "Pips"), ("/nerdle-unlimited/", "Nerdle"), ("/mathler-unlimited/", "Mathler"), ("/digits-unlimited/", "Digits"), ("/sumplete-unlimited/", "Sumplete"), ("/nonogram-unlimited/", "Nonogram")]
 
 def head(title, desc, path, extra_schema=None, noindex=False):
     url = DOMAIN + path
@@ -62,7 +62,7 @@ def head(title, desc, path, extra_schema=None, noindex=False):
 
 FOOT = f"""</div></main>
 <footer class="site"><div class="wrap">
-<p><a href="/">Home</a><a href="/sumbreak-unlimited/">Sumbreak Unlimited</a><a href="/sumbreak-solver/">Sumbreak Solver</a><a href="/how-to-play-sumbreak/">How to Play Sumbreak</a><a href="/queens-unlimited/">Queens Unlimited</a><a href="/queens-solver/">Queens Solver</a><a href="/tango-unlimited/">Tango Unlimited</a><a href="/tango-solver/">Tango Solver</a><a href="/zip-unlimited/">Zip Unlimited</a><a href="/zip-solver/">Zip Solver</a><a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a><a href="/mini-sudoku-solver/">Mini Sudoku Solver</a><a href="/patches-unlimited/">Patches Unlimited</a><a href="/patches-solver/">Patches Solver</a><a href="/pips-unlimited/">Pips Unlimited</a><a href="/pips-solver/">Pips Solver</a><a href="/nerdle-unlimited/">Nerdle Unlimited</a><a href="/nerdle-solver/">Nerdle Solver</a><a href="/mathler-unlimited/">Mathler Unlimited</a><a href="/mathler-solver/">Mathler Solver</a><a href="/digits-unlimited/">Digits Unlimited</a><a href="/digits-solver/">Digits Solver</a><a href="/sumplete-unlimited/">Sumplete Unlimited</a><a href="/sumplete-solver/">Sumplete Solver</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></p>
+<p><a href="/">Home</a><a href="/sumbreak-unlimited/">Sumbreak Unlimited</a><a href="/sumbreak-solver/">Sumbreak Solver</a><a href="/how-to-play-sumbreak/">How to Play Sumbreak</a><a href="/queens-unlimited/">Queens Unlimited</a><a href="/queens-solver/">Queens Solver</a><a href="/tango-unlimited/">Tango Unlimited</a><a href="/tango-solver/">Tango Solver</a><a href="/zip-unlimited/">Zip Unlimited</a><a href="/zip-solver/">Zip Solver</a><a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a><a href="/mini-sudoku-solver/">Mini Sudoku Solver</a><a href="/patches-unlimited/">Patches Unlimited</a><a href="/patches-solver/">Patches Solver</a><a href="/pips-unlimited/">Pips Unlimited</a><a href="/pips-solver/">Pips Solver</a><a href="/nerdle-unlimited/">Nerdle Unlimited</a><a href="/nerdle-solver/">Nerdle Solver</a><a href="/mathler-unlimited/">Mathler Unlimited</a><a href="/mathler-solver/">Mathler Solver</a><a href="/digits-unlimited/">Digits Unlimited</a><a href="/digits-solver/">Digits Solver</a><a href="/sumplete-unlimited/">Sumplete Unlimited</a><a href="/sumplete-solver/">Sumplete Solver</a><a href="/nonogram-unlimited/">Nonogram Unlimited</a><a href="/nonogram-solver/">Nonogram Solver</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></p>
 <p>© {datetime.date.today().year} {SITE}. Free, unofficial practice puzzles. Not affiliated with, endorsed by or connected to LinkedIn Corporation, Microsoft, The New York Times Company or the makers of Nerdle or Mathler. "Sumbreak", "Queens", "Tango", "Zip", "Mini Sudoku", "Patches", "Pips", "Nerdle", "Mathler" and "Digits" are used only to describe puzzle styles.</p>
 </div></footer>
 """
@@ -1864,10 +1864,10 @@ def build():
 
 <h2>Digits daily archive</h2>
 <p>Past daily puzzles stay playable here. Archive puzzles count towards your stats; only today's puzzle extends your streak.</p>
-{{game_archive(datetime.date(2026, 12, 3), "/digits-unlimited/")}}
+{game_archive(datetime.date(2026, 12, 3), "/digits-unlimited/")}
 
 <h2>Frequently asked questions</h2>
-{{faq_html(dfaqs2)}}
+{faq_html(dfaqs2)}
 <p class="disclaimer">Unlimited Dailies is an independent website. It is not affiliated with, sponsored by or endorsed by The New York Times Company. "Digits" is used only to describe the puzzle style. Every puzzle on this page is created by our own code.</p>
 """
     page("/digits-unlimited/", "Digits Unlimited – Free Digits Numbers Game, No Limit",
@@ -1973,7 +1973,7 @@ def build():
     <a class="btn primary" data-next href="#" style="text-decoration:none;display:inline-block">Next puzzle</a>
     <button type="button" class="btn" data-share>Share result</button>
     <button type="button" class="btn" data-close>Close</button>
-    <p class="more-games">Try another game: <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a> – merge numbers to one tile – <a href="/digits-unlimited/">Digits Unlimited</a> or <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>.</p>
+    <p class="more-games">Try another game: <a href="/nonogram-unlimited/">Nonogram Unlimited</a> – fill squares to match the clues – <a href="/digits-unlimited/">Digits Unlimited</a> or <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>.</p>
   </div>
 </div>
 """
@@ -2022,10 +2022,10 @@ def build():
 
 <h2>Sumplete daily archive</h2>
 <p>Past daily puzzles stay playable here. Archive puzzles count towards your stats; only today's puzzle extends your streak.</p>
-{{game_archive(datetime.date(2026, 12, 4), "/sumplete-unlimited/")}}
+{game_archive(datetime.date(2026, 12, 4), "/sumplete-unlimited/")}
 
 <h2>Frequently asked questions</h2>
-{{faq_html(spfaqs)}}
+{faq_html(spfaqs)}
 <p class="disclaimer">Unlimited Dailies is an independent website. It is not affiliated with, sponsored by or endorsed by the makers of Sumplete. "Sumplete" is used only to describe the puzzle style. Every puzzle on this page is created by our own code.</p>
 """
     page("/sumplete-unlimited/", "Sumplete Unlimited – Free Sumplete Game, Endless Grids",
@@ -2081,6 +2081,167 @@ def build():
           "url": DOMAIN + "/sumplete-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}])
 
+    # ---------- Nonogram unlimited ----------
+    ngfaqs = [
+        ("What is Nonogram Unlimited?", "Nonogram Unlimited is a free page where you can play as many nonogram puzzles as you like. A nonogram is a grid with numbers beside every row and above every column; the numbers tell you how many squares in that line are filled and in which groups. Fill the right squares and a pattern appears. Every grid here is made by our own generator."),
+        ("How do you play a nonogram?", "Each number is a block of filled squares in a row or column, in the order shown, with at least one empty square between blocks. A clue of 3 1 means a block of three, a gap, then a single square. Use the clues of rows and columns together to work out which squares must be filled and which must stay empty."),
+        ("Does every nonogram here have only one answer?", "Yes. Before a grid is shown, our solver works through it using only row-and-column logic, and the grid is kept only if that logic alone fills every square. So each puzzle has exactly one answer and you never need to guess."),
+        ("What do the levels mean?", "Easy is a 5×5 grid, Medium 8×8, Hard 10×10 and Expert 15×15. The daily puzzle is a 10×10 grid that is the same for everyone each day. Bigger grids have longer clues that interact more, so they take more steps of reasoning."),
+        ("How do I mark a square as empty?", "Switch the mode button to ✕ and tap the square, or right-click it with a mouse. Crosses are notes for you only: the puzzle is solved when the filled squares match every clue, whether or not you crossed out the rest."),
+        ("Can I fill several squares at once?", "Yes. Press on a square and drag across a row or column: every square you pass gets the same mark. Undo removes the whole drag in one step."),
+        ("What does the Hint button do?", "If you marked a square the wrong way, the hint fixes it first. Otherwise it finds a square that one row or column already forces, marks it and tells you which line to look at, so you learn the reasoning instead of just getting the answer."),
+        ("Is there a nonogram solver?", "Yes. In the <a href=\"/nonogram-solver/\">nonogram solver</a> you type the row and column clues of any puzzle up to 25×25 and it shows the finished picture, row by row if you like."),
+        ("Do I need an account or an app?", "No. Nonogram Unlimited runs in any modern browser on phones, tablets and computers. Your stats and daily streak are saved only in your own browser."),
+    ]
+    nggame_schema = {
+        "@context": "https://schema.org", "@type": ["VideoGame", "WebApplication"],
+        "name": "Nonogram Unlimited", "url": DOMAIN + "/nonogram-unlimited/",
+        "description": "Free unlimited nonogram puzzles: fill squares to match the row and column clues. 5×5 to 15×15 grids and a daily puzzle.",
+        "applicationCategory": "GameApplication", "operatingSystem": "Any (web browser)",
+        "genre": ["Puzzle", "Logic puzzle", "Nonogram"], "gamePlatform": "Web browser", "playMode": "SinglePlayer",
+        "isAccessibleForFree": True, "inLanguage": "en",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "publisher": {"@type": "Organization", "name": SITE, "url": DOMAIN}
+    }
+    nggame = """
+<div id="ngame" data-default="easy">
+  <div class="levels" role="group" aria-label="Choose difficulty">
+    <button type="button" data-level-btn="daily">Daily</button>
+    <button type="button" data-level-btn="easy">Easy</button>
+    <button type="button" data-level-btn="medium">Medium</button>
+    <button type="button" data-level-btn="hard">Hard</button>
+    <button type="button" data-level-btn="expert">Expert</button>
+  </div>
+  <div class="meta"><span data-puzzle-title>Loading…</span><span>⏱ <span data-timer>0:00</span></span></div>
+  <div class="ngrid" aria-label="Nonogram grid with row clues on the left and column clues on top"></div>
+  <p class="game-msg" aria-live="polite"></p>
+  <div class="ctrl">
+    <button type="button" data-action="mode" aria-pressed="false">Mode: ■ Fill</button>
+    <button type="button" data-action="undo">↶ Undo</button>
+    <button type="button" data-action="restart">Restart</button>
+    <button type="button" data-action="hint">💡 Hint</button>
+    <button type="button" data-action="new">New puzzle →</button>
+  </div>
+  <p class="stats" data-stats></p>
+</div>
+<div class="modal" id="win-modal" hidden role="dialog" aria-modal="true" aria-labelledby="win-title">
+  <div class="card">
+    <h2 id="win-title" style="margin-top:0">✅ Picture complete!</h2>
+    <p data-win-text></p>
+    <a class="btn primary" data-next href="#" style="text-decoration:none;display:inline-block">Next puzzle</a>
+    <button type="button" class="btn" data-share>Share result</button>
+    <button type="button" class="btn" data-close>Close</button>
+    <p class="more-games">Try another game: <a href="/queens-unlimited/">Queens Unlimited</a> – one queen per colour – <a href="/tango-unlimited/">Tango Unlimited</a> or <a href="/sumplete-unlimited/">Sumplete Unlimited</a>.</p>
+  </div>
+</div>
+"""
+    body = f"""
+<h1>Nonogram Unlimited – Play Free Nonogram Puzzles Online</h1>
+<p class="lead">Fill the squares that match the numbers beside each row and above each column. Endless fresh grids from 5×5 to 15×15, a daily nonogram, hints and undo – no login.</p>
+{nggame}
+<div class="ad-slot"></div>
+
+<h2>How to play nonograms</h2>
+<ol>
+<li><strong>Read a clue.</strong> The numbers next to a row (or above a column) are the lengths of the blocks of filled squares in that line, in order. "2 3" means two filled squares, at least one gap, then three filled squares.</li>
+<li><strong>Fill what must be filled.</strong> Tap a square to fill it, or press and drag to fill several in a line.</li>
+<li><strong>Cross out what must be empty.</strong> Switch the mode to ✕ (or right-click) to mark squares that can never be filled. Crosses are notes and make the next steps easier to see.</li>
+<li><strong>Finish every line.</strong> A clue fades to green when its line matches. When every row and column matches, the picture is solved.</li>
+</ol>
+<p>Working on a nonogram from a book, app or newspaper and stuck? Type its clues into the <a href="/nonogram-solver/">nonogram solver</a> to see the answer row by row.</p>
+
+<h2>Why play unlimited nonograms?</h2>
+<p>Nonograms – also called hanjie, griddlers or paint-by-numbers puzzles – are one of the purest logic puzzles there is: no maths beyond counting, no words, and no luck. Every square is decided by comparing a row with the columns that cross it. Many sites and apps hand out one nonogram a day or lock bigger grids behind a payment. Here you can keep going: start with 5×5 grids to learn the patterns, move to 8×8 and 10×10 once you solve them without hints, and take on 15×15 Expert grids when you want a longer session. Each grid has a number, so you can send the same puzzle to a friend and compare times.</p>
+
+<h2>Features</h2>
+<ul>
+<li><strong>Unlimited grids</strong> on four levels – Easy 5×5, Medium 8×8, Hard 10×10 and Expert 15×15.</li>
+<li><strong>One answer, no guessing:</strong> every grid is checked by our solver and kept only if row-and-column logic alone completes it.</li>
+<li><strong>A daily nonogram</strong> of our own, the same for everyone, with a streak and an archive of past dailies.</li>
+<li><strong>Drag to paint</strong>, an ✕ mode for empty squares, clues that turn green when a line is right, undo for whole strokes and a hint that explains which line to look at.</li>
+<li><strong>Share your result</strong> with your time and grid size, without giving away the picture.</li>
+<li>Thick guide lines every five squares on big grids, fast loading, works on phone and desktop, stats saved on your device only.</li>
+</ul>
+
+<h2>Nonogram strategy: the techniques that solve most grids</h2>
+<h3>1. Start with big clues (the overlap method)</h3>
+<p>In a 10-square row with a clue of 7, the block can start anywhere from square 1 to square 4. Whichever way it goes, squares 4 to 7 are always covered – so fill them now. The rule: if a clue is longer than half the line, the middle part is certain. For several blocks, push them all as far left as possible, then as far right; any square covered by the same block in both positions is filled.</p>
+<h3>2. Use full lines and zeros</h3>
+<p>A clue that adds up exactly to the line, such as "4 5" in a 10-square row (4 + 1 gap + 5 = 10), fixes the whole line at once. A line whose blocks are all placed can have its remaining squares crossed out straight away.</p>
+<h3>3. Work from the edges</h3>
+<p>If the first square of a row is filled, it must belong to the first block, so that whole block is known and the square after it is empty. Edges and crossed-out squares act like walls: a filled square next to a wall pins its block in place.</p>
+<h3>4. Cross out unreachable squares</h3>
+<p>Once a block is partly placed, squares too far away for it to reach are empty. In a row with a single clue of 3 where square 6 is filled, only squares 4 to 8 can belong to the block – everything else gets an ✕.</p>
+<h3>5. Switch between rows and columns</h3>
+<p>Every new mark in a row gives the columns it touches a fresh clue. The fastest solvers sweep all rows, then all columns, then rows again, rather than staring at one stubborn line. Our hint button follows the same idea: it always names the line where a new step is possible.</p>
+
+<h2>Worked example</h2>
+<p>Take a 5×5 grid whose row clues are 3, 2 2, 5, 1 1 1 and 3. Row 3 has a clue of 5 in a 5-square line, so it is filled completely. Row 4 is 1 1 1: three single squares with gaps needs exactly 5 squares, so it is squares 1, 3 and 5. The column clues are 3, 3 1, 1 3, 3 1 and 3. Column 2 has the clue 3 1: its three-block must include row 3 and cannot include row 4 (empty there), so it covers rows 1 to 3 and the single square sits in row 5. Each step like this – a certain line, then the crossing lines it unlocks – fills the grid in a few moves, and that is exactly how every puzzle on this page can be solved.</p>
+
+<h2>Daily nonogram archive</h2>
+<p>Past daily nonograms stay playable here. Archive puzzles count towards your stats; only today's puzzle extends your streak.</p>
+{game_archive(datetime.date(2026, 12, 5), "/nonogram-unlimited/")}
+
+<h2>Frequently asked questions</h2>
+{faq_html(ngfaqs)}
+<p class="disclaimer">Unlimited Dailies is an independent website. Nonograms are a classic public puzzle type; this page is not affiliated with any nonogram app, magazine or publisher. Every puzzle on this page is created by our own code.</p>
+"""
+    page("/nonogram-unlimited/", "Nonogram Unlimited – Free Nonogram Puzzles Online",
+         "Play nonograms unlimited for free: fill squares to match row and column clues. 5×5 to 15×15 grids, a daily nonogram, hints and drag to fill, no sign-up.",
+         body, f'<script src="/assets/nonogram-core.js?v={V}"></script>\n<script src="/assets/nonogram.js?v={V}"></script>', [nggame_schema, faq_schema(ngfaqs)])
+
+    # ---------- Nonogram solver ----------
+    ngsfaqs = [
+        ("How do I enter my nonogram?", "Type the row clues in the first box, one row per line from top to bottom, with the numbers of a row separated by spaces. Type the column clues in the second box, one column per line from left to right. Use 0 or an empty line for a row or column with no filled squares."),
+        ("Can it reveal the answer one row at a time?", "Yes. Tick \"Reveal one row at a time\" before you press Solve. You then see only the first row and can uncover the next row whenever you need another nudge."),
+        ("What sizes does the solver handle?", "Any grid from 2×2 to 25×25, and the grid does not have to be square – a 15×20 puzzle is fine. Most puzzles solve in a few milliseconds."),
+        ("Why does it say the clues do not add up?", "Every filled square is counted once by a row and once by a column, so all row clues together must equal all column clues together. If the totals differ, at least one number was typed wrong."),
+        ("What if a nonogram has more than one answer?", "Well-made nonograms have exactly one. The solver keeps searching after the first answer, so it can tell you whether yours is unique, unique but needs trial and error, or has several answers."),
+        ("Is my puzzle sent anywhere?", "No. The solver runs completely in your browser and nothing you type is uploaded or stored."),
+    ]
+    body = """
+<h1>Nonogram Solver – Solve Any Nonogram From Its Clues</h1>
+<p class="lead">Type the row and column clues of your puzzle and get the finished picture – all at once or one row at a time. Up to 25×25, free, no sign-up.</p>
+<form id="nsolver" class="card" autocomplete="off">
+  <p><label for="ns-rows"><strong>Row clues</strong> – one row per line, top to bottom (e.g. <code>2 3</code>)</label><br>
+  <textarea id="ns-rows" name="rows" rows="6" spellcheck="false"></textarea></p>
+  <p><label for="ns-cols"><strong>Column clues</strong> – one column per line, left to right</label><br>
+  <textarea id="ns-cols" name="cols" rows="6" spellcheck="false"></textarea></p>
+  <p><label><input type="checkbox" name="step"> Reveal one row at a time</label></p>
+  <button class="btn primary" type="submit">Solve</button>
+  <button class="btn" type="button" data-example>Load example</button>
+  <button class="btn" type="button" data-clear>Clear</button>
+</form>
+<div id="nsolver-out" aria-live="polite"></div>
+<div class="ad-slot"></div>
+
+<h2>Stuck on a nonogram? Get the answer in three steps</h2>
+<ol>
+<li><strong>Copy the row clues</strong> from your puzzle, one line per row. "1 3 1" means blocks of 1, 3 and 1.</li>
+<li><strong>Copy the column clues</strong>, one line per column from left to right. For a column whose numbers are printed top to bottom, write them on one line in that order.</li>
+<li><strong>Press Solve.</strong> The finished grid appears with your clues around it. Tick "Reveal one row at a time" first if you only want a hint.</li>
+</ol>
+
+<h2>How the solver works</h2>
+<p>The solver uses the same reasoning a person does, just much faster. For a single row it works out every legal way the blocks could sit, given the squares already known. A square that is filled in every legal arrangement must be filled; a square that is empty in every arrangement must be empty. It applies this to every row, then every column, and repeats until nothing new appears. Most published nonograms are solved completely by this step. If some squares are still open, it tries one of them both ways and repeats the line logic, and it keeps going after the first answer to check whether a second one exists. That is how it can tell you whether a puzzle is uniquely solvable by logic, unique but harder, or ambiguous.</p>
+
+<h2>Worked example</h2>
+<p>Press <em>Load example</em>. The 5×5 grid has the row clues 1 1, 5, 1 1, 5, 1 1 and the same column clues. Rows 2 and 4 say 5, so they are completely filled. Columns 2 and 4 also say 5 and fill completely. Now rows 1, 3 and 5 each need "1 1", and squares 2 and 4 of those rows are already filled by the full columns – that uses up both blocks, so squares 1, 3 and 5 of those rows are empty. The result is a hash sign (#). The solver reports that this picture is unique and can be found by logic alone.</p>
+
+<h2>Practise and need the solver less</h2>
+<p>The overlap trick – fill the squares a long block covers wherever it sits – solves a surprising amount of every grid. You can practise it on endless fresh puzzles, each with exactly one answer, in <a href="/nonogram-unlimited/">Nonogram Unlimited</a>. If you like grid logic with colours instead of numbers, try the <a href="/queens-solver/">Queens solver</a>.</p>
+
+<h2>FAQ</h2>
+""" + faq_html(ngsfaqs) + """
+<p class="disclaimer">Unofficial tool. Not affiliated with any nonogram app, magazine or publisher. The solver runs entirely in your browser; your clues are not sent anywhere.</p>
+"""
+    page("/nonogram-solver/", "Nonogram Solver – Get Any Nonogram Answer Fast",
+         "Free nonogram solver: type the row and column clues of any puzzle up to 25×25 and see the answer at once or one row at a time, with a uniqueness check.",
+         body, f'<script src="/assets/nonogram-core.js?v={V}"></script>\n<script src="/assets/nonogram-solver.js?v={V}"></script>',
+         [faq_schema(ngsfaqs), {"@context": "https://schema.org", "@type": "WebApplication", "name": "Nonogram Solver",
+          "url": DOMAIN + "/nonogram-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}])
+
     # ---------- Home ----------
     launch = datetime.date(2026, 11, 21)
     today_n = (datetime.date.today() - launch).days + 1
@@ -2119,6 +2280,8 @@ def build():
   <a class="card" href="/digits-solver/"><strong>Digits Solver</strong><small>Enter your numbers and target to get the shortest step-by-step answer.</small></a>
   <a class="card" href="/sumplete-unlimited/"><strong>Sumplete Unlimited <span class="tag">New</span></strong><small>Cross out numbers until every row and column hits its total. 4×4 to 7×7 & a daily.</small></a>
   <a class="card" href="/sumplete-solver/"><strong>Sumplete Solver</strong><small>Type your grid and totals to see which numbers to cross out.</small></a>
+  <a class="card" href="/nonogram-unlimited/"><strong>Nonogram Unlimited <span class="tag">New</span></strong><small>Fill squares to match the row and column clues. 5×5 to 15×15 grids & a daily nonogram.</small></a>
+  <a class="card" href="/nonogram-solver/"><strong>Nonogram Solver</strong><small>Type your clues and see the picture at once or one row at a time.</small></a>
   <a class="card" href="/how-to-play-sumbreak/"><strong>How to Play Sumbreak</strong><small>Rules, dead spots and strategy tips.</small></a>
 </div>
 <h2>Today's free puzzle</h2>
@@ -2131,7 +2294,7 @@ def build():
 <li><strong>Always solvable</strong> puzzles, with hints and undo.</li>
 <li><strong>Fast and private</strong> – everything runs in your browser.</li>
 </ul>
-<p>Right now you can play <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, the newest daily number-merge puzzle, <a href="/queens-unlimited/">Queens Unlimited</a>, the colour-region logic puzzle with one queen per row, column and region, <a href="/tango-unlimited/">Tango Unlimited</a>, the sun-and-moon balance grid, <a href="/zip-unlimited/">Zip Unlimited</a>, the one-line path puzzle, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, the 6×6 number grid, <a href="/patches-unlimited/">Patches Unlimited</a>, the rectangle-splitting puzzle, <a href="/pips-unlimited/">Pips Unlimited</a>, the domino logic puzzle, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, the equation-guessing maths game, <a href="/mathler-unlimited/">Mathler Unlimited</a>, the target-number maths puzzle, <a href="/digits-unlimited/">Digits Unlimited</a>, the reach-the-target numbers game, and <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, the cross-out-to-match-the-totals grid – each with its own solver. More puzzle styles are on the way.</p>
+<p>Right now you can play <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, the newest daily number-merge puzzle, <a href="/queens-unlimited/">Queens Unlimited</a>, the colour-region logic puzzle with one queen per row, column and region, <a href="/tango-unlimited/">Tango Unlimited</a>, the sun-and-moon balance grid, <a href="/zip-unlimited/">Zip Unlimited</a>, the one-line path puzzle, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, the 6×6 number grid, <a href="/patches-unlimited/">Patches Unlimited</a>, the rectangle-splitting puzzle, <a href="/pips-unlimited/">Pips Unlimited</a>, the domino logic puzzle, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, the equation-guessing maths game, <a href="/mathler-unlimited/">Mathler Unlimited</a>, the target-number maths puzzle, <a href="/digits-unlimited/">Digits Unlimited</a>, the reach-the-target numbers game, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, the cross-out-to-match-the-totals grid, and <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic fill-the-squares picture logic puzzle – each with its own solver. More puzzle styles are on the way.</p>
 <h2 id="archive">Daily puzzle archive</h2>
 <p>Missed a day? Every daily puzzle we have published stays here. Pick a number to replay it – the ones you have solved on this device are ticked. Only today's puzzle counts towards your streak.</p>
 <ul class="archive" data-archive>{archive_html}</ul>
@@ -2150,7 +2313,7 @@ def build():
     # ---------- About / Contact / Privacy / Terms ----------
     page("/about/", "About Unlimited Dailies", "About Unlimited Dailies: free unlimited practice versions of popular daily puzzle games.", f"""
 <h1>About Unlimited Dailies</h1>
-<p>Unlimited Dailies is a small independent website that makes free, unlimited practice versions of popular daily puzzle styles. Our games are <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, a number-merge logic puzzle with a <a href="/sumbreak-solver/">solver</a> and a <a href="/how-to-play-sumbreak/">strategy guide</a>, <a href="/queens-unlimited/">Queens Unlimited</a>, a colour-region queen-placement puzzle with its own <a href="/queens-solver/">Queens solver</a>, <a href="/tango-unlimited/">Tango Unlimited</a>, a sun-and-moon binary grid with a <a href="/tango-solver/">Tango solver</a>, <a href="/zip-unlimited/">Zip Unlimited</a>, a numbered path puzzle with a <a href="/zip-solver/">Zip solver</a>, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, a 6×6 sudoku with a <a href="/mini-sudoku-solver/">Mini Sudoku solver</a>, <a href="/patches-unlimited/">Patches Unlimited</a>, a rectangle-splitting puzzle with a <a href="/patches-solver/">Patches solver</a>, <a href="/pips-unlimited/">Pips Unlimited</a>, a domino logic puzzle with a <a href="/pips-solver/">Pips solver</a>, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, an equation-guessing maths game with a <a href="/nerdle-solver/">Nerdle solver</a>, <a href="/mathler-unlimited/">Mathler Unlimited</a>, a target-number maths puzzle with a <a href="/mathler-solver/">Mathler solver</a>, <a href="/digits-unlimited/">Digits Unlimited</a>, a reach-the-target numbers game with a <a href="/digits-solver/">Digits solver</a>, and <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, a sum-grid puzzle with a <a href="/sumplete-solver/">Sumplete solver</a>.</p>
+<p>Unlimited Dailies is a small independent website that makes free, unlimited practice versions of popular daily puzzle styles. Our games are <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, a number-merge logic puzzle with a <a href="/sumbreak-solver/">solver</a> and a <a href="/how-to-play-sumbreak/">strategy guide</a>, <a href="/queens-unlimited/">Queens Unlimited</a>, a colour-region queen-placement puzzle with its own <a href="/queens-solver/">Queens solver</a>, <a href="/tango-unlimited/">Tango Unlimited</a>, a sun-and-moon binary grid with a <a href="/tango-solver/">Tango solver</a>, <a href="/zip-unlimited/">Zip Unlimited</a>, a numbered path puzzle with a <a href="/zip-solver/">Zip solver</a>, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, a 6×6 sudoku with a <a href="/mini-sudoku-solver/">Mini Sudoku solver</a>, <a href="/patches-unlimited/">Patches Unlimited</a>, a rectangle-splitting puzzle with a <a href="/patches-solver/">Patches solver</a>, <a href="/pips-unlimited/">Pips Unlimited</a>, a domino logic puzzle with a <a href="/pips-solver/">Pips solver</a>, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, an equation-guessing maths game with a <a href="/nerdle-solver/">Nerdle solver</a>, <a href="/mathler-unlimited/">Mathler Unlimited</a>, a target-number maths puzzle with a <a href="/mathler-solver/">Mathler solver</a>, <a href="/digits-unlimited/">Digits Unlimited</a>, a reach-the-target numbers game with a <a href="/digits-solver/">Digits solver</a>, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, a sum-grid puzzle with a <a href="/sumplete-solver/">Sumplete solver</a>, and <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic picture logic puzzle with a <a href="/nonogram-solver/">nonogram solver</a>.</p>
 <p>All puzzles are created by our own generator, and every board is checked to be solvable. The site is free to use and is supported by advertising.</p>
 <p>We are not affiliated with LinkedIn, Microsoft, The New York Times or any other game publisher. Game names are used only to describe the style of puzzle.</p>
 <p>Questions or ideas for the next game? <a href="/contact/">Contact us</a>.</p>
@@ -2200,7 +2363,7 @@ def build():
             ("/nerdle-unlimited/", "1.0"), ("/nerdle-solver/", "0.9"),
             ("/mathler-unlimited/", "1.0"), ("/mathler-solver/", "0.9"),
             ("/digits-unlimited/", "1.0"), ("/digits-solver/", "0.9"),
-            ("/sumplete-unlimited/", "1.0"), ("/sumplete-solver/", "0.9"),
+            ("/sumplete-unlimited/", "1.0"), ("/sumplete-solver/", "0.9"), ("/nonogram-unlimited/", "1.0"), ("/nonogram-solver/", "0.9"),
             ("/about/", "0.3"), ("/contact/", "0.3"), ("/privacy-policy/", "0.2"), ("/terms/", "0.2")]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{DOMAIN}{u}</loc><lastmod>{TODAY}</lastmod><priority>{p}</priority></url>\n" for u, p in urls)
