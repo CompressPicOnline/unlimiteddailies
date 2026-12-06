@@ -7,10 +7,10 @@ SITE = "Unlimited Dailies"
 EMAIL = "contact@unlimiteddailies.com"
 TODAY = datetime.date.today().isoformat()
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
-V = "16"  # bump to bust asset cache
+V = "17"  # bump to bust asset cache
 INDEXNOW_KEY = "3753766b9ea89f1d1682ceed22f858eb"  # IndexNow key file served at /<key>.txt
 
-NAV = [("/sumbreak-unlimited/", "Sumbreak"), ("/queens-unlimited/", "Queens"), ("/tango-unlimited/", "Tango"), ("/zip-unlimited/", "Zip"), ("/mini-sudoku-unlimited/", "Mini Sudoku"), ("/patches-unlimited/", "Patches"), ("/pips-unlimited/", "Pips"), ("/nerdle-unlimited/", "Nerdle"), ("/mathler-unlimited/", "Mathler"), ("/digits-unlimited/", "Digits"), ("/sumplete-unlimited/", "Sumplete"), ("/nonogram-unlimited/", "Nonogram")]
+NAV = [("/sumbreak-unlimited/", "Sumbreak"), ("/queens-unlimited/", "Queens"), ("/tango-unlimited/", "Tango"), ("/zip-unlimited/", "Zip"), ("/mini-sudoku-unlimited/", "Mini Sudoku"), ("/patches-unlimited/", "Patches"), ("/pips-unlimited/", "Pips"), ("/nerdle-unlimited/", "Nerdle"), ("/mathler-unlimited/", "Mathler"), ("/digits-unlimited/", "Digits"), ("/sumplete-unlimited/", "Sumplete"), ("/nonogram-unlimited/", "Nonogram"), ("/calcudoku-unlimited/", "Calcudoku")]
 
 def head(title, desc, path, extra_schema=None, noindex=False):
     url = DOMAIN + path
@@ -62,7 +62,7 @@ def head(title, desc, path, extra_schema=None, noindex=False):
 
 FOOT = f"""</div></main>
 <footer class="site"><div class="wrap">
-<p><a href="/">Home</a><a href="/sumbreak-unlimited/">Sumbreak Unlimited</a><a href="/sumbreak-solver/">Sumbreak Solver</a><a href="/how-to-play-sumbreak/">How to Play Sumbreak</a><a href="/queens-unlimited/">Queens Unlimited</a><a href="/queens-solver/">Queens Solver</a><a href="/tango-unlimited/">Tango Unlimited</a><a href="/tango-solver/">Tango Solver</a><a href="/zip-unlimited/">Zip Unlimited</a><a href="/zip-solver/">Zip Solver</a><a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a><a href="/mini-sudoku-solver/">Mini Sudoku Solver</a><a href="/patches-unlimited/">Patches Unlimited</a><a href="/patches-solver/">Patches Solver</a><a href="/pips-unlimited/">Pips Unlimited</a><a href="/pips-solver/">Pips Solver</a><a href="/nerdle-unlimited/">Nerdle Unlimited</a><a href="/nerdle-solver/">Nerdle Solver</a><a href="/mathler-unlimited/">Mathler Unlimited</a><a href="/mathler-solver/">Mathler Solver</a><a href="/digits-unlimited/">Digits Unlimited</a><a href="/digits-solver/">Digits Solver</a><a href="/sumplete-unlimited/">Sumplete Unlimited</a><a href="/sumplete-solver/">Sumplete Solver</a><a href="/nonogram-unlimited/">Nonogram Unlimited</a><a href="/nonogram-solver/">Nonogram Solver</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></p>
+<p><a href="/">Home</a><a href="/sumbreak-unlimited/">Sumbreak Unlimited</a><a href="/sumbreak-solver/">Sumbreak Solver</a><a href="/how-to-play-sumbreak/">How to Play Sumbreak</a><a href="/queens-unlimited/">Queens Unlimited</a><a href="/queens-solver/">Queens Solver</a><a href="/tango-unlimited/">Tango Unlimited</a><a href="/tango-solver/">Tango Solver</a><a href="/zip-unlimited/">Zip Unlimited</a><a href="/zip-solver/">Zip Solver</a><a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a><a href="/mini-sudoku-solver/">Mini Sudoku Solver</a><a href="/patches-unlimited/">Patches Unlimited</a><a href="/patches-solver/">Patches Solver</a><a href="/pips-unlimited/">Pips Unlimited</a><a href="/pips-solver/">Pips Solver</a><a href="/nerdle-unlimited/">Nerdle Unlimited</a><a href="/nerdle-solver/">Nerdle Solver</a><a href="/mathler-unlimited/">Mathler Unlimited</a><a href="/mathler-solver/">Mathler Solver</a><a href="/digits-unlimited/">Digits Unlimited</a><a href="/digits-solver/">Digits Solver</a><a href="/sumplete-unlimited/">Sumplete Unlimited</a><a href="/sumplete-solver/">Sumplete Solver</a><a href="/nonogram-unlimited/">Nonogram Unlimited</a><a href="/nonogram-solver/">Nonogram Solver</a><a href="/calcudoku-unlimited/">Calcudoku Unlimited</a><a href="/calcudoku-solver/">Calcudoku Solver</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></p>
 <p>© {datetime.date.today().year} {SITE}. Free, unofficial practice puzzles. Not affiliated with, endorsed by or connected to LinkedIn Corporation, Microsoft, The New York Times Company or the makers of Nerdle or Mathler. "Sumbreak", "Queens", "Tango", "Zip", "Mini Sudoku", "Patches", "Pips", "Nerdle", "Mathler" and "Digits" are used only to describe puzzle styles.</p>
 </div></footer>
 """
@@ -2242,6 +2242,169 @@ def build():
           "url": DOMAIN + "/nonogram-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}])
 
+    # ---------- Calcudoku unlimited ----------
+    kkfaqs = [
+        ("What is Calcudoku Unlimited?", "Calcudoku Unlimited is a free page where you can play as many calcudoku puzzles as you like. Calcudoku – also known as MathDoku and as KenKen-style puzzles – is a number grid where every row and column uses each number once, and outlined groups of squares called cages must reach a target with a given operation. Every grid here is made by our own generator."),
+        ("How do you play calcudoku?", "On a 5×5 grid, fill every square with a number from 1 to 5 so that no number repeats in a row or column. Each cage shows a target and an operation: the numbers inside a 12× cage multiply to 12, a 7+ cage adds up to 7, a 2− cage has two numbers that differ by 2, and a 3÷ cage has two numbers where one is three times the other. A cage with just a number is a single square that holds that number."),
+        ("Does every puzzle have exactly one answer?", "Yes. Before a grid is shown, our solver tries every possible filling and only keeps the grid if exactly one of them fits every row, column and cage. So you can always solve it by reasoning, without guessing."),
+        ("What is the difference between the levels?", "Easy is a 4×4 grid with mostly two-square cages, Medium is 5×5, Hard is 6×6 with more three-square cages, and Expert is 7×7 with cages of up to four squares. The Daily calcudoku is a 5×5 grid that is the same for everyone each day."),
+        ("Can a number repeat inside a cage?", "Yes, as long as the two squares are not in the same row or column. An L-shaped cage can hold the same number twice, which is a classic trap in bigger multiplication cages."),
+        ("What does the Hint button do?", "If a square holds a wrong number, the hint fixes it. Otherwise it fills one square in the smallest unfinished cage and tells you which one it was. Hints are counted in the result you share."),
+        ("Is there a calcudoku solver?", "Yes. In the <a href=\"/calcudoku-solver/\">calcudoku solver</a> you draw the cages of any puzzle from 3×3 to 9×9, type each target and operation, and it shows the finished grid."),
+        ("Is this the official KenKen game?", "No. Unlimited Dailies is an independent website and is not connected to KenKen, Nextoy or The New York Times. We only use the general rules of the calcudoku puzzle type; every puzzle, the design and the text here are our own."),
+        ("Can I play with a keyboard or on my phone?", "Both work. On a phone, tap a square and then a number on the pad below the grid. On a computer, click a square or move with the arrow keys and type the number; Backspace clears a square. Stats and your daily streak stay on your own device."),
+    ]
+    kkgame_schema = {
+        "@context": "https://schema.org", "@type": ["VideoGame", "WebApplication"],
+        "name": "Calcudoku Unlimited", "url": DOMAIN + "/calcudoku-unlimited/",
+        "description": "Free unlimited calcudoku (KenKen-style) puzzles: fill the grid so no number repeats and every cage hits its target. 4×4 to 7×7 and a daily puzzle.",
+        "applicationCategory": "GameApplication", "operatingSystem": "Any (web browser)",
+        "genre": ["Puzzle", "Math puzzle", "Logic puzzle"], "gamePlatform": "Web browser", "playMode": "SinglePlayer",
+        "isAccessibleForFree": True, "inLanguage": "en",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "publisher": {"@type": "Organization", "name": SITE, "url": DOMAIN}
+    }
+    kkgame = """
+<div id="kgame" data-default="easy">
+  <div class="levels" role="group" aria-label="Choose difficulty">
+    <button type="button" data-level-btn="daily">Daily</button>
+    <button type="button" data-level-btn="easy">Easy</button>
+    <button type="button" data-level-btn="medium">Medium</button>
+    <button type="button" data-level-btn="hard">Hard</button>
+    <button type="button" data-level-btn="expert">Expert</button>
+  </div>
+  <div class="meta"><span data-puzzle-title>Loading…</span><span>⏱ <span data-timer>0:00</span></span></div>
+  <div class="kgrid" aria-label="Calcudoku grid with cages"></div>
+  <div class="kpad" role="group" aria-label="Number pad"></div>
+  <p class="game-msg" aria-live="polite"></p>
+  <div class="ctrl">
+    <button type="button" data-action="undo">↶ Undo</button>
+    <button type="button" data-action="restart">Restart</button>
+    <button type="button" data-action="hint">💡 Hint</button>
+    <button type="button" data-action="new">New puzzle →</button>
+  </div>
+  <p class="stats" data-stats></p>
+</div>
+<div class="modal" id="win-modal" hidden role="dialog" aria-modal="true" aria-labelledby="win-title">
+  <div class="card">
+    <h2 id="win-title" style="margin-top:0">✅ Grid solved!</h2>
+    <p data-win-text></p>
+    <a class="btn primary" data-next href="#" style="text-decoration:none;display:inline-block">Next puzzle</a>
+    <button type="button" class="btn" data-share>Share result</button>
+    <button type="button" class="btn" data-close>Close</button>
+    <p class="more-games">Try another game: <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a> – the 6×6 number grid – <a href="/sumplete-unlimited/">Sumplete Unlimited</a> or <a href="/digits-unlimited/">Digits Unlimited</a>.</p>
+  </div>
+</div>
+"""
+    body = f"""
+<h1>Calcudoku Unlimited – Free KenKen-Style Maths Puzzles Online</h1>
+<p class="lead">Fill the grid so no number repeats in any row or column and every cage hits its target. Endless fresh puzzles from 4×4 to 7×7, a daily calcudoku, hints and undo – no login.</p>
+{kkgame}
+<div class="ad-slot"></div>
+
+<h2>How to play calcudoku</h2>
+<ol>
+<li><strong>Use each number once per row and column.</strong> A 4×4 grid uses 1 to 4, a 5×5 grid 1 to 5, and so on – just like a sudoku without boxes.</li>
+<li><strong>Read the cages.</strong> Thick lines split the grid into cages. The small label in a cage's corner gives its target and operation: + add, − subtract, × multiply, ÷ divide.</li>
+<li><strong>Make every cage reach its target.</strong> For − and ÷ cages, start from the bigger number: 6 and 2 make 4− and 3÷. A cage with only a number is a single square – write that number in.</li>
+<li><strong>Fill the whole grid.</strong> Repeated numbers and finished cages that miss their target turn red. When every square is right, you win.</li>
+</ol>
+<p>Working on a calcudoku or KenKen-style puzzle from a newspaper or app and stuck? Draw it into the <a href="/calcudoku-solver/">calcudoku solver</a> to see the finished grid.</p>
+
+<h2>Why play unlimited calcudoku?</h2>
+<p>Calcudoku mixes two kinds of thinking: the row-and-column logic of sudoku and quick mental arithmetic. That mix is why teachers like it and why many people play one every morning. The catch is that most places give you only a few grids a day, often small ones. Here there is no limit. Begin with 4×4 Easy grids to learn which cages are "forced" – a 2÷ cage on a 4×4 grid can only be 1 and 2 or 2 and 4 – then move to 5×5 and 6×6 once you solve them without the hint button, and try 7×7 Expert when you want a real workout. Every grid has a number in the address bar, so you can send the exact same puzzle to a friend or a class and compare times.</p>
+
+<h2>Features</h2>
+<ul>
+<li><strong>Unlimited grids</strong> on four levels – Easy 4×4, Medium 5×5, Hard 6×6 and Expert 7×7.</li>
+<li><strong>Exactly one answer per grid</strong>, proved by our own solver before you see it.</li>
+<li><strong>A daily calcudoku</strong> of our own, the same for everyone, with a streak and an archive of past dailies.</li>
+<li><strong>Live mistake check</strong>: repeated numbers and wrong cages turn red, plus undo, restart and a hint that fixes your first wrong square.</li>
+<li><strong>Number pad and keyboard</strong> – tap on a phone, or use arrow keys and digits on a computer.</li>
+<li><strong>Share your result</strong> with your time and grid size; nothing is given away.</li>
+</ul>
+
+<h2>Calcudoku strategy: five tips that crack most grids</h2>
+<h3>1. Fill single squares and forced cages first</h3>
+<p>A cage with a single number is free information. Next look for cages with only one possible pair: on a 5×5 grid, 4− can only be 1 and 5, and 20× can only be 4 and 5. Even when you do not know the order yet, you know which two numbers live in those squares.</p>
+<h3>2. List the options for multiplication cages</h3>
+<p>Products narrow things down fast. 12× in two squares of a 6×6 grid is 2·6 or 3·4; in three squares it could be 1·3·4, 1·2·6 or 2·2·3 (the two 2s must not share a row or column). Write the options down mentally and test each against the row and column.</p>
+<h3>3. Use the row and column totals</h3>
+<p>Every row of an n×n grid adds up to the same total: 10 on 4×4, 15 on 5×5, 21 on 6×6 and 28 on 7×7. If a row is covered by cages that sit entirely inside it except for one square, subtract their sums from the row total and you get that last square for free.</p>
+<h3>4. Pairs block the rest of the line</h3>
+<p>When a two-square cage in one row must hold 1 and 5, no other square of that row can be a 1 or a 5. This "naked pair" trick, borrowed from sudoku, is often what unlocks the hard grids.</p>
+<h3>5. Watch out for repeats in L-shaped cages</h3>
+<p>A cage that bends around a corner may contain the same number twice. Before ruling out an option like 3·3·2 for an 18× cage, check whether the two 3s could sit in different rows and columns.</p>
+
+<h2>Worked example</h2>
+<p>Easy puzzle #1 is a 4×4 grid. The single square in row 2, column 1 shows <strong>3</strong>, so that is where we start. The two squares below it in column 2 – rows 2 and 3 – form a <strong>3+</strong> cage, which on a 4×4 grid can only be 1 and 2. The top-left cage, row 1, columns 1–2, is <strong>6+</strong>: with numbers 1–4 that must be 2 and 4. Column 2 already holds the 1 and the 2 further down, so row 1, column 2 is 4 and row 1, column 1 is 2. The <strong>3÷</strong> cage in column 3 (rows 1–2) must be 1 and 3; row 2 already has a 3, so row 2, column 3 is 1 and row 1, column 3 is 3. That leaves 1 for row 1, column 4, and the <strong>5+</strong> cage below it gives row 2, column 4 = 4. Row 2 now needs a 2 in column 2, so row 3, column 2 is 1 – and the rest of the grid follows the same way, one cage at a time, with no guessing.</p>
+
+<h2>Daily calcudoku archive</h2>
+<p>Past daily puzzles stay playable here. Archive puzzles count towards your stats; only today's puzzle extends your streak.</p>
+{game_archive(datetime.date(2026, 12, 6), "/calcudoku-unlimited/")}
+
+<h2>Frequently asked questions</h2>
+{faq_html(kkfaqs)}
+<p class="disclaimer">Unlimited Dailies is an independent website. It is not affiliated with, sponsored by or endorsed by KenKen, Nextoy, LLC or The New York Times. KenKen® is a registered trademark of Nextoy, LLC and is used here only to describe the puzzle style. Calcudoku is a general puzzle type; every puzzle on this page is created by our own code.</p>
+"""
+    page("/calcudoku-unlimited/", "Calcudoku Unlimited – Free KenKen-Style Maths Puzzles",
+         "Play calcudoku unlimited for free: fill the grid so no number repeats and every cage hits its target. 4×4 to 7×7, a daily puzzle, hints, no sign-up.",
+         body, f'<script src="/assets/calcudoku-core.js?v={V}"></script>\n<script src="/assets/calcudoku.js?v={V}"></script>', [kkgame_schema, faq_schema(kkfaqs)])
+
+    # ---------- Calcudoku solver ----------
+    kksfaqs = [
+        ("How do I enter my puzzle?", "Choose the grid size. Tap the squares of one cage, type its target, pick its operation and press Add cage. The cage gets a thick outline and its label. Repeat until no grey squares are left, then press Solve. Tapping a square of a finished cage removes that cage so you can redraw it."),
+        ("Can it solve KenKen-style puzzles from newspapers?", "Yes. Any puzzle that follows the usual rules – numbers 1 to n once per row and column, cages with +, −, ×, ÷ or a single given number – can be entered, from 3×3 up to 9×9."),
+        ("How do I enter a single-square cage?", "Select the one square, type its number as the target and choose \"= (none)\" as the operation."),
+        ("What if the solver says there is no answer?", "Then no grid fits all the cages you entered. Usually a target or an operation was typed wrong, or two cages were joined by mistake. Compare each cage label with your puzzle."),
+        ("What if a puzzle has more than one answer?", "Published puzzles have exactly one answer, and the solver confirms it. If your cages allow several, it shows one of them and tells you so."),
+        ("Is my puzzle sent anywhere?", "No. The solver runs completely in your browser; nothing you enter is uploaded or stored."),
+    ]
+    body = """
+<h1>Calcudoku Solver – Answers for KenKen-Style Puzzles</h1>
+<p class="lead">Draw the cages of your puzzle, type each target and operation, and get the finished grid in a second – with a check that the answer is unique.</p>
+<form id="ksolver" class="card" autocomplete="off">
+  <p><label>Grid size: <select name="size"><option value="3">3×3</option><option value="4" selected>4×4</option><option value="5">5×5</option><option value="6">6×6</option><option value="7">7×7</option><option value="8">8×8</option><option value="9">9×9</option></select></label></p>
+  <div class="kgrid" aria-label="Your grid: tap squares to build a cage"></div>
+  <p class="stats" data-left></p>
+  <p><label>Target <input name="target" inputmode="numeric" maxlength="6" size="6"></label>
+  <label>Operation <select name="op"><option value="+">+ add</option><option value="−">− subtract</option><option value="×">× multiply</option><option value="÷">÷ divide</option><option value="=">= (none)</option></select></label>
+  <button class="btn" type="button" data-add>Add cage</button></p>
+  <button class="btn primary" type="submit">Solve</button>
+  <button class="btn" type="button" data-example>Load example</button>
+  <button class="btn" type="button" data-clear>Clear</button>
+</form>
+<div id="ksolver-out" aria-live="polite"></div>
+<div class="ad-slot"></div>
+
+<h2>Stuck on today's KenKen-style puzzle? Solve it in three steps</h2>
+<ol>
+<li><strong>Pick the grid size</strong> of your puzzle.</li>
+<li><strong>Draw each cage.</strong> Tap its squares (they turn blue), type the target, choose +, −, ×, ÷ or "none", and press <em>Add cage</em>. Squares not yet in a cage stay grey.</li>
+<li><strong>Press Solve.</strong> The numbers appear in the grid, and the message tells you whether this is the only possible answer.</li>
+</ol>
+<p>Only want a nudge? Copy one cage's numbers into your puzzle and carry on by yourself.</p>
+
+<h2>How the solver works</h2>
+<p>For every cage, the solver first lists each way of filling it that reaches the target, skipping any option that repeats a number within one row or column of the cage. A 3÷ cage on a 6×6 grid, for example, has only four options: 1 and 3 or 2 and 6, in either order. It then fills the grid cage by cage, always choosing the cage with the fewest options that still fit the numbers already placed in its rows and columns. If a cage has no option left, that branch is dropped at once. This makes even 9×9 puzzles solve in a fraction of a second. The search does not stop at the first answer: it looks for a second one, which is how it can tell you whether your puzzle is unique.</p>
+
+<h2>Worked example</h2>
+<p>Press <em>Load example</em> to fill a 4×4 puzzle. The two single squares give 2 in row 1, column 4 and 4 in row 4, column 1. The <strong>3÷</strong> cage in row 1, columns 1–2, must be 1 and 3. The <strong>2÷</strong> cage in column 1, rows 2–3, can be 1 and 2 or 2 and 4 – but column 1 already has a 4 in row 4, so it is 1 and 2, and that forces row 1, column 1 to be 3 and row 1, column 2 to be 1. Row 1 then needs a 4 in column 3, so the <strong>32×</strong> cage (row 1, column 3 and row 2, columns 3–4) is 4 × 2 × 4 with the second 4 in row 2, column 4. The <strong>12×</strong> cage in column 2 is 3 and 4, and the <strong>1−</strong> and <strong>9×</strong> cages fill in the rest. The solver reaches the same grid and confirms it is the only answer.</p>
+
+<h2>Practise without the solver</h2>
+<p>The quickest way to need the solver less is to play lots of small grids and learn which cages are forced. You can play endless puzzles with exactly one answer each in <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>. If you prefer a grid without arithmetic, try the <a href="/mini-sudoku-solver/">Mini Sudoku solver</a>.</p>
+
+<h2>FAQ</h2>
+""" + faq_html(kksfaqs) + """
+<p class="disclaimer">Unofficial tool. Not affiliated with KenKen, Nextoy, LLC or The New York Times. KenKen® is a registered trademark of Nextoy, LLC. The solver runs entirely in your browser; your puzzle is not sent anywhere.</p>
+"""
+    page("/calcudoku-solver/", "Calcudoku Solver – Free KenKen-Style Puzzle Answers",
+         "Free calcudoku solver: draw the cages of any KenKen-style puzzle from 3×3 to 9×9, type targets and operations, and see the answer with a uniqueness check.",
+         body, f'<script src="/assets/calcudoku-core.js?v={V}"></script>\n<script src="/assets/calcudoku-solver.js?v={V}"></script>',
+         [faq_schema(kksfaqs), {"@context": "https://schema.org", "@type": "WebApplication", "name": "Calcudoku Solver",
+          "url": DOMAIN + "/calcudoku-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}])
+
     # ---------- Home ----------
     launch = datetime.date(2026, 11, 21)
     today_n = (datetime.date.today() - launch).days + 1
@@ -2282,6 +2445,8 @@ def build():
   <a class="card" href="/sumplete-solver/"><strong>Sumplete Solver</strong><small>Type your grid and totals to see which numbers to cross out.</small></a>
   <a class="card" href="/nonogram-unlimited/"><strong>Nonogram Unlimited <span class="tag">New</span></strong><small>Fill squares to match the row and column clues. 5×5 to 15×15 grids & a daily nonogram.</small></a>
   <a class="card" href="/nonogram-solver/"><strong>Nonogram Solver</strong><small>Type your clues and see the picture at once or one row at a time.</small></a>
+  <a class="card" href="/calcudoku-unlimited/"><strong>Calcudoku Unlimited <span class="tag">New</span></strong><small>KenKen-style maths grid: no repeats, every cage hits its target. 4×4 to 7×7 & a daily.</small></a>
+  <a class="card" href="/calcudoku-solver/"><strong>Calcudoku Solver</strong><small>Draw your cages and targets to see the finished grid.</small></a>
   <a class="card" href="/how-to-play-sumbreak/"><strong>How to Play Sumbreak</strong><small>Rules, dead spots and strategy tips.</small></a>
 </div>
 <h2>Today's free puzzle</h2>
@@ -2294,7 +2459,7 @@ def build():
 <li><strong>Always solvable</strong> puzzles, with hints and undo.</li>
 <li><strong>Fast and private</strong> – everything runs in your browser.</li>
 </ul>
-<p>Right now you can play <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, the newest daily number-merge puzzle, <a href="/queens-unlimited/">Queens Unlimited</a>, the colour-region logic puzzle with one queen per row, column and region, <a href="/tango-unlimited/">Tango Unlimited</a>, the sun-and-moon balance grid, <a href="/zip-unlimited/">Zip Unlimited</a>, the one-line path puzzle, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, the 6×6 number grid, <a href="/patches-unlimited/">Patches Unlimited</a>, the rectangle-splitting puzzle, <a href="/pips-unlimited/">Pips Unlimited</a>, the domino logic puzzle, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, the equation-guessing maths game, <a href="/mathler-unlimited/">Mathler Unlimited</a>, the target-number maths puzzle, <a href="/digits-unlimited/">Digits Unlimited</a>, the reach-the-target numbers game, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, the cross-out-to-match-the-totals grid, and <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic fill-the-squares picture logic puzzle – each with its own solver. More puzzle styles are on the way.</p>
+<p>Right now you can play <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, the newest daily number-merge puzzle, <a href="/queens-unlimited/">Queens Unlimited</a>, the colour-region logic puzzle with one queen per row, column and region, <a href="/tango-unlimited/">Tango Unlimited</a>, the sun-and-moon balance grid, <a href="/zip-unlimited/">Zip Unlimited</a>, the one-line path puzzle, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, the 6×6 number grid, <a href="/patches-unlimited/">Patches Unlimited</a>, the rectangle-splitting puzzle, <a href="/pips-unlimited/">Pips Unlimited</a>, the domino logic puzzle, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, the equation-guessing maths game, <a href="/mathler-unlimited/">Mathler Unlimited</a>, the target-number maths puzzle, <a href="/digits-unlimited/">Digits Unlimited</a>, the reach-the-target numbers game, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, the cross-out-to-match-the-totals grid, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic fill-the-squares picture logic puzzle, and <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, the KenKen-style maths grid – each with its own solver. More puzzle styles are on the way.</p>
 <h2 id="archive">Daily puzzle archive</h2>
 <p>Missed a day? Every daily puzzle we have published stays here. Pick a number to replay it – the ones you have solved on this device are ticked. Only today's puzzle counts towards your streak.</p>
 <ul class="archive" data-archive>{archive_html}</ul>
@@ -2313,7 +2478,7 @@ def build():
     # ---------- About / Contact / Privacy / Terms ----------
     page("/about/", "About Unlimited Dailies", "About Unlimited Dailies: free unlimited practice versions of popular daily puzzle games.", f"""
 <h1>About Unlimited Dailies</h1>
-<p>Unlimited Dailies is a small independent website that makes free, unlimited practice versions of popular daily puzzle styles. Our games are <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, a number-merge logic puzzle with a <a href="/sumbreak-solver/">solver</a> and a <a href="/how-to-play-sumbreak/">strategy guide</a>, <a href="/queens-unlimited/">Queens Unlimited</a>, a colour-region queen-placement puzzle with its own <a href="/queens-solver/">Queens solver</a>, <a href="/tango-unlimited/">Tango Unlimited</a>, a sun-and-moon binary grid with a <a href="/tango-solver/">Tango solver</a>, <a href="/zip-unlimited/">Zip Unlimited</a>, a numbered path puzzle with a <a href="/zip-solver/">Zip solver</a>, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, a 6×6 sudoku with a <a href="/mini-sudoku-solver/">Mini Sudoku solver</a>, <a href="/patches-unlimited/">Patches Unlimited</a>, a rectangle-splitting puzzle with a <a href="/patches-solver/">Patches solver</a>, <a href="/pips-unlimited/">Pips Unlimited</a>, a domino logic puzzle with a <a href="/pips-solver/">Pips solver</a>, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, an equation-guessing maths game with a <a href="/nerdle-solver/">Nerdle solver</a>, <a href="/mathler-unlimited/">Mathler Unlimited</a>, a target-number maths puzzle with a <a href="/mathler-solver/">Mathler solver</a>, <a href="/digits-unlimited/">Digits Unlimited</a>, a reach-the-target numbers game with a <a href="/digits-solver/">Digits solver</a>, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, a sum-grid puzzle with a <a href="/sumplete-solver/">Sumplete solver</a>, and <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic picture logic puzzle with a <a href="/nonogram-solver/">nonogram solver</a>.</p>
+<p>Unlimited Dailies is a small independent website that makes free, unlimited practice versions of popular daily puzzle styles. Our games are <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, a number-merge logic puzzle with a <a href="/sumbreak-solver/">solver</a> and a <a href="/how-to-play-sumbreak/">strategy guide</a>, <a href="/queens-unlimited/">Queens Unlimited</a>, a colour-region queen-placement puzzle with its own <a href="/queens-solver/">Queens solver</a>, <a href="/tango-unlimited/">Tango Unlimited</a>, a sun-and-moon binary grid with a <a href="/tango-solver/">Tango solver</a>, <a href="/zip-unlimited/">Zip Unlimited</a>, a numbered path puzzle with a <a href="/zip-solver/">Zip solver</a>, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, a 6×6 sudoku with a <a href="/mini-sudoku-solver/">Mini Sudoku solver</a>, <a href="/patches-unlimited/">Patches Unlimited</a>, a rectangle-splitting puzzle with a <a href="/patches-solver/">Patches solver</a>, <a href="/pips-unlimited/">Pips Unlimited</a>, a domino logic puzzle with a <a href="/pips-solver/">Pips solver</a>, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, an equation-guessing maths game with a <a href="/nerdle-solver/">Nerdle solver</a>, <a href="/mathler-unlimited/">Mathler Unlimited</a>, a target-number maths puzzle with a <a href="/mathler-solver/">Mathler solver</a>, <a href="/digits-unlimited/">Digits Unlimited</a>, a reach-the-target numbers game with a <a href="/digits-solver/">Digits solver</a>, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, a sum-grid puzzle with a <a href="/sumplete-solver/">Sumplete solver</a>, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic picture logic puzzle with a <a href="/nonogram-solver/">nonogram solver</a>, and <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, a KenKen-style maths grid with a <a href="/calcudoku-solver/">calcudoku solver</a>.</p>
 <p>All puzzles are created by our own generator, and every board is checked to be solvable. The site is free to use and is supported by advertising.</p>
 <p>We are not affiliated with LinkedIn, Microsoft, The New York Times or any other game publisher. Game names are used only to describe the style of puzzle.</p>
 <p>Questions or ideas for the next game? <a href="/contact/">Contact us</a>.</p>
@@ -2364,6 +2529,7 @@ def build():
             ("/mathler-unlimited/", "1.0"), ("/mathler-solver/", "0.9"),
             ("/digits-unlimited/", "1.0"), ("/digits-solver/", "0.9"),
             ("/sumplete-unlimited/", "1.0"), ("/sumplete-solver/", "0.9"), ("/nonogram-unlimited/", "1.0"), ("/nonogram-solver/", "0.9"),
+            ("/calcudoku-unlimited/", "1.0"), ("/calcudoku-solver/", "0.9"),
             ("/about/", "0.3"), ("/contact/", "0.3"), ("/privacy-policy/", "0.2"), ("/terms/", "0.2")]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{DOMAIN}{u}</loc><lastmod>{TODAY}</lastmod><priority>{p}</priority></url>\n" for u, p in urls)

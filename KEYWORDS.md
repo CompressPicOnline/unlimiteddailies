@@ -53,3 +53,5 @@ Daily check 2026-12-02 (data to 30 Nov): "sumbreak answer / sumbreak answers" (/
 2026-12-04 (daily): candidates 'todays sumbreak' (solver 16.6, 5 impr), 'sumbreak puzzles' (12, 3 impr), 'pips unlimited' (26.5, 4 impr), 'nerdle answer' (10, 4 impr) – pages changed in last 5 days, skipped. 'nerdle unlimited' pos 5–6, 0 clicks → title tweak on /nerdle-unlimited/ (Section 3 work). www host showing in queries (nerdle) → Cloudflare redirect needed.
 
 2026-12-05 (daily, data to 3 Dec): CTR candidates /mathler-solver/ ("mathler answer today" 38 impr pos 7.4 + todays/what-is variants ~30 impr, 1 click ≈1.3% CTR) and /nerdle-solver/ ("nerdle answer" 50 impr pos 9.8, 0 clicks) – both pages changed <5 days ago → title/meta fix due from 7 Dec. Other queries are Monday cannibalization pairs (sumbreak / sumbreak game / sumbreak unlimited) or pos >30. No keyword edits today.
+
+2026-12-06 (daily, data to 4 Dec): 'nerdle unlimited' (pos ~7, 42 impr, 0 clicks) title changed 4 Dec (<5 days) – recheck; Mathler/Nerdle solver CTR fixes still due from 7 Dec. www host still collecting impressions (nerdle pages) → Cloudflare www→non-www 301 needed. No keyword edits today.

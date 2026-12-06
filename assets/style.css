@@ -261,3 +261,17 @@ input.stot{color:var(--ink)}
 .ngrid.solved .ncell.x::after{content:""}
 .ngrid.solved .ncell{box-shadow:none}
 #nsolver textarea{width:100%;box-sizing:border-box;font:15px/1.5 ui-monospace,monospace;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+/* calcudoku */
+.kgrid{--kn:5;display:grid;width:100%;max-width:440px;box-sizing:border-box;margin:10px auto;border:3px solid var(--ink);border-radius:4px;background:var(--card);user-select:none;-webkit-user-select:none}
+.kcell{position:relative;box-sizing:border-box;aspect-ratio:1;min-width:0;border:0;margin:0;padding:0;border-radius:0;background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 .5px var(--line);font:700 calc(min(92vw,440px)/var(--kn)*.42)/1 system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.kcell.kt{border-top:2px solid var(--ink)}
+.kcell.kl{border-left:2px solid var(--ink)}
+.klab{position:absolute;top:2px;left:3px;font:700 clamp(.55rem,calc(min(92vw,440px)/var(--kn)*.17),.85rem)/1 system-ui,sans-serif;color:var(--muted)}
+.kcell.sel{background:rgba(47,111,237,.18)}
+.kcell.bad{color:#c4161c;background-image:repeating-linear-gradient(135deg,rgba(196,22,28,.14) 0 4px,transparent 4px 9px)}
+.kcell.free{background:rgba(127,134,155,.12)}
+.kcell:focus-visible{outline:3px solid var(--brand);outline-offset:-3px;z-index:1}
+.kpad{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px auto}
+.kpad button{font:700 1.2rem system-ui,sans-serif;min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;cursor:pointer}
+#ksolver input,#ksolver select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+#ksolver .kcell{font-size:calc(min(78vw,440px)/var(--kn)*.42)}
