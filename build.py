@@ -7,10 +7,10 @@ SITE = "Unlimited Dailies"
 EMAIL = "contact@unlimiteddailies.com"
 TODAY = datetime.date.today().isoformat()
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
-V = "17"  # bump to bust asset cache
+V = "18"  # bump to bust asset cache
 INDEXNOW_KEY = "3753766b9ea89f1d1682ceed22f858eb"  # IndexNow key file served at /<key>.txt
 
-NAV = [("/sumbreak-unlimited/", "Sumbreak"), ("/queens-unlimited/", "Queens"), ("/tango-unlimited/", "Tango"), ("/zip-unlimited/", "Zip"), ("/mini-sudoku-unlimited/", "Mini Sudoku"), ("/patches-unlimited/", "Patches"), ("/pips-unlimited/", "Pips"), ("/nerdle-unlimited/", "Nerdle"), ("/mathler-unlimited/", "Mathler"), ("/digits-unlimited/", "Digits"), ("/sumplete-unlimited/", "Sumplete"), ("/nonogram-unlimited/", "Nonogram"), ("/calcudoku-unlimited/", "Calcudoku")]
+NAV = [("/sumbreak-unlimited/", "Sumbreak"), ("/queens-unlimited/", "Queens"), ("/tango-unlimited/", "Tango"), ("/zip-unlimited/", "Zip"), ("/mini-sudoku-unlimited/", "Mini Sudoku"), ("/patches-unlimited/", "Patches"), ("/pips-unlimited/", "Pips"), ("/nerdle-unlimited/", "Nerdle"), ("/mathler-unlimited/", "Mathler"), ("/digits-unlimited/", "Digits"), ("/sumplete-unlimited/", "Sumplete"), ("/nonogram-unlimited/", "Nonogram"), ("/calcudoku-unlimited/", "Calcudoku"), ("/killer-sudoku-unlimited/", "Killer Sudoku")]
 
 def head(title, desc, path, extra_schema=None, noindex=False):
     url = DOMAIN + path
@@ -62,7 +62,7 @@ def head(title, desc, path, extra_schema=None, noindex=False):
 
 FOOT = f"""</div></main>
 <footer class="site"><div class="wrap">
-<p><a href="/">Home</a><a href="/sumbreak-unlimited/">Sumbreak Unlimited</a><a href="/sumbreak-solver/">Sumbreak Solver</a><a href="/how-to-play-sumbreak/">How to Play Sumbreak</a><a href="/queens-unlimited/">Queens Unlimited</a><a href="/queens-solver/">Queens Solver</a><a href="/tango-unlimited/">Tango Unlimited</a><a href="/tango-solver/">Tango Solver</a><a href="/zip-unlimited/">Zip Unlimited</a><a href="/zip-solver/">Zip Solver</a><a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a><a href="/mini-sudoku-solver/">Mini Sudoku Solver</a><a href="/patches-unlimited/">Patches Unlimited</a><a href="/patches-solver/">Patches Solver</a><a href="/pips-unlimited/">Pips Unlimited</a><a href="/pips-solver/">Pips Solver</a><a href="/nerdle-unlimited/">Nerdle Unlimited</a><a href="/nerdle-solver/">Nerdle Solver</a><a href="/mathler-unlimited/">Mathler Unlimited</a><a href="/mathler-solver/">Mathler Solver</a><a href="/digits-unlimited/">Digits Unlimited</a><a href="/digits-solver/">Digits Solver</a><a href="/sumplete-unlimited/">Sumplete Unlimited</a><a href="/sumplete-solver/">Sumplete Solver</a><a href="/nonogram-unlimited/">Nonogram Unlimited</a><a href="/nonogram-solver/">Nonogram Solver</a><a href="/calcudoku-unlimited/">Calcudoku Unlimited</a><a href="/calcudoku-solver/">Calcudoku Solver</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></p>
+<p><a href="/">Home</a><a href="/sumbreak-unlimited/">Sumbreak Unlimited</a><a href="/sumbreak-solver/">Sumbreak Solver</a><a href="/how-to-play-sumbreak/">How to Play Sumbreak</a><a href="/queens-unlimited/">Queens Unlimited</a><a href="/queens-solver/">Queens Solver</a><a href="/tango-unlimited/">Tango Unlimited</a><a href="/tango-solver/">Tango Solver</a><a href="/zip-unlimited/">Zip Unlimited</a><a href="/zip-solver/">Zip Solver</a><a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a><a href="/mini-sudoku-solver/">Mini Sudoku Solver</a><a href="/patches-unlimited/">Patches Unlimited</a><a href="/patches-solver/">Patches Solver</a><a href="/pips-unlimited/">Pips Unlimited</a><a href="/pips-solver/">Pips Solver</a><a href="/nerdle-unlimited/">Nerdle Unlimited</a><a href="/nerdle-solver/">Nerdle Solver</a><a href="/mathler-unlimited/">Mathler Unlimited</a><a href="/mathler-solver/">Mathler Solver</a><a href="/digits-unlimited/">Digits Unlimited</a><a href="/digits-solver/">Digits Solver</a><a href="/sumplete-unlimited/">Sumplete Unlimited</a><a href="/sumplete-solver/">Sumplete Solver</a><a href="/nonogram-unlimited/">Nonogram Unlimited</a><a href="/nonogram-solver/">Nonogram Solver</a><a href="/calcudoku-unlimited/">Calcudoku Unlimited</a><a href="/calcudoku-solver/">Calcudoku Solver</a><a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a><a href="/killer-sudoku-solver/">Killer Sudoku Solver</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></p>
 <p>© {datetime.date.today().year} {SITE}. Free, unofficial practice puzzles. Not affiliated with, endorsed by or connected to LinkedIn Corporation, Microsoft, The New York Times Company or the makers of Nerdle or Mathler. "Sumbreak", "Queens", "Tango", "Zip", "Mini Sudoku", "Patches", "Pips", "Nerdle", "Mathler" and "Digits" are used only to describe puzzle styles.</p>
 </div></footer>
 """
@@ -347,7 +347,7 @@ def build():
         ("What is Sumbreak Unlimited?", "Sumbreak Unlimited is a free, unofficial practice version of the Sumbreak-style number puzzle. Instead of one puzzle a day, you can play as many boards as you like in Easy, Medium, Hard and Expert, plus a free daily puzzle of our own with an archive of every past daily."),
         ("Is this the official LinkedIn Sumbreak game?", "No. The official game is played on LinkedIn. This site is an independent fan-made practice tool that uses the same simple idea (merging identical neighbouring numbers) and creates its own puzzles. We are not affiliated with LinkedIn."),
         ("How do you play Sumbreak?", "Drag a number onto an identical number right next to it (up, down, left or right). The two tiles combine into their sum, and the tile you moved leaves an empty dead spot. Keep merging until only one number is left on the board."),
-        ("Can I play the Sumbreak game online for free without LinkedIn?", "Yes. This page runs the Sumbreak game style in any web browser, on phone or computer, with no LinkedIn account, no download and no sign-up. Every board is free and unlimited, from a quick 3×3 warm-up to a 6×6 board with wildcard tiles."),
+        ("Can I play Sumbreak puzzles online for free without LinkedIn?", "Yes. This page runs the Sumbreak game style in any web browser, on phone or computer, with no LinkedIn account, no download and no sign-up. Every board is free and unlimited, from a quick 3×3 warm-up to a 6×6 board with wildcard tiles."),
         ("Can I play Sumbreak more than once a day?", "The official game gives one puzzle per day. Here you can play unlimited puzzles: every time you press New puzzle you get a fresh, solvable board."),
         ("Is every puzzle solvable?", "Yes. Every board is built backwards from a single finished tile, so there is always at least one correct order of merges. If you get stuck, use Undo or the Hint button."),
         ("Do I need an account or download?", "No. The game runs in your browser on phone, tablet or computer. There is no sign-up, and your stats are saved only on your own device."),
@@ -1615,8 +1615,8 @@ def build():
 """ + faq_html(nsfaqs) + """
 <p class="disclaimer">Unofficial tool. Not affiliated with Nerdle or its makers. The solver runs entirely in your browser; your guesses are not sent anywhere.</p>
 """
-    page("/nerdle-solver/", "Nerdle Solver – Today's Nerdle Answer From Your Clues",
-         "Free Nerdle solver: enter your guesses and their green, orange and grey colours to see every equation that still fits and the best next guess.",
+    page("/nerdle-solver/", "Nerdle Answer Finder – Free Solver for Today's Nerdle",
+         "Stuck on today's Nerdle? Type your guesses and their colours and this free Nerdle answer finder shows every equation left and the best next guess.",
          body, f'<script src="/assets/nerdle-core.js?v={V}"></script>\n<script src="/assets/nerdle-solver.js?v={V}"></script>',
          [faq_schema(nsfaqs), {"@context": "https://schema.org", "@type": "WebApplication", "name": "Nerdle Solver",
           "url": DOMAIN + "/nerdle-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
@@ -1756,8 +1756,8 @@ def build():
 """ + faq_html(msfaqs) + """
 <p class="disclaimer">Unofficial tool. Not affiliated with Mathler or its makers. The solver runs entirely in your browser; your guesses are not sent anywhere.</p>
 """
-    page("/mathler-solver/", "Mathler Solver – Today's Mathler Answer From Your Clues",
-         "Free Mathler solver: enter the target number, your guesses and their colours to see every calculation that still fits and the best next guess.",
+    page("/mathler-solver/", "Mathler Answer Today? Free Mathler Solver From Your Clues",
+         "Stuck on today's Mathler? Enter the target and your guesses with their colours and the free solver lists every calculation left and the best next guess.",
          body, f'<script src="/assets/nerdle-core.js?v={V}"></script>\n<script src="/assets/mathler-core.js?v={V}"></script>\n<script src="/assets/mathler-solver.js?v={V}"></script>',
          [faq_schema(msfaqs), {"@context": "https://schema.org", "@type": "WebApplication", "name": "Mathler Solver",
           "url": DOMAIN + "/mathler-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
@@ -2292,7 +2292,7 @@ def build():
     <a class="btn primary" data-next href="#" style="text-decoration:none;display:inline-block">Next puzzle</a>
     <button type="button" class="btn" data-share>Share result</button>
     <button type="button" class="btn" data-close>Close</button>
-    <p class="more-games">Try another game: <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a> – the 6×6 number grid – <a href="/sumplete-unlimited/">Sumplete Unlimited</a> or <a href="/digits-unlimited/">Digits Unlimited</a>.</p>
+    <p class="more-games">Try another game: <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a> – sudoku with cage sums – <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a> or <a href="/sumplete-unlimited/">Sumplete Unlimited</a>.</p>
   </div>
 </div>
 """
@@ -2392,7 +2392,7 @@ def build():
 <p>Press <em>Load example</em> to fill a 4×4 puzzle. The two single squares give 2 in row 1, column 4 and 4 in row 4, column 1. The <strong>3÷</strong> cage in row 1, columns 1–2, must be 1 and 3. The <strong>2÷</strong> cage in column 1, rows 2–3, can be 1 and 2 or 2 and 4 – but column 1 already has a 4 in row 4, so it is 1 and 2, and that forces row 1, column 1 to be 3 and row 1, column 2 to be 1. Row 1 then needs a 4 in column 3, so the <strong>32×</strong> cage (row 1, column 3 and row 2, columns 3–4) is 4 × 2 × 4 with the second 4 in row 2, column 4. The <strong>12×</strong> cage in column 2 is 3 and 4, and the <strong>1−</strong> and <strong>9×</strong> cages fill in the rest. The solver reaches the same grid and confirms it is the only answer.</p>
 
 <h2>Practise without the solver</h2>
-<p>The quickest way to need the solver less is to play lots of small grids and learn which cages are forced. You can play endless puzzles with exactly one answer each in <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>. If you prefer a grid without arithmetic, try the <a href="/mini-sudoku-solver/">Mini Sudoku solver</a>.</p>
+<p>The quickest way to need the solver less is to play lots of small grids and learn which cages are forced. You can play endless puzzles with exactly one answer each in <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>. If you prefer a grid without arithmetic, try the <a href="/mini-sudoku-solver/">Mini Sudoku solver</a>; for sudoku with cage sums, there is a <a href="/killer-sudoku-solver/">killer sudoku solver</a>.</p>
 
 <h2>FAQ</h2>
 """ + faq_html(kksfaqs) + """
@@ -2405,6 +2405,177 @@ def build():
           "url": DOMAIN + "/calcudoku-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}])
 
+    # ---------- Killer Sudoku unlimited ----------
+    ksfaqs = [
+        ("What is Killer Sudoku Unlimited?", "Killer Sudoku Unlimited is a free page where you can play as many killer sudoku puzzles as you like. Killer sudoku is a sudoku with no starting numbers: instead, dashed cages cover the grid and each cage shows the total of the numbers inside it. Every grid here is made by our own generator, so you never run out."),
+        ("How do you play killer sudoku?", "Fill the grid so that every row, every column and every box holds each number once – 1 to 9 on a 9×9 grid, 1 to 6 on the 6×6 Easy grid. On top of that, the numbers inside each dashed cage must add up to the small total in its corner, and a number may not appear twice in the same cage."),
+        ("Does every killer sudoku here have exactly one answer?", "Yes. Before a grid is shown, our solver searches every possible filling and keeps the grid only if exactly one of them fits all rows, columns, boxes and cages. You can always finish by logic alone."),
+        ("What is the difference between the levels?", "Easy is a 6×6 grid with 2×3 boxes and some one-square cages that give numbers away. Medium is a full 9×9 grid with mostly two- and three-square cages. Hard has fewer small cages and more four-square ones, and Expert adds five-square cages, which have many more ways to reach their totals. The Daily killer sudoku is a 9×9 grid that is the same for everyone each day."),
+        ("Why does a 9×9 killer sudoku add up to 405?", "Each row holds 1 to 9 once, which adds up to 45, and there are nine rows: 9 × 45 = 405. So all cage totals together always make 405. The same idea works on smaller parts of the grid – any single row, column or box adds up to 45 – and it is the most useful trick in killer sudoku."),
+        ("What does the Hint button do?", "If a square holds a wrong number, the hint fixes it. Otherwise it fills one square in the smallest unfinished cage and tells you where. Hints are counted in the result you share."),
+        ("Is there a killer sudoku solver?", "Yes. In the <a href=\"/killer-sudoku-solver/\">killer sudoku solver</a> you draw the cages of any 4×4, 6×6 or 9×9 puzzle, type each total, and it shows the finished grid and whether the answer is unique."),
+        ("Is this connected to a newspaper or puzzle app?", "No. Unlimited Dailies is an independent website and is not affiliated with any newspaper, magazine or puzzle publisher. Killer sudoku is a general puzzle type; every grid, the design and the text on this page are our own."),
+        ("Can I play with a keyboard or on my phone?", "Both work. On a phone, tap a square and then a number on the pad below the grid. On a computer, move with the arrow keys and type a number; Backspace clears a square. Your stats and daily streak are kept only on your own device."),
+    ]
+    ksgame_schema = {
+        "@context": "https://schema.org", "@type": ["VideoGame", "WebApplication"],
+        "name": "Killer Sudoku Unlimited", "url": DOMAIN + "/killer-sudoku-unlimited/",
+        "description": "Free unlimited killer sudoku: sudoku rules plus dashed cages whose numbers must add up to a total. Easy 6×6 to Expert 9×9 and a daily puzzle.",
+        "applicationCategory": "GameApplication", "operatingSystem": "Any (web browser)",
+        "genre": ["Puzzle", "Sudoku", "Logic puzzle"], "gamePlatform": "Web browser", "playMode": "SinglePlayer",
+        "isAccessibleForFree": True, "inLanguage": "en",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "publisher": {"@type": "Organization", "name": SITE, "url": DOMAIN}
+    }
+    ksgame = """
+<div id="kgame" data-default="easy">
+  <div class="levels" role="group" aria-label="Choose difficulty">
+    <button type="button" data-level-btn="daily">Daily</button>
+    <button type="button" data-level-btn="easy">Easy</button>
+    <button type="button" data-level-btn="medium">Medium</button>
+    <button type="button" data-level-btn="hard">Hard</button>
+    <button type="button" data-level-btn="expert">Expert</button>
+  </div>
+  <div class="meta"><span data-puzzle-title>Loading…</span><span>⏱ <span data-timer>0:00</span></span></div>
+  <div class="kgrid killer" aria-label="Killer sudoku grid with cages"></div>
+  <div class="kpad" role="group" aria-label="Number pad"></div>
+  <p class="game-msg" aria-live="polite"></p>
+  <div class="ctrl">
+    <button type="button" data-action="undo">↶ Undo</button>
+    <button type="button" data-action="restart">Restart</button>
+    <button type="button" data-action="hint">💡 Hint</button>
+    <button type="button" data-action="new">New puzzle →</button>
+  </div>
+  <p class="stats" data-stats></p>
+</div>
+<div class="modal" id="win-modal" hidden role="dialog" aria-modal="true" aria-labelledby="win-title">
+  <div class="card">
+    <h2 id="win-title" style="margin-top:0">✅ Killer sudoku solved!</h2>
+    <p data-win-text></p>
+    <a class="btn primary" data-next href="#" style="text-decoration:none;display:inline-block">Next puzzle</a>
+    <button type="button" class="btn" data-share>Share result</button>
+    <button type="button" class="btn" data-close>Close</button>
+    <p class="more-games">Try another game: <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a> – the KenKen-style maths grid – <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a> or <a href="/sumplete-unlimited/">Sumplete Unlimited</a>.</p>
+  </div>
+</div>
+"""
+    body = f"""
+<h1>Killer Sudoku Unlimited – Play Free Killer Sudoku Online</h1>
+<p class="lead">Sudoku with sums: no starting numbers, just cages and their totals. Endless new grids from an Easy 6×6 to an Expert 9×9, a daily killer sudoku, hints and undo – free, no sign-up.</p>
+{ksgame}
+<div class="ad-slot"></div>
+
+<h2>How to play killer sudoku</h2>
+<ol>
+<li><strong>Follow the normal sudoku rules.</strong> Every row, column and box (the areas with thick borders) holds each number once – 1 to 9 on a 9×9 grid, 1 to 6 on the 6×6 Easy grid.</li>
+<li><strong>Read the cages.</strong> Dashed lines group squares into cages. The small number in a cage's corner is its total.</li>
+<li><strong>Make each cage add up.</strong> The numbers in a cage must reach its total exactly, and no number may appear twice in the same cage – even if the squares are in different rows.</li>
+<li><strong>Fill every square.</strong> Repeats and cages that go over their total turn red. When the whole grid is right, you win.</li>
+</ol>
+<p>Stuck on a killer sudoku from a newspaper, book or app? Draw it into the <a href="/killer-sudoku-solver/">killer sudoku solver</a> to see the answer.</p>
+
+<h2>Why play unlimited killer sudoku?</h2>
+<p>Killer sudoku is often called the best of sudoku and arithmetic in one puzzle. Because no numbers are given at the start, the first move always comes from adding up: a two-square cage of 3 can only hold 1 and 2, and a two-square cage of 17 can only hold 8 and 9. Most newspapers print one killer a day at most, and many apps lock the larger grids behind a subscription. Here you can play as many as you like. Start on the 6×6 Easy grids to learn the cage combinations, move to Medium 9×9 once you finish without hints, and keep Hard and Expert for when you want a long, quiet think. Every puzzle has its own number in the address bar, so you can send the same grid to a friend and compare times.</p>
+
+<h2>Features</h2>
+<ul>
+<li><strong>Unlimited grids</strong> on four levels – Easy 6×6, then Medium, Hard and Expert 9×9 with larger cages at each step.</li>
+<li><strong>Exactly one answer per grid</strong>, checked by our own solver before you see it.</li>
+<li><strong>A daily killer sudoku</strong> of our own, the same for everyone, with a streak and an archive of past dailies.</li>
+<li><strong>Live mistake check</strong>: repeated numbers and overfull cages turn red; undo, restart and a hint that fixes your first wrong square.</li>
+<li><strong>Fast on any phone</strong>: grids are built in the background, so the page never freezes.</li>
+<li><strong>Share your result</strong> with your time – no part of the answer is shown.</li>
+</ul>
+
+<h2>Killer sudoku strategy: six tips</h2>
+<h3>1. Learn the cages with only one combination</h3>
+<p>Some totals can be made in only one way. With two squares: 3 = 1+2, 4 = 1+3, 16 = 7+9 and 17 = 8+9. With three squares: 6 = 1+2+3, 7 = 1+2+4, 23 = 6+8+9 and 24 = 7+8+9. With four squares: 10 = 1+2+3+4 and 30 = 6+7+8+9. Spot these first – they tell you exactly which numbers live in those squares.</p>
+<h3>2. Use the 45 rule</h3>
+<p>Every row, column and 3×3 box adds up to 45. If the cages inside a box cover all of it except one square, subtract their totals from 45 and that square is solved. If one cage sticks out of the box by one square, the difference works the other way: add up the cages, take away 45, and you have the square that sticks out.</p>
+<h3>3. Think about pairs, not just single squares</h3>
+<p>A two-square cage of 5 is 1+4 or 2+3. If the row already has a 2, it must be 1 and 4 – and then no other square in that row or box can hold a 1 or a 4.</p>
+<h3>4. Count the odd and even numbers</h3>
+<p>An odd total in a two-square cage needs one odd and one even number. An even total needs two odd or two even numbers. This often cuts the options in half.</p>
+<h3>5. Use the size limits of large cages</h3>
+<p>A five-square cage holds at least 1+2+3+4+5 = 15 and at most 5+6+7+8+9 = 35. A total near either end leaves very few choices, so check big cages for that early.</p>
+<h3>6. Fall back on classic sudoku</h3>
+<p>Once a few numbers are placed, ordinary sudoku scanning takes over. Switch between cage maths and normal row-and-box logic and the grid opens up quickly.</p>
+
+<h2>Worked example</h2>
+<p>Here is how Easy puzzle #1 (6×6, numbers 1 to 6, boxes of 2 rows × 3 columns) starts. Seven one-square cages give numbers straight away: 2 in row 1, column 1; 6 in row 1, column 4; 4 in row 2, column 5; 3 in row 3, column 3; 3 in row 4, column 4; 1 in row 4, column 6; and 2 in row 5, column 2. Next, the <strong>11</strong> cage in column 1 (rows 2–3) can only be 5 and 6. The <strong>7</strong> cage below it (rows 4–5) could be 1+6, 2+5 or 3+4 – but column 1 already has 2, 5 and 6, so it must be 3 and 4. That leaves only 1 for row 6, column 1. In row 1, the <strong>8</strong> cage in columns 5–6 could be 2+6 or 3+5; the row already has its 2 and 6, so it is 3 and 5. The same check turns the <strong>5</strong> cage in columns 2–3 into 1 and 4. Keep switching between cage totals and the normal sudoku rules like this and every square falls into place without guessing.</p>
+
+<h2>Daily killer sudoku archive</h2>
+<p>Past daily puzzles stay playable here. Archive puzzles count towards your stats; only today's puzzle extends your streak.</p>
+{game_archive(datetime.date(2026, 12, 7), "/killer-sudoku-unlimited/")}
+
+<h2>Frequently asked questions</h2>
+{faq_html(ksfaqs)}
+<p class="disclaimer">Unlimited Dailies is an independent website. It is not affiliated with, sponsored by or endorsed by any newspaper, magazine or puzzle publisher. Killer sudoku is a general puzzle type; every puzzle on this page is created by our own code.</p>
+"""
+    page("/killer-sudoku-unlimited/", "Killer Sudoku Unlimited – Play Free Killer Sudoku Online",
+         "Play killer sudoku unlimited for free: sudoku with cage sums and no starting numbers. Easy 6×6 to Expert 9×9, a daily puzzle, hints, no sign-up.",
+         body, f'<script src="/assets/killer-core.js?v={V}"></script>\n<script src="/assets/killer.js?v={V}"></script>', [ksgame_schema, faq_schema(ksfaqs)])
+
+    # ---------- Killer Sudoku solver ----------
+    kssfaqs = [
+        ("How do I enter my killer sudoku?", "Choose the grid size. Tap the squares of one cage, type its total and press Add cage. Repeat until no grey squares are left, then press Solve. Tapping a square of a finished cage removes that cage so you can draw it again."),
+        ("Which puzzles can it solve?", "Any killer sudoku with the usual rules – each number once per row, column and box, cages that add up to their total with no repeated number – on a 4×4, 6×6 or 9×9 grid."),
+        ("My puzzle has a given number in a square. How do I enter it?", "Make that square a one-square cage and type the number as its total."),
+        ("Why does it say the totals do not add up?", "All cage totals of a 9×9 killer sudoku always make 405 (a 6×6 grid makes 126, a 4×4 grid 40). If your totals give a different number, one of them was typed wrong, so the solver tells you before it starts."),
+        ("What if the solver finds no answer or more than one?", "No answer means no grid fits all the cages – usually a mistyped total or a cage drawn one square too big. Published puzzles have one answer; if your cages allow several, the solver shows one and tells you."),
+        ("Is my puzzle sent anywhere?", "No. The solver runs entirely in your browser, in the background so the page stays responsive. Nothing you enter is uploaded or stored."),
+    ]
+    body = """
+<h1>Killer Sudoku Solver – Get the Answer to Any Killer Sudoku</h1>
+<p class="lead">Draw the cages of your killer sudoku, type each total and get the finished grid in a second, with a check that the answer is unique.</p>
+<form id="ksolver" class="card" autocomplete="off">
+  <p><label>Grid size: <select name="size"><option value="4">4×4</option><option value="6" selected>6×6</option><option value="9">9×9</option></select></label></p>
+  <div class="kgrid killer" aria-label="Your grid: tap squares to build a cage"></div>
+  <p class="stats" data-left></p>
+  <p><label>Cage total <input name="target" inputmode="numeric" maxlength="2" size="4"></label>
+  <button class="btn" type="button" data-add>Add cage</button></p>
+  <button class="btn primary" type="submit">Solve</button>
+  <button class="btn" type="button" data-example>Load example</button>
+  <button class="btn" type="button" data-clear>Clear</button>
+</form>
+<div id="ksolver-out" aria-live="polite"></div>
+<div class="ad-slot"></div>
+
+<h2>Stuck on today's killer sudoku? Three steps to the answer</h2>
+<ol>
+<li><strong>Pick the grid size</strong> – most killer sudokus are 9×9.</li>
+<li><strong>Draw each cage.</strong> Tap its squares (they turn blue), type the total and press <em>Add cage</em>. Squares that are not in a cage yet stay grey, and the counter below the grid shows how many are left.</li>
+<li><strong>Press Solve.</strong> The numbers appear in the grid, and the message says whether this is the only answer.</li>
+</ol>
+<p>Only want a nudge? Copy one or two numbers into your own grid and carry on from there.</p>
+
+<h2>How the solver works</h2>
+<p>Before searching, the solver checks that your cage totals add up to the right grand total for the grid size – this catches most typing mistakes straight away. It then fills the grid square by square, always picking the square with the fewest possible numbers. A number is possible only if it is not already used in that row, column, box or cage, and if the rest of the cage can still reach its total with different numbers. For example, in a three-square cage of 7 the only digits allowed are 1, 2 and 4. Dead ends are dropped at once, so even hard 9×9 puzzles take a fraction of a second. After the first answer, the solver keeps looking for a second one; that is how it can tell you whether your puzzle is unique.</p>
+
+<h2>Worked example</h2>
+<p>Press <em>Load example</em> to fill a 6×6 killer sudoku (boxes are 2 rows by 3 columns, numbers 1 to 6). Its cage totals add up to 126, the right total for 6×6, so the check passes. The one-square cages give seven numbers at once. Next, the <strong>11</strong> cage in column 1, rows 2–3, can only be 5 and 6, and the <strong>3</strong> cage in column 4, rows 2–3, can only be 1 and 2. Row 1 has 2 and 6 already, so its <strong>8</strong> cage in columns 5–6 is 3 and 5, and its <strong>5</strong> cage in columns 2–3 is 1 and 4. Press Solve to see the rest; the solver confirms that this grid has exactly one answer.</p>
+
+<h2>Common mistakes when entering a puzzle</h2>
+<ul>
+<li><strong>Joining two cages.</strong> Neighbouring cages often share a border that is easy to miss. If the solver says there is no answer, check the cages along thick box lines first.</li>
+<li><strong>A missed one-square cage.</strong> A single square with a total is a given number – it still needs its own cage.</li>
+<li><strong>Swapped digits</strong>, such as 21 typed as 12. The grand-total check usually catches these.</li>
+</ul>
+
+<h2>Practise without the solver</h2>
+<p>The best way to need a solver less is to learn the common cage combinations by playing. <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a> has endless grids with exactly one answer each, from 6×6 to Expert 9×9. If you like maths grids, the <a href="/calcudoku-solver/">calcudoku solver</a> handles KenKen-style puzzles with all four operations.</p>
+
+<h2>FAQ</h2>
+""" + faq_html(kssfaqs) + """
+<p class="disclaimer">Unofficial tool. Not affiliated with any newspaper, magazine or puzzle publisher. Killer sudoku is a general puzzle type. The solver runs entirely in your browser; your puzzle is not sent anywhere.</p>
+"""
+    page("/killer-sudoku-solver/", "Killer Sudoku Solver – Free Answers, Any Grid",
+         "Free killer sudoku solver: draw the cages of any 4×4, 6×6 or 9×9 killer sudoku, type the totals and get the answer with a uniqueness check.",
+         body, f'<script src="/assets/killer-core.js?v={V}"></script>\n<script src="/assets/killer-solver.js?v={V}"></script>',
+         [faq_schema(kssfaqs), {"@context": "https://schema.org", "@type": "WebApplication", "name": "Killer Sudoku Solver",
+          "url": DOMAIN + "/killer-sudoku-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}])
+
     # ---------- Home ----------
     launch = datetime.date(2026, 11, 21)
     today_n = (datetime.date.today() - launch).days + 1
@@ -2412,6 +2583,7 @@ def build():
         f'<li><a href="{"/" if n == today_n else "/?daily=%d" % n}">#{n} · {(launch + datetime.timedelta(days=n - 1)).isoformat()}{" (today)" if n == today_n else ""}</a></li>'
         for n in range(today_n, 0, -1))
     dfaqs = [
+        ("What is the difference between the daily puzzle and the practice boards?", "The daily puzzle on this page is one 4×4 board with one wildcard tile that everyone gets on the same day, with a streak and an archive. The <a href=\"/sumbreak-unlimited/\">Sumbreak Unlimited</a> page is for practice: you pick a board from 3×3 to 6×6 and get a fresh one every time, as often as you like."),
         ("When does the daily puzzle change?", "A new daily puzzle appears every day at midnight UTC. Everyone who visits on the same day gets the same 4×4 board with one wildcard tile, so you can compare times with friends."),
         ("Is this the same puzzle as the official LinkedIn Sumbreak?", "No. Our daily board is created by our own generator, so it is a different puzzle from the one on LinkedIn. It is a free extra puzzle to warm up with or to play after you have finished the official one."),
         ("Can I play yesterday's daily puzzle?", "Yes. Use the daily puzzle archive above: every past daily is listed by number and date, and you can replay any of them as often as you like."),
@@ -2445,7 +2617,9 @@ def build():
   <a class="card" href="/sumplete-solver/"><strong>Sumplete Solver</strong><small>Type your grid and totals to see which numbers to cross out.</small></a>
   <a class="card" href="/nonogram-unlimited/"><strong>Nonogram Unlimited <span class="tag">New</span></strong><small>Fill squares to match the row and column clues. 5×5 to 15×15 grids & a daily nonogram.</small></a>
   <a class="card" href="/nonogram-solver/"><strong>Nonogram Solver</strong><small>Type your clues and see the picture at once or one row at a time.</small></a>
-  <a class="card" href="/calcudoku-unlimited/"><strong>Calcudoku Unlimited <span class="tag">New</span></strong><small>KenKen-style maths grid: no repeats, every cage hits its target. 4×4 to 7×7 & a daily.</small></a>
+  <a class="card" href="/killer-sudoku-unlimited/"><strong>Killer Sudoku Unlimited <span class="tag">New</span></strong><small>Sudoku with cage sums and no starting numbers. Easy 6×6 to Expert 9×9 & a daily.</small></a>
+  <a class="card" href="/killer-sudoku-solver/"><strong>Killer Sudoku Solver</strong><small>Draw your cages and totals to see the finished grid.</small></a>
+  <a class="card" href="/calcudoku-unlimited/"><strong>Calcudoku Unlimited</strong><small>KenKen-style maths grid: no repeats, every cage hits its target. 4×4 to 7×7 & a daily.</small></a>
   <a class="card" href="/calcudoku-solver/"><strong>Calcudoku Solver</strong><small>Draw your cages and targets to see the finished grid.</small></a>
   <a class="card" href="/how-to-play-sumbreak/"><strong>How to Play Sumbreak</strong><small>Rules, dead spots and strategy tips.</small></a>
 </div>
@@ -2459,7 +2633,7 @@ def build():
 <li><strong>Always solvable</strong> puzzles, with hints and undo.</li>
 <li><strong>Fast and private</strong> – everything runs in your browser.</li>
 </ul>
-<p>Right now you can play <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, the newest daily number-merge puzzle, <a href="/queens-unlimited/">Queens Unlimited</a>, the colour-region logic puzzle with one queen per row, column and region, <a href="/tango-unlimited/">Tango Unlimited</a>, the sun-and-moon balance grid, <a href="/zip-unlimited/">Zip Unlimited</a>, the one-line path puzzle, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, the 6×6 number grid, <a href="/patches-unlimited/">Patches Unlimited</a>, the rectangle-splitting puzzle, <a href="/pips-unlimited/">Pips Unlimited</a>, the domino logic puzzle, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, the equation-guessing maths game, <a href="/mathler-unlimited/">Mathler Unlimited</a>, the target-number maths puzzle, <a href="/digits-unlimited/">Digits Unlimited</a>, the reach-the-target numbers game, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, the cross-out-to-match-the-totals grid, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic fill-the-squares picture logic puzzle, and <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, the KenKen-style maths grid – each with its own solver. More puzzle styles are on the way.</p>
+<p>Right now you can play <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, the newest daily number-merge puzzle, <a href="/queens-unlimited/">Queens Unlimited</a>, the colour-region logic puzzle with one queen per row, column and region, <a href="/tango-unlimited/">Tango Unlimited</a>, the sun-and-moon balance grid, <a href="/zip-unlimited/">Zip Unlimited</a>, the one-line path puzzle, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, the 6×6 number grid, <a href="/patches-unlimited/">Patches Unlimited</a>, the rectangle-splitting puzzle, <a href="/pips-unlimited/">Pips Unlimited</a>, the domino logic puzzle, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, the equation-guessing maths game, <a href="/mathler-unlimited/">Mathler Unlimited</a>, the target-number maths puzzle, <a href="/digits-unlimited/">Digits Unlimited</a>, the reach-the-target numbers game, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, the cross-out-to-match-the-totals grid, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic fill-the-squares picture logic puzzle, <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, the KenKen-style maths grid, and <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a>, sudoku with cage sums – each with its own solver. More puzzle styles are on the way.</p>
 <h2 id="archive">Daily puzzle archive</h2>
 <p>Missed a day? Every daily puzzle we have published stays here. Pick a number to replay it – the ones you have solved on this device are ticked. Only today's puzzle counts towards your streak.</p>
 <ul class="archive" data-archive>{archive_html}</ul>
@@ -2471,14 +2645,14 @@ def build():
 <p class="disclaimer">Unlimited Dailies is independent and not affiliated with LinkedIn, Microsoft, The New York Times or any other puzzle publisher.</p>
 """
     page("/", "Play Sumbreak Game Free – Daily Puzzles | Unlimited Dailies",
-         "Play the Sumbreak game free: a new daily puzzle, an archive of past dailies, unlimited boards, a step-by-step solver and strategy guides. No login needed.",
+         "Play the Sumbreak game free: a new daily puzzle for everyone, an archive of past dailies, a step-by-step solver and strategy guides. No login needed.",
          body, GAME_JS, [faq_schema(dfaqs), {"@context": "https://schema.org", "@type": "WebSite", "name": SITE, "url": DOMAIN + "/"},
                          {"@context": "https://schema.org", "@type": "Organization", "name": SITE, "url": DOMAIN + "/", "logo": DOMAIN + "/favicon.svg", "email": EMAIL}])
 
     # ---------- About / Contact / Privacy / Terms ----------
     page("/about/", "About Unlimited Dailies", "About Unlimited Dailies: free unlimited practice versions of popular daily puzzle games.", f"""
 <h1>About Unlimited Dailies</h1>
-<p>Unlimited Dailies is a small independent website that makes free, unlimited practice versions of popular daily puzzle styles. Our games are <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, a number-merge logic puzzle with a <a href="/sumbreak-solver/">solver</a> and a <a href="/how-to-play-sumbreak/">strategy guide</a>, <a href="/queens-unlimited/">Queens Unlimited</a>, a colour-region queen-placement puzzle with its own <a href="/queens-solver/">Queens solver</a>, <a href="/tango-unlimited/">Tango Unlimited</a>, a sun-and-moon binary grid with a <a href="/tango-solver/">Tango solver</a>, <a href="/zip-unlimited/">Zip Unlimited</a>, a numbered path puzzle with a <a href="/zip-solver/">Zip solver</a>, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, a 6×6 sudoku with a <a href="/mini-sudoku-solver/">Mini Sudoku solver</a>, <a href="/patches-unlimited/">Patches Unlimited</a>, a rectangle-splitting puzzle with a <a href="/patches-solver/">Patches solver</a>, <a href="/pips-unlimited/">Pips Unlimited</a>, a domino logic puzzle with a <a href="/pips-solver/">Pips solver</a>, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, an equation-guessing maths game with a <a href="/nerdle-solver/">Nerdle solver</a>, <a href="/mathler-unlimited/">Mathler Unlimited</a>, a target-number maths puzzle with a <a href="/mathler-solver/">Mathler solver</a>, <a href="/digits-unlimited/">Digits Unlimited</a>, a reach-the-target numbers game with a <a href="/digits-solver/">Digits solver</a>, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, a sum-grid puzzle with a <a href="/sumplete-solver/">Sumplete solver</a>, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic picture logic puzzle with a <a href="/nonogram-solver/">nonogram solver</a>, and <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, a KenKen-style maths grid with a <a href="/calcudoku-solver/">calcudoku solver</a>.</p>
+<p>Unlimited Dailies is a small independent website that makes free, unlimited practice versions of popular daily puzzle styles. Our games are <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, a number-merge logic puzzle with a <a href="/sumbreak-solver/">solver</a> and a <a href="/how-to-play-sumbreak/">strategy guide</a>, <a href="/queens-unlimited/">Queens Unlimited</a>, a colour-region queen-placement puzzle with its own <a href="/queens-solver/">Queens solver</a>, <a href="/tango-unlimited/">Tango Unlimited</a>, a sun-and-moon binary grid with a <a href="/tango-solver/">Tango solver</a>, <a href="/zip-unlimited/">Zip Unlimited</a>, a numbered path puzzle with a <a href="/zip-solver/">Zip solver</a>, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, a 6×6 sudoku with a <a href="/mini-sudoku-solver/">Mini Sudoku solver</a>, <a href="/patches-unlimited/">Patches Unlimited</a>, a rectangle-splitting puzzle with a <a href="/patches-solver/">Patches solver</a>, <a href="/pips-unlimited/">Pips Unlimited</a>, a domino logic puzzle with a <a href="/pips-solver/">Pips solver</a>, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, an equation-guessing maths game with a <a href="/nerdle-solver/">Nerdle solver</a>, <a href="/mathler-unlimited/">Mathler Unlimited</a>, a target-number maths puzzle with a <a href="/mathler-solver/">Mathler solver</a>, <a href="/digits-unlimited/">Digits Unlimited</a>, a reach-the-target numbers game with a <a href="/digits-solver/">Digits solver</a>, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, a sum-grid puzzle with a <a href="/sumplete-solver/">Sumplete solver</a>, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic picture logic puzzle with a <a href="/nonogram-solver/">nonogram solver</a>, <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, a KenKen-style maths grid with a <a href="/calcudoku-solver/">calcudoku solver</a>, and <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a>, sudoku with cage sums, with a <a href="/killer-sudoku-solver/">killer sudoku solver</a>.</p>
 <p>All puzzles are created by our own generator, and every board is checked to be solvable. The site is free to use and is supported by advertising.</p>
 <p>We are not affiliated with LinkedIn, Microsoft, The New York Times or any other game publisher. Game names are used only to describe the style of puzzle.</p>
 <p>Questions or ideas for the next game? <a href="/contact/">Contact us</a>.</p>
@@ -2530,6 +2704,7 @@ def build():
             ("/digits-unlimited/", "1.0"), ("/digits-solver/", "0.9"),
             ("/sumplete-unlimited/", "1.0"), ("/sumplete-solver/", "0.9"), ("/nonogram-unlimited/", "1.0"), ("/nonogram-solver/", "0.9"),
             ("/calcudoku-unlimited/", "1.0"), ("/calcudoku-solver/", "0.9"),
+            ("/killer-sudoku-unlimited/", "1.0"), ("/killer-sudoku-solver/", "0.9"),
             ("/about/", "0.3"), ("/contact/", "0.3"), ("/privacy-policy/", "0.2"), ("/terms/", "0.2")]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{DOMAIN}{u}</loc><lastmod>{TODAY}</lastmod><priority>{p}</priority></url>\n" for u, p in urls)

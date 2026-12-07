@@ -274,4 +274,9 @@ input.stot{color:var(--ink)}
 .kpad{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px auto}
 .kpad button{font:700 1.2rem system-ui,sans-serif;min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;cursor:pointer}
 #ksolver input,#ksolver select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+
+.kgrid.killer .kcell.kt{border-top:2px dashed var(--muted)}
+.kgrid.killer .kcell.kl{border-left:2px dashed var(--muted)}
+.kgrid.killer .kcell.bt{border-top:3px solid var(--ink)}
+.kgrid.killer .kcell.bl{border-left:3px solid var(--ink)}
 #ksolver .kcell{font-size:calc(min(78vw,440px)/var(--kn)*.42)}

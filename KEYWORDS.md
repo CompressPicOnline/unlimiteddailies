@@ -55,3 +55,16 @@ Daily check 2026-12-02 (data to 30 Nov): "sumbreak answer / sumbreak answers" (/
 2026-12-05 (daily, data to 3 Dec): CTR candidates /mathler-solver/ ("mathler answer today" 38 impr pos 7.4 + todays/what-is variants ~30 impr, 1 click ≈1.3% CTR) and /nerdle-solver/ ("nerdle answer" 50 impr pos 9.8, 0 clicks) – both pages changed <5 days ago → title/meta fix due from 7 Dec. Other queries are Monday cannibalization pairs (sumbreak / sumbreak game / sumbreak unlimited) or pos >30. No keyword edits today.
 
 2026-12-06 (daily, data to 4 Dec): 'nerdle unlimited' (pos ~7, 42 impr, 0 clicks) title changed 4 Dec (<5 days) – recheck; Mathler/Nerdle solver CTR fixes still due from 7 Dec. www host still collecting impressions (nerdle pages) → Cloudflare www→non-www 301 needed. No keyword edits today.
+
+2026-12-07 (daily, data to 5 Dec): CTR fixes done – /nerdle-solver/ ("nerdle answer" ~60 impr incl. www, pos ~10.6, 0 clicks) new title "Nerdle Answer Finder – Free Solver for Today's Nerdle" + meta; /mathler-solver/ ("mathler answer today" 52 impr pos 8.4, 1 click; todays/what-is variants ~35 impr) new title "Mathler Answer Today? Free Mathler Solver From Your Clues" + meta. Recheck CTR next week.
+
+## Cannibalization
+
+| Date | Query | Kept page | Refocused page | What changed |
+|---|---|---|---|---|
+| 2026-12-07 | sumbreak unlimited (unlimited 53 impr pos 10.9 vs home 21 impr pos 15), sumbreak game unlimited (unlimited pos 9 vs home 12.3) | /sumbreak-unlimited/ | / | Home meta no longer says "unlimited boards"; home stays the daily Sumbreak page; new home FAQ "daily puzzle vs practice boards" (+ JSON-LD) with one link to /sumbreak-unlimited/ |
+| 2026-12-07 | sumbreak game (home 6 impr pos 19.3 vs unlimited 8 impr pos 33) | / | /sumbreak-unlimited/ | FAQ question "Can I play the Sumbreak game online…" reworded to "Can I play Sumbreak puzzles online…" (game intent left to home) |
+| 2026-12-07 | mathler unlimited (unlimited 3 impr pos 8.3 vs solver 2 impr pos 21) | /mathler-unlimited/ | /mathler-solver/ | solver title/meta refocused on "answer today / solver" (no "unlimited") |
+| 2026-12-07 | sumbreak (how-to 41 impr pos 15 vs unlimited 13 impr pos 16) | – | – | left alone: bare brand head term, each page targets its own phrase (how to play / unlimited) |
+
+Recheck all four on Monday 14 Dec.
