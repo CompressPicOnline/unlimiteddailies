@@ -250,3 +250,22 @@ Gap list 2026-12-04:
 - (b) We are better: 4–5 lengths/levels, hints, solver per game, share, stats, archive.
 - (c) Nobody does well: "enter your own grid" Sumplete solver with uniqueness check → ours launched today.
 - SEO issue found: www.unlimiteddailies.com serves a 200 duplicate; Google chose https://www.unlimiteddailies.com/nerdle-unlimited/ as canonical (inspect_url). Needs Cloudflare 301 www → apex (Yasir).
+
+## 2026-12-08 check (main run, Tuesday)
+
+Search Console (28 days to ~6 Dec): "sumbreak unlimited" /sumbreak-unlimited/ pos 10.9 (54 impr, 2 clicks; 4 Dec: 10.8); "how to play sumbreak" 5.7 (1 click); "sumbreak" how-to 15.0; "nerdle answer" nerdle-solver 10.6 (www host, 57 impr, 0 clicks); "nerdle unlimited" 7.0 (42 impr incl. www, 0 clicks; was 5–6); "mathler answer today" mathler-solver 8.4 (52 impr, 1 click; new); "nerdle solver" 20–28; "pips unlimited" 46.7 (was 26.5); "tango solver" 7.7 (1 click); "queens unlimited" 43; "queens solver" 56.5.
+
+| Keyword | Our pos today vs last | Non-official sites above us (WebSearch, not Google) | Likely reasons |
+|---|---|---|---|
+| nerdle unlimited | 7.0 (5–6) | nerdschalk guide, wordle.global mathle | big domains, long guides |
+| nerdle answer / answer today | 10.6 / 23–35 | nerdlegame.com answers (official), wordauditor (wordsolverx pages.dev), ggrecon, sportsdunia | dated daily-answer pages (format we do NOT copy), 3,000+ words, many FAQs |
+| mathler answer today | 8.4 (new) | gfinityesports, tomsguide, mathler.com blog | daily answer articles, news authority |
+| sumbreak unlimited | 10.9 (10.8) | engine returned no Sumbreak sites | EMD competitors, older pages |
+| pips unlimited | 46.7 (26.5) | pipsgame-dfa.pages.dev, beebom/nerdschalk guides, pipspuzzle.com | exact-match title, "hundreds of puzzles", guides from big sites |
+
+Fetched 8 Dec: **pipsgame-dfa.pages.dev** – "Pips Game - Play Unlimited"; H1 "Pips Unlimited Game – Free Domino Puzzle Online"; H2 Why play / How to play / Features / Changelog; ~550 words; no FAQ; hand-made puzzle pack, 10 region types, 8 themes + dark mode, played-marks. Lacks daily, hints, undo, streak, share, archive, solver, FAQ. **wordauditor (wordsolverx-z-ai.pages.dev/nerdle-answer-today)** – "Today's Nerdle Answer & Hints for <date>"; ~3,000+ words, 15 FAQs (colours, best first guess, = position, reset time, modes, solver, past answers), staged hints, copy buttons; republishes official daily answers (we do NOT copy that format); contradictory facts on lengths and = position.
+
+Gap list 2026-12-08:
+- (a) They have, we lacked: clear, correct answer to "where does the = sign go" (wordauditor contradicts itself) → **closed today**: new FAQ + JSON-LD on /nerdle-solver/ with our own counted data (65,704 valid 8-square equations; = in 7th square 81%). Colours FAQ already on /nerdle-unlimited/ – not repeated on the solver (cannibalization).
+- (b) We are better: Pips – levels, daily + archive, hints, undo, streak, share, solver (pipsgame-dfa has none of these).
+- (c) Nobody does well: a kakuro solver where you draw your own grid with a uniqueness check → ours launched today with Kakuro Unlimited.

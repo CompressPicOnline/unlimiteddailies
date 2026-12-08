@@ -58,6 +58,8 @@ Daily check 2026-12-02 (data to 30 Nov): "sumbreak answer / sumbreak answers" (/
 
 2026-12-07 (daily, data to 5 Dec): CTR fixes done – /nerdle-solver/ ("nerdle answer" ~60 impr incl. www, pos ~10.6, 0 clicks) new title "Nerdle Answer Finder – Free Solver for Today's Nerdle" + meta; /mathler-solver/ ("mathler answer today" 52 impr pos 8.4, 1 click; todays/what-is variants ~35 impr) new title "Mathler Answer Today? Free Mathler Solver From Your Clues" + meta. Recheck CTR next week.
 
+2026-12-08 (daily, data to 6 Dec): no new query at pos 2–30 with ≥3 impressions on a page unchanged for 5+ days that is not already covered (sumbreak solver/solution already in /sumbreak-solver/ title+H1; nerdle/mathler solver titles changed 7 Dec – recheck CTR 14 Dec). Section 3 work: '= sign position' FAQ on /nerdle-solver/ (nerdle hints/clue intent). 'nerdle colors meaning' (pos 70, nerdle-solver) left to /nerdle-unlimited/, which already answers it.
+
 ## Cannibalization
 
 | Date | Query | Kept page | Refocused page | What changed |

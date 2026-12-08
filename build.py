@@ -7,10 +7,10 @@ SITE = "Unlimited Dailies"
 EMAIL = "contact@unlimiteddailies.com"
 TODAY = datetime.date.today().isoformat()
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
-V = "18"  # bump to bust asset cache
+V = "19"  # bump to bust asset cache
 INDEXNOW_KEY = "3753766b9ea89f1d1682ceed22f858eb"  # IndexNow key file served at /<key>.txt
 
-NAV = [("/sumbreak-unlimited/", "Sumbreak"), ("/queens-unlimited/", "Queens"), ("/tango-unlimited/", "Tango"), ("/zip-unlimited/", "Zip"), ("/mini-sudoku-unlimited/", "Mini Sudoku"), ("/patches-unlimited/", "Patches"), ("/pips-unlimited/", "Pips"), ("/nerdle-unlimited/", "Nerdle"), ("/mathler-unlimited/", "Mathler"), ("/digits-unlimited/", "Digits"), ("/sumplete-unlimited/", "Sumplete"), ("/nonogram-unlimited/", "Nonogram"), ("/calcudoku-unlimited/", "Calcudoku"), ("/killer-sudoku-unlimited/", "Killer Sudoku")]
+NAV = [("/sumbreak-unlimited/", "Sumbreak"), ("/queens-unlimited/", "Queens"), ("/tango-unlimited/", "Tango"), ("/zip-unlimited/", "Zip"), ("/mini-sudoku-unlimited/", "Mini Sudoku"), ("/patches-unlimited/", "Patches"), ("/pips-unlimited/", "Pips"), ("/nerdle-unlimited/", "Nerdle"), ("/mathler-unlimited/", "Mathler"), ("/digits-unlimited/", "Digits"), ("/sumplete-unlimited/", "Sumplete"), ("/nonogram-unlimited/", "Nonogram"), ("/calcudoku-unlimited/", "Calcudoku"), ("/killer-sudoku-unlimited/", "Killer Sudoku"), ("/kakuro-unlimited/", "Kakuro")]
 
 def head(title, desc, path, extra_schema=None, noindex=False):
     url = DOMAIN + path
@@ -62,7 +62,7 @@ def head(title, desc, path, extra_schema=None, noindex=False):
 
 FOOT = f"""</div></main>
 <footer class="site"><div class="wrap">
-<p><a href="/">Home</a><a href="/sumbreak-unlimited/">Sumbreak Unlimited</a><a href="/sumbreak-solver/">Sumbreak Solver</a><a href="/how-to-play-sumbreak/">How to Play Sumbreak</a><a href="/queens-unlimited/">Queens Unlimited</a><a href="/queens-solver/">Queens Solver</a><a href="/tango-unlimited/">Tango Unlimited</a><a href="/tango-solver/">Tango Solver</a><a href="/zip-unlimited/">Zip Unlimited</a><a href="/zip-solver/">Zip Solver</a><a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a><a href="/mini-sudoku-solver/">Mini Sudoku Solver</a><a href="/patches-unlimited/">Patches Unlimited</a><a href="/patches-solver/">Patches Solver</a><a href="/pips-unlimited/">Pips Unlimited</a><a href="/pips-solver/">Pips Solver</a><a href="/nerdle-unlimited/">Nerdle Unlimited</a><a href="/nerdle-solver/">Nerdle Solver</a><a href="/mathler-unlimited/">Mathler Unlimited</a><a href="/mathler-solver/">Mathler Solver</a><a href="/digits-unlimited/">Digits Unlimited</a><a href="/digits-solver/">Digits Solver</a><a href="/sumplete-unlimited/">Sumplete Unlimited</a><a href="/sumplete-solver/">Sumplete Solver</a><a href="/nonogram-unlimited/">Nonogram Unlimited</a><a href="/nonogram-solver/">Nonogram Solver</a><a href="/calcudoku-unlimited/">Calcudoku Unlimited</a><a href="/calcudoku-solver/">Calcudoku Solver</a><a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a><a href="/killer-sudoku-solver/">Killer Sudoku Solver</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></p>
+<p><a href="/">Home</a><a href="/sumbreak-unlimited/">Sumbreak Unlimited</a><a href="/sumbreak-solver/">Sumbreak Solver</a><a href="/how-to-play-sumbreak/">How to Play Sumbreak</a><a href="/queens-unlimited/">Queens Unlimited</a><a href="/queens-solver/">Queens Solver</a><a href="/tango-unlimited/">Tango Unlimited</a><a href="/tango-solver/">Tango Solver</a><a href="/zip-unlimited/">Zip Unlimited</a><a href="/zip-solver/">Zip Solver</a><a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a><a href="/mini-sudoku-solver/">Mini Sudoku Solver</a><a href="/patches-unlimited/">Patches Unlimited</a><a href="/patches-solver/">Patches Solver</a><a href="/pips-unlimited/">Pips Unlimited</a><a href="/pips-solver/">Pips Solver</a><a href="/nerdle-unlimited/">Nerdle Unlimited</a><a href="/nerdle-solver/">Nerdle Solver</a><a href="/mathler-unlimited/">Mathler Unlimited</a><a href="/mathler-solver/">Mathler Solver</a><a href="/digits-unlimited/">Digits Unlimited</a><a href="/digits-solver/">Digits Solver</a><a href="/sumplete-unlimited/">Sumplete Unlimited</a><a href="/sumplete-solver/">Sumplete Solver</a><a href="/nonogram-unlimited/">Nonogram Unlimited</a><a href="/nonogram-solver/">Nonogram Solver</a><a href="/calcudoku-unlimited/">Calcudoku Unlimited</a><a href="/calcudoku-solver/">Calcudoku Solver</a><a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a><a href="/killer-sudoku-solver/">Killer Sudoku Solver</a><a href="/kakuro-unlimited/">Kakuro Unlimited</a><a href="/kakuro-solver/">Kakuro Solver</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></p>
 <p>© {datetime.date.today().year} {SITE}. Free, unofficial practice puzzles. Not affiliated with, endorsed by or connected to LinkedIn Corporation, Microsoft, The New York Times Company or the makers of Nerdle or Mathler. "Sumbreak", "Queens", "Tango", "Zip", "Mini Sudoku", "Patches", "Pips", "Nerdle", "Mathler" and "Digits" are used only to describe puzzle styles.</p>
 </div></footer>
 """
@@ -1572,6 +1572,7 @@ def build():
         ("What does \"best next guess\" mean?", "Out of all the equations that still fit, the solver picks the one that would split the rest into the smallest groups, whatever colours come back. Playing it usually leaves only a handful of possibilities."),
         ("Why does the solver say no equation fits?", "Usually one square has the wrong colour, or the guess was typed differently from the one in your game. Check each row; a single orange that should be grey is enough to rule everything out."),
         ("Which equations does the solver know?", "Every equation that follows the standard rules: digits and + − × ÷ on the left, one = sign, a single whole number on the right, no leading zeros, no minus sign in front of a number and only whole-number division. It builds that list itself in your browser; nothing is downloaded from another site."),
+        ("Where does the = sign go in an 8-square Nerdle?", "Always in the 5th, 6th or 7th square, because the answer after it has one, two or three digits. Our solver counted every valid 8-square equation: 53,495 of 65,704 (about 81%) have = in the 7th square, 10,891 in the 6th and only 1,318 in the 5th. So if your first guess shows = in grey or orange, move it to one of the other two squares – the solver does this check for you."),
         ("Which lengths are supported?", "6, 7 and 8 squares – the short mini format, the 7-square format and the classic 8-square format."),
         ("Is my game sent anywhere?", "No. The solver runs completely in your browser. The guesses you type are not uploaded or stored."),
     ]
@@ -2563,7 +2564,7 @@ def build():
 </ul>
 
 <h2>Practise without the solver</h2>
-<p>The best way to need a solver less is to learn the common cage combinations by playing. <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a> has endless grids with exactly one answer each, from 6×6 to Expert 9×9. If you like maths grids, the <a href="/calcudoku-solver/">calcudoku solver</a> handles KenKen-style puzzles with all four operations.</p>
+<p>The best way to need a solver less is to learn the common cage combinations by playing. <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a> has endless grids with exactly one answer each, from 6×6 to Expert 9×9. If you like maths grids, the <a href="/calcudoku-solver/">calcudoku solver</a> handles KenKen-style puzzles with all four operations, and the <a href="/kakuro-solver/">kakuro solver</a> does number crosswords.</p>
 
 <h2>FAQ</h2>
 """ + faq_html(kssfaqs) + """
@@ -2574,6 +2575,174 @@ def build():
          body, f'<script src="/assets/killer-core.js?v={V}"></script>\n<script src="/assets/killer-solver.js?v={V}"></script>',
          [faq_schema(kssfaqs), {"@context": "https://schema.org", "@type": "WebApplication", "name": "Killer Sudoku Solver",
           "url": DOMAIN + "/killer-sudoku-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}])
+
+    # ---------- Kakuro unlimited ----------
+    kkfaqs = [
+        ("What is Kakuro Unlimited?", "Kakuro Unlimited is a free page where you can play as many kakuro puzzles as you like. Kakuro is a number crossword: instead of words you write digits, and instead of clues with meanings you get sums. Every grid here is made by our own generator, so you never run out."),
+        ("How do you play kakuro?", "Fill every white square with a digit from 1 to 9. A run is a line of white squares going across or down. The number in the black square before a run is its clue: the digits in the run must add up to it, and no digit may be used twice in the same run."),
+        ("What do the two numbers in a black square mean?", "A black square can start two runs. The number in its top-right corner is the clue for the run going across to the right; the number in its bottom-left corner is the clue for the run going down."),
+        ("Does every kakuro here have exactly one answer?", "Yes. Before a grid is shown, our solver tries every possible filling and keeps the grid only if exactly one of them matches all the clues. You never have to guess."),
+        ("What is the difference between the levels?", "Easy is a 6×6 grid (including the clue squares), Medium 7×7, Hard 8×8 and Expert 9×9 with longer runs, where a clue can be made in many more ways. The Daily kakuro is a 7×7 grid that is the same for everyone each day."),
+        ("What does the Hint button do?", "If a square holds a wrong digit, the hint fixes it. Otherwise it fills one square in the shortest unfinished run and tells you where. Hints are counted in the result you share."),
+        ("Is there a kakuro solver?", "Yes. In the <a href=\"/kakuro-solver/\">kakuro solver</a> you draw the black and white squares of any kakuro up to 10×10, type the clues and get the finished grid with a check that the answer is unique."),
+        ("Is this connected to a newspaper or puzzle magazine?", "No. Unlimited Dailies is an independent website and is not affiliated with any newspaper, magazine or puzzle publisher. Kakuro (also called cross sums) is a general puzzle type; every grid, the design and the text on this page are our own."),
+    ]
+    kkgame_schema = {
+        "@context": "https://schema.org", "@type": ["VideoGame", "WebApplication"],
+        "name": "Kakuro Unlimited", "url": DOMAIN + "/kakuro-unlimited/",
+        "description": "Free unlimited kakuro (cross sums): fill the white squares with 1 to 9 so every run adds up to its clue. Easy 6×6 to Expert 9×9 and a daily puzzle.",
+        "applicationCategory": "GameApplication", "operatingSystem": "Any (web browser)",
+        "genre": ["Puzzle", "Logic puzzle", "Math puzzle"], "gamePlatform": "Web browser", "playMode": "SinglePlayer",
+        "isAccessibleForFree": True, "inLanguage": "en",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "publisher": {"@type": "Organization", "name": SITE, "url": DOMAIN}
+    }
+    kkgame = """
+<div id="kgame" data-default="easy">
+  <div class="levels" role="group" aria-label="Choose difficulty">
+    <button type="button" data-level-btn="daily">Daily</button>
+    <button type="button" data-level-btn="easy">Easy</button>
+    <button type="button" data-level-btn="medium">Medium</button>
+    <button type="button" data-level-btn="hard">Hard</button>
+    <button type="button" data-level-btn="expert">Expert</button>
+  </div>
+  <div class="meta"><span data-puzzle-title>Loading…</span><span>⏱ <span data-timer>0:00</span></span></div>
+  <div class="kgrid kakuro" aria-label="Kakuro grid"></div>
+  <div class="kpad" role="group" aria-label="Number pad"></div>
+  <p class="game-msg" aria-live="polite"></p>
+  <div class="ctrl">
+    <button type="button" data-action="undo">↶ Undo</button>
+    <button type="button" data-action="restart">Restart</button>
+    <button type="button" data-action="hint">💡 Hint</button>
+    <button type="button" data-action="new">New puzzle →</button>
+  </div>
+  <p class="stats" data-stats></p>
+</div>
+<div class="modal" id="win-modal" hidden role="dialog" aria-modal="true" aria-labelledby="win-title">
+  <div class="card">
+    <h2 id="win-title" style="margin-top:0">✅ Kakuro solved!</h2>
+    <p data-win-text></p>
+    <a class="btn primary" data-next href="#" style="text-decoration:none;display:inline-block">Next puzzle</a>
+    <button type="button" class="btn" data-share>Share result</button>
+    <button type="button" class="btn" data-close>Close</button>
+    <p class="more-games">Try another game: <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a> – sudoku with cage sums – <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a> or <a href="/sumplete-unlimited/">Sumplete Unlimited</a>.</p>
+  </div>
+</div>
+"""
+    body = f"""
+<h1>Kakuro Unlimited – Play Free Kakuro Puzzles Online</h1>
+<p class="lead">The number crossword with sums for clues. Endless new grids from Easy to Expert, a daily kakuro, hints and undo – free, no sign-up.</p>
+{kkgame}
+<div class="ad-slot"></div>
+<h2>How to play kakuro</h2>
+<ol>
+<li>Put a digit from <strong>1 to 9</strong> in every white square.</li>
+<li>A <strong>run</strong> is an unbroken line of white squares, across or down. The clue in the black square before it is the total the run must add up to: the top-right number is for the run going across, the bottom-left number for the run going down.</li>
+<li><strong>No digit twice in a run.</strong> A two-square run with clue 4 is 1 and 3 – never 2 and 2.</li>
+<li>Squares that break a rule turn red, so you can spot a slip at once. The grid is solved when every run adds up.</li>
+</ol>
+<p>Got a kakuro from a book or app that will not come out? Draw it into the <a href="/kakuro-solver/">kakuro solver</a> to see the answer.</p>
+
+<h2>Why play unlimited kakuro?</h2>
+<p>Kakuro, also known as cross sums, looks like a crossword but needs only simple addition. What makes it hard is choosing which digits make up each total without repeating one. Puzzle books run out and many apps limit how many grids you get each day. Here every new grid is generated on the spot and checked by our solver, so you can play as long as you like. Start with the small Easy grids to learn the common sums, move on to Medium once you finish without hints, and keep Hard and Expert for long runs where a clue can be made in many ways. Each puzzle has its own number in the address bar, so you can send the same grid to a friend and race them.</p>
+<ul>
+<li><strong>Four levels</strong>: Easy 6×6, Medium 7×7, Hard 8×8 and Expert 9×9 (the size includes the clue squares).</li>
+<li><strong>Exactly one answer</strong> for every grid, checked before you see it.</li>
+<li><strong>A daily kakuro</strong> of our own, the same for everyone, with a streak and an archive of past dailies.</li>
+<li><strong>Hints, undo and restart</strong>, plus live red marks for repeated digits and wrong totals.</li>
+<li><strong>Fast on any phone</strong>: grids are built in the background, so the page never freezes.</li>
+<li><strong>Share your result</strong> – the shared grid shows only the shape, never the digits.</li>
+</ul>
+
+<h2>Kakuro strategy: six tips</h2>
+<h3>1. Learn the sums with only one combination</h3>
+<p>Some clues can be made in just one way. Two squares: 3 = 1+2, 4 = 1+3, 16 = 7+9, 17 = 8+9. Three squares: 6 = 1+2+3, 7 = 1+2+4, 23 = 6+8+9, 24 = 7+8+9. Four squares: 10 = 1+2+3+4, 11 = 1+2+3+5, 29 = 5+7+8+9, 30 = 6+7+8+9. These are the doors into every grid.</p>
+<h3>2. Cross two runs</h3>
+<p>Each white square sits in one across run and one down run. Only digits allowed by both can go there. If an across run must be 1 and 3 and the down run through one of its squares must be 7, 8 or 9 plus something small, the overlap is often a single digit.</p>
+<h3>3. Use the highest and lowest possible totals</h3>
+<p>Three squares hold at least 1+2+3 = 6 and at most 7+8+9 = 24. A clue near either end leaves few choices: a three-square 22 must contain a 9 (5+8+9 or 6+7+9).</p>
+<h3>4. Watch for digits that cannot appear</h3>
+<p>In a two-square run of 10, the digit 5 is impossible because it would need a second 5. In a two-square run of 15 only 6, 7, 8 and 9 can appear. Ruling digits out is often faster than finding the right one.</p>
+<h3>5. Close a run with simple subtraction</h3>
+<p>Once all but one square of a run are filled, the last digit is the clue minus the others. Short runs finish first, so fill them and then use them to open longer runs.</p>
+<h3>6. Look for open 2×2 blocks</h3>
+<p>Where four white squares form a block, the digits on one diagonal can sometimes be swapped with the other without changing any total. Our grids never allow this, so the clues around such a block always contain the extra fact that settles it – usually a run with a single combination.</p>
+
+<h2>Worked example</h2>
+<p>Here is how Easy puzzle #1 starts. Row 2 has an across clue of <strong>16</strong> over two squares, so those squares hold 7 and 9. The last column has a down clue of <strong>3</strong> over two squares (rows 4 and 5), so they hold 1 and 2. Row 4 ends with an across clue of <strong>5</strong> over two squares: that is 1+4 or 2+3, and because its last square is 1 or 2, the square before it is 4 or 3. Column 4 has a down clue of <strong>12</strong> over two squares; its top square is 7 or 9 from row 2, so the square below it is 5 or 3. Row 3 has <strong>17</strong> over four squares, and its first two squares also belong to down runs of 15 and 19 – keep crossing across and down options like this and every square falls into place without guessing.</p>
+
+<h2>Daily kakuro archive</h2>
+<p>Past daily puzzles stay playable here. Archive puzzles count towards your stats; only today's puzzle extends your streak.</p>
+{game_archive(datetime.date(2026, 12, 8), "/kakuro-unlimited/")}
+
+<h2>Frequently asked questions</h2>
+{faq_html(kkfaqs)}
+<p class="disclaimer">Unlimited Dailies is an independent website. It is not affiliated with, sponsored by or endorsed by any newspaper, magazine or puzzle publisher. Kakuro (cross sums) is a general puzzle type; every puzzle on this page is created by our own code.</p>
+"""
+    page("/kakuro-unlimited/", "Kakuro Unlimited – Play Free Kakuro Puzzles Online",
+         "Play kakuro unlimited for free: fill the white squares so every run adds up to its clue. Easy to Expert grids, a daily puzzle, hints, no sign-up.",
+         body, f'<script src="/assets/kakuro-core.js?v={V}"></script>\n<script src="/assets/kakuro.js?v={V}"></script>', [kkgame_schema, faq_schema(kkfaqs)])
+
+    # ---------- Kakuro solver ----------
+    kksofaqs = [
+        ("How do I enter my kakuro?", "Choose the grid size, counting the clue squares too. Tap a square and press <em>Make it black</em> or <em>Make it white</em> until the shape matches your puzzle. Then tap each black square that has clues, type its across and down totals and press <em>Set clues</em>. Press Solve when every run has a clue."),
+        ("Which puzzles can it solve?", "Any kakuro (cross sums) with the usual rules – digits 1 to 9, no digit repeated in a run, every run adding up to its clue – on a grid up to 10×10 including clue squares."),
+        ("What if it says a run has no clue?", "Every line of white squares needs a total in the black square just before it – to its left for an across run, above it for a down run. The solver selects the black square that is missing a total so you can type it."),
+        ("Does it tell me if my puzzle has more than one answer?", "Yes. After it finds the first answer it keeps searching for a second one. If it finds one, it says so, which usually means a clue was typed wrong."),
+        ("Is my puzzle sent anywhere?", "No. The solver runs entirely in your browser, in the background so the page stays responsive. Nothing you enter is uploaded or stored."),
+    ]
+    body = """
+<h1>Kakuro Solver – Get the Answer to Any Kakuro Puzzle</h1>
+<p class="lead">Draw your kakuro's black and white squares, type the clues and get the finished grid in a second, with a check that the answer is unique.</p>
+<form id="kksolver" class="card" autocomplete="off">
+  <p><label>Grid size (with clue squares): <select name="size"><option value="5">5×5</option><option value="6">6×6</option><option value="7" selected>7×7</option><option value="8">8×8</option><option value="9">9×9</option><option value="10">10×10</option></select></label></p>
+  <div class="kgrid kakuro" aria-label="Your kakuro grid: tap a square to choose it"></div>
+  <p class="stats" data-sel></p>
+  <p><button class="btn" type="button" data-toggle>Make it black</button></p>
+  <p><label>Across <input name="across" inputmode="numeric" maxlength="2" size="3"></label>
+  <label>Down <input name="down" inputmode="numeric" maxlength="2" size="3"></label>
+  <button class="btn" type="button" data-setclue>Set clues</button></p>
+  <button class="btn primary" type="submit">Solve</button>
+  <button class="btn" type="button" data-example>Load example</button>
+  <button class="btn" type="button" data-clear>Clear</button>
+</form>
+<div id="kksolver-out" aria-live="polite"></div>
+<div class="ad-slot"></div>
+
+<h2>Stuck on a kakuro? Three steps to the answer</h2>
+<ol>
+<li><strong>Match the shape.</strong> Pick the grid size, then tap squares and switch them between black and white until the grid looks like yours. The top row and left column start black, because they hold the first clues.</li>
+<li><strong>Type the clues.</strong> Tap a black square, type the across total (the run to its right) and the down total (the run below it), and press <em>Set clues</em>. Leave a box empty if that direction has no run.</li>
+<li><strong>Press Solve.</strong> The digits appear in the white squares, and the message says whether this is the only answer.</li>
+</ol>
+<p>Only want a nudge? Copy one or two digits into your own grid and carry on from there.</p>
+
+<h2>How the solver works</h2>
+<p>The solver first turns your grid into runs: each unbroken line of white squares, across or down, with the clue in the black square before it. It then fills the grid square by square, always choosing the square with the fewest possible digits. A digit is possible only if both runs through that square can still reach their totals with different digits – for example, every square of a two-square run of 17 must be 8 or 9. Dead ends are dropped at once, so most puzzles are solved in a fraction of a second. After the first answer it keeps looking for a second one, which is how it can tell you whether your puzzle is unique.</p>
+
+<h2>Worked example</h2>
+<p>Press <em>Load example</em> to fill a 6×6 kakuro. Its row 2 has an across clue of 16 over two squares, so the solver knows at once those squares are 7 and 9. The down clue of 3 in the last column covers two squares, which can only be 1 and 2. The down clue of 12 in column 4 links to row 2: its top square is 7 or 9, so the square under it must be 5 or 3. The solver keeps narrowing squares like this; press Solve to see the finished grid and the message that this puzzle has exactly one answer.</p>
+
+<h2>Common mistakes when entering a puzzle</h2>
+<ul>
+<li><strong>Across and down swapped.</strong> In printed grids the across clue is usually above the diagonal line and the down clue below it. If the solver finds no answer, check these first.</li>
+<li><strong>A white square left black</strong> (or the other way round). One wrong colour splits or joins runs and changes every total around it.</li>
+<li><strong>Swapped digits</strong> in a clue, such as 21 typed as 12.</li>
+</ul>
+
+<h2>Practise without the solver</h2>
+<p>The best way to need a solver less is to learn the common sums by playing. <a href="/kakuro-unlimited/">Kakuro Unlimited</a> has endless grids with exactly one answer each, from Easy to Expert. If you like sums in a sudoku grid, the <a href="/killer-sudoku-solver/">killer sudoku solver</a> handles cage-sum puzzles too.</p>
+
+<h2>FAQ</h2>
+""" + faq_html(kksofaqs) + """
+<p class="disclaimer">Unofficial tool. Not affiliated with any newspaper, magazine or puzzle publisher. Kakuro (cross sums) is a general puzzle type. The solver runs entirely in your browser; your puzzle is not sent anywhere.</p>
+"""
+    page("/kakuro-solver/", "Kakuro Solver – Free Answers for Any Kakuro Grid",
+         "Free kakuro solver: draw the black and white squares of any kakuro up to 10×10, type the clues and get the answer with a uniqueness check.",
+         body, f'<script src="/assets/kakuro-core.js?v={V}"></script>\n<script src="/assets/kakuro-solver.js?v={V}"></script>',
+         [faq_schema(kksofaqs), {"@context": "https://schema.org", "@type": "WebApplication", "name": "Kakuro Solver",
+          "url": DOMAIN + "/kakuro-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}])
 
     # ---------- Home ----------
@@ -2617,8 +2786,10 @@ def build():
   <a class="card" href="/sumplete-solver/"><strong>Sumplete Solver</strong><small>Type your grid and totals to see which numbers to cross out.</small></a>
   <a class="card" href="/nonogram-unlimited/"><strong>Nonogram Unlimited <span class="tag">New</span></strong><small>Fill squares to match the row and column clues. 5×5 to 15×15 grids & a daily nonogram.</small></a>
   <a class="card" href="/nonogram-solver/"><strong>Nonogram Solver</strong><small>Type your clues and see the picture at once or one row at a time.</small></a>
-  <a class="card" href="/killer-sudoku-unlimited/"><strong>Killer Sudoku Unlimited <span class="tag">New</span></strong><small>Sudoku with cage sums and no starting numbers. Easy 6×6 to Expert 9×9 & a daily.</small></a>
+  <a class="card" href="/killer-sudoku-unlimited/"><strong>Killer Sudoku Unlimited</strong><small>Sudoku with cage sums and no starting numbers. Easy 6×6 to Expert 9×9 & a daily.</small></a>
   <a class="card" href="/killer-sudoku-solver/"><strong>Killer Sudoku Solver</strong><small>Draw your cages and totals to see the finished grid.</small></a>
+  <a class="card" href="/kakuro-unlimited/"><strong>Kakuro Unlimited <span class="tag">New</span></strong><small>The number crossword: every run adds up to its clue. Easy to Expert & a daily.</small></a>
+  <a class="card" href="/kakuro-solver/"><strong>Kakuro Solver</strong><small>Draw your grid and clues to see the finished kakuro.</small></a>
   <a class="card" href="/calcudoku-unlimited/"><strong>Calcudoku Unlimited</strong><small>KenKen-style maths grid: no repeats, every cage hits its target. 4×4 to 7×7 & a daily.</small></a>
   <a class="card" href="/calcudoku-solver/"><strong>Calcudoku Solver</strong><small>Draw your cages and targets to see the finished grid.</small></a>
   <a class="card" href="/how-to-play-sumbreak/"><strong>How to Play Sumbreak</strong><small>Rules, dead spots and strategy tips.</small></a>
@@ -2633,7 +2804,7 @@ def build():
 <li><strong>Always solvable</strong> puzzles, with hints and undo.</li>
 <li><strong>Fast and private</strong> – everything runs in your browser.</li>
 </ul>
-<p>Right now you can play <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, the newest daily number-merge puzzle, <a href="/queens-unlimited/">Queens Unlimited</a>, the colour-region logic puzzle with one queen per row, column and region, <a href="/tango-unlimited/">Tango Unlimited</a>, the sun-and-moon balance grid, <a href="/zip-unlimited/">Zip Unlimited</a>, the one-line path puzzle, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, the 6×6 number grid, <a href="/patches-unlimited/">Patches Unlimited</a>, the rectangle-splitting puzzle, <a href="/pips-unlimited/">Pips Unlimited</a>, the domino logic puzzle, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, the equation-guessing maths game, <a href="/mathler-unlimited/">Mathler Unlimited</a>, the target-number maths puzzle, <a href="/digits-unlimited/">Digits Unlimited</a>, the reach-the-target numbers game, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, the cross-out-to-match-the-totals grid, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic fill-the-squares picture logic puzzle, <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, the KenKen-style maths grid, and <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a>, sudoku with cage sums – each with its own solver. More puzzle styles are on the way.</p>
+<p>Right now you can play <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, the newest daily number-merge puzzle, <a href="/queens-unlimited/">Queens Unlimited</a>, the colour-region logic puzzle with one queen per row, column and region, <a href="/tango-unlimited/">Tango Unlimited</a>, the sun-and-moon balance grid, <a href="/zip-unlimited/">Zip Unlimited</a>, the one-line path puzzle, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, the 6×6 number grid, <a href="/patches-unlimited/">Patches Unlimited</a>, the rectangle-splitting puzzle, <a href="/pips-unlimited/">Pips Unlimited</a>, the domino logic puzzle, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, the equation-guessing maths game, <a href="/mathler-unlimited/">Mathler Unlimited</a>, the target-number maths puzzle, <a href="/digits-unlimited/">Digits Unlimited</a>, the reach-the-target numbers game, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, the cross-out-to-match-the-totals grid, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic fill-the-squares picture logic puzzle, <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, the KenKen-style maths grid, <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a>, sudoku with cage sums, and <a href="/kakuro-unlimited/">Kakuro Unlimited</a>, the number crossword – each with its own solver. More puzzle styles are on the way.</p>
 <h2 id="archive">Daily puzzle archive</h2>
 <p>Missed a day? Every daily puzzle we have published stays here. Pick a number to replay it – the ones you have solved on this device are ticked. Only today's puzzle counts towards your streak.</p>
 <ul class="archive" data-archive>{archive_html}</ul>
@@ -2652,7 +2823,7 @@ def build():
     # ---------- About / Contact / Privacy / Terms ----------
     page("/about/", "About Unlimited Dailies", "About Unlimited Dailies: free unlimited practice versions of popular daily puzzle games.", f"""
 <h1>About Unlimited Dailies</h1>
-<p>Unlimited Dailies is a small independent website that makes free, unlimited practice versions of popular daily puzzle styles. Our games are <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, a number-merge logic puzzle with a <a href="/sumbreak-solver/">solver</a> and a <a href="/how-to-play-sumbreak/">strategy guide</a>, <a href="/queens-unlimited/">Queens Unlimited</a>, a colour-region queen-placement puzzle with its own <a href="/queens-solver/">Queens solver</a>, <a href="/tango-unlimited/">Tango Unlimited</a>, a sun-and-moon binary grid with a <a href="/tango-solver/">Tango solver</a>, <a href="/zip-unlimited/">Zip Unlimited</a>, a numbered path puzzle with a <a href="/zip-solver/">Zip solver</a>, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, a 6×6 sudoku with a <a href="/mini-sudoku-solver/">Mini Sudoku solver</a>, <a href="/patches-unlimited/">Patches Unlimited</a>, a rectangle-splitting puzzle with a <a href="/patches-solver/">Patches solver</a>, <a href="/pips-unlimited/">Pips Unlimited</a>, a domino logic puzzle with a <a href="/pips-solver/">Pips solver</a>, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, an equation-guessing maths game with a <a href="/nerdle-solver/">Nerdle solver</a>, <a href="/mathler-unlimited/">Mathler Unlimited</a>, a target-number maths puzzle with a <a href="/mathler-solver/">Mathler solver</a>, <a href="/digits-unlimited/">Digits Unlimited</a>, a reach-the-target numbers game with a <a href="/digits-solver/">Digits solver</a>, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, a sum-grid puzzle with a <a href="/sumplete-solver/">Sumplete solver</a>, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic picture logic puzzle with a <a href="/nonogram-solver/">nonogram solver</a>, <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, a KenKen-style maths grid with a <a href="/calcudoku-solver/">calcudoku solver</a>, and <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a>, sudoku with cage sums, with a <a href="/killer-sudoku-solver/">killer sudoku solver</a>.</p>
+<p>Unlimited Dailies is a small independent website that makes free, unlimited practice versions of popular daily puzzle styles. Our games are <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, a number-merge logic puzzle with a <a href="/sumbreak-solver/">solver</a> and a <a href="/how-to-play-sumbreak/">strategy guide</a>, <a href="/queens-unlimited/">Queens Unlimited</a>, a colour-region queen-placement puzzle with its own <a href="/queens-solver/">Queens solver</a>, <a href="/tango-unlimited/">Tango Unlimited</a>, a sun-and-moon binary grid with a <a href="/tango-solver/">Tango solver</a>, <a href="/zip-unlimited/">Zip Unlimited</a>, a numbered path puzzle with a <a href="/zip-solver/">Zip solver</a>, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, a 6×6 sudoku with a <a href="/mini-sudoku-solver/">Mini Sudoku solver</a>, <a href="/patches-unlimited/">Patches Unlimited</a>, a rectangle-splitting puzzle with a <a href="/patches-solver/">Patches solver</a>, <a href="/pips-unlimited/">Pips Unlimited</a>, a domino logic puzzle with a <a href="/pips-solver/">Pips solver</a>, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, an equation-guessing maths game with a <a href="/nerdle-solver/">Nerdle solver</a>, <a href="/mathler-unlimited/">Mathler Unlimited</a>, a target-number maths puzzle with a <a href="/mathler-solver/">Mathler solver</a>, <a href="/digits-unlimited/">Digits Unlimited</a>, a reach-the-target numbers game with a <a href="/digits-solver/">Digits solver</a>, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, a sum-grid puzzle with a <a href="/sumplete-solver/">Sumplete solver</a>, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic picture logic puzzle with a <a href="/nonogram-solver/">nonogram solver</a>, <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, a KenKen-style maths grid with a <a href="/calcudoku-solver/">calcudoku solver</a>, <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a>, sudoku with cage sums, with a <a href="/killer-sudoku-solver/">killer sudoku solver</a>, and <a href="/kakuro-unlimited/">Kakuro Unlimited</a>, the number crossword, with a <a href="/kakuro-solver/">kakuro solver</a>.</p>
 <p>All puzzles are created by our own generator, and every board is checked to be solvable. The site is free to use and is supported by advertising.</p>
 <p>We are not affiliated with LinkedIn, Microsoft, The New York Times or any other game publisher. Game names are used only to describe the style of puzzle.</p>
 <p>Questions or ideas for the next game? <a href="/contact/">Contact us</a>.</p>
@@ -2705,6 +2876,7 @@ def build():
             ("/sumplete-unlimited/", "1.0"), ("/sumplete-solver/", "0.9"), ("/nonogram-unlimited/", "1.0"), ("/nonogram-solver/", "0.9"),
             ("/calcudoku-unlimited/", "1.0"), ("/calcudoku-solver/", "0.9"),
             ("/killer-sudoku-unlimited/", "1.0"), ("/killer-sudoku-solver/", "0.9"),
+            ("/kakuro-unlimited/", "1.0"), ("/kakuro-solver/", "0.9"),
             ("/about/", "0.3"), ("/contact/", "0.3"), ("/privacy-policy/", "0.2"), ("/terms/", "0.2")]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{DOMAIN}{u}</loc><lastmod>{TODAY}</lastmod><priority>{p}</priority></url>\n" for u, p in urls)

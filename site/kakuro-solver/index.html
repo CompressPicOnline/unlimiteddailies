@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  function gtag(){dataLayer.push(arguments);}
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-52WF64FM"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kakuro Solver – Free Answers for Any Kakuro Grid</title>
+<meta name="description" content="Free kakuro solver: draw the black and white squares of any kakuro up to 10×10, type the clues and get the answer with a uniqueness check.">
+<link rel="canonical" href="https://unlimiteddailies.com/kakuro-solver/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Unlimited Dailies">
+<meta property="og:title" content="Kakuro Solver – Free Answers for Any Kakuro Grid">
+<meta property="og:description" content="Free kakuro solver: draw the black and white squares of any kakuro up to 10×10, type the clues and get the answer with a uniqueness check.">
+<meta property="og:url" content="https://unlimiteddailies.com/kakuro-solver/">
+<meta property="og:image" content="https://unlimiteddailies.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2f6fed">
+<meta name="monetag" content="c643b64e9fb0e1e28f59dc44caa0c5cc">
+<meta name="msvalidate.01" content="DCD9377743936F2F6B4B5754198E0DD4">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css?v=19">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "name": "Kakuro Solver breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Unlimited Dailies", "item": "https://unlimiteddailies.com/"}, {"@type": "ListItem", "position": 2, "name": "Kakuro Solver", "item": "https://unlimiteddailies.com/kakuro-solver/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I enter my kakuro?", "acceptedAnswer": {"@type": "Answer", "text": "Choose the grid size, counting the clue squares too. Tap a square and press <em>Make it black</em> or <em>Make it white</em> until the shape matches your puzzle. Then tap each black square that has clues, type its across and down totals and press <em>Set clues</em>. Press Solve when every run has a clue."}}, {"@type": "Question", "name": "Which puzzles can it solve?", "acceptedAnswer": {"@type": "Answer", "text": "Any kakuro (cross sums) with the usual rules – digits 1 to 9, no digit repeated in a run, every run adding up to its clue – on a grid up to 10×10 including clue squares."}}, {"@type": "Question", "name": "What if it says a run has no clue?", "acceptedAnswer": {"@type": "Answer", "text": "Every line of white squares needs a total in the black square just before it – to its left for an across run, above it for a down run. The solver selects the black square that is missing a total so you can type it."}}, {"@type": "Question", "name": "Does it tell me if my puzzle has more than one answer?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. After it finds the first answer it keeps searching for a second one. If it finds one, it says so, which usually means a clue was typed wrong."}}, {"@type": "Question", "name": "Is my puzzle sent anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The solver runs entirely in your browser, in the background so the page stays responsive. Nothing you enter is uploaded or stored."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Kakuro Solver", "url": "https://unlimiteddailies.com/kakuro-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><span>∞</span> Unlimited Dailies</a>
+<nav class="top"><a href="/sumbreak-unlimited/">Sumbreak</a><a href="/queens-unlimited/">Queens</a><a href="/tango-unlimited/">Tango</a><a href="/zip-unlimited/">Zip</a><a href="/mini-sudoku-unlimited/">Mini Sudoku</a><a href="/patches-unlimited/">Patches</a><a href="/pips-unlimited/">Pips</a><a href="/nerdle-unlimited/">Nerdle</a><a href="/mathler-unlimited/">Mathler</a><a href="/digits-unlimited/">Digits</a><a href="/sumplete-unlimited/">Sumplete</a><a href="/nonogram-unlimited/">Nonogram</a><a href="/calcudoku-unlimited/">Calcudoku</a><a href="/killer-sudoku-unlimited/">Killer Sudoku</a><a href="/kakuro-unlimited/">Kakuro</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>Kakuro Solver – Get the Answer to Any Kakuro Puzzle</h1>
+<p class="lead">Draw your kakuro's black and white squares, type the clues and get the finished grid in a second, with a check that the answer is unique.</p>
+<form id="kksolver" class="card" autocomplete="off">
+  <p><label>Grid size (with clue squares): <select name="size"><option value="5">5×5</option><option value="6">6×6</option><option value="7" selected>7×7</option><option value="8">8×8</option><option value="9">9×9</option><option value="10">10×10</option></select></label></p>
+  <div class="kgrid kakuro" aria-label="Your kakuro grid: tap a square to choose it"></div>
+  <p class="stats" data-sel></p>
+  <p><button class="btn" type="button" data-toggle>Make it black</button></p>
+  <p><label>Across <input name="across" inputmode="numeric" maxlength="2" size="3"></label>
+  <label>Down <input name="down" inputmode="numeric" maxlength="2" size="3"></label>
+  <button class="btn" type="button" data-setclue>Set clues</button></p>
+  <button class="btn primary" type="submit">Solve</button>
+  <button class="btn" type="button" data-example>Load example</button>
+  <button class="btn" type="button" data-clear>Clear</button>
+</form>
+<div id="kksolver-out" aria-live="polite"></div>
+<div class="ad-slot"></div>
+
+<h2>Stuck on a kakuro? Three steps to the answer</h2>
+<ol>
+<li><strong>Match the shape.</strong> Pick the grid size, then tap squares and switch them between black and white until the grid looks like yours. The top row and left column start black, because they hold the first clues.</li>
+<li><strong>Type the clues.</strong> Tap a black square, type the across total (the run to its right) and the down total (the run below it), and press <em>Set clues</em>. Leave a box empty if that direction has no run.</li>
+<li><strong>Press Solve.</strong> The digits appear in the white squares, and the message says whether this is the only answer.</li>
+</ol>
+<p>Only want a nudge? Copy one or two digits into your own grid and carry on from there.</p>
+
+<h2>How the solver works</h2>
+<p>The solver first turns your grid into runs: each unbroken line of white squares, across or down, with the clue in the black square before it. It then fills the grid square by square, always choosing the square with the fewest possible digits. A digit is possible only if both runs through that square can still reach their totals with different digits – for example, every square of a two-square run of 17 must be 8 or 9. Dead ends are dropped at once, so most puzzles are solved in a fraction of a second. After the first answer it keeps looking for a second one, which is how it can tell you whether your puzzle is unique.</p>
+
+<h2>Worked example</h2>
+<p>Press <em>Load example</em> to fill a 6×6 kakuro. Its row 2 has an across clue of 16 over two squares, so the solver knows at once those squares are 7 and 9. The down clue of 3 in the last column covers two squares, which can only be 1 and 2. The down clue of 12 in column 4 links to row 2: its top square is 7 or 9, so the square under it must be 5 or 3. The solver keeps narrowing squares like this; press Solve to see the finished grid and the message that this puzzle has exactly one answer.</p>
+
+<h2>Common mistakes when entering a puzzle</h2>
+<ul>
+<li><strong>Across and down swapped.</strong> In printed grids the across clue is usually above the diagonal line and the down clue below it. If the solver finds no answer, check these first.</li>
+<li><strong>A white square left black</strong> (or the other way round). One wrong colour splits or joins runs and changes every total around it.</li>
+<li><strong>Swapped digits</strong> in a clue, such as 21 typed as 12.</li>
+</ul>
+
+<h2>Practise without the solver</h2>
+<p>The best way to need a solver less is to learn the common sums by playing. <a href="/kakuro-unlimited/">Kakuro Unlimited</a> has endless grids with exactly one answer each, from Easy to Expert. If you like sums in a sudoku grid, the <a href="/killer-sudoku-solver/">killer sudoku solver</a> handles cage-sum puzzles too.</p>
+
+<h2>FAQ</h2>
+<div class="faq"><details><summary>How do I enter my kakuro?</summary><p>Choose the grid size, counting the clue squares too. Tap a square and press <em>Make it black</em> or <em>Make it white</em> until the shape matches your puzzle. Then tap each black square that has clues, type its across and down totals and press <em>Set clues</em>. Press Solve when every run has a clue.</p></details><details><summary>Which puzzles can it solve?</summary><p>Any kakuro (cross sums) with the usual rules – digits 1 to 9, no digit repeated in a run, every run adding up to its clue – on a grid up to 10×10 including clue squares.</p></details><details><summary>What if it says a run has no clue?</summary><p>Every line of white squares needs a total in the black square just before it – to its left for an across run, above it for a down run. The solver selects the black square that is missing a total so you can type it.</p></details><details><summary>Does it tell me if my puzzle has more than one answer?</summary><p>Yes. After it finds the first answer it keeps searching for a second one. If it finds one, it says so, which usually means a clue was typed wrong.</p></details><details><summary>Is my puzzle sent anywhere?</summary><p>No. The solver runs entirely in your browser, in the background so the page stays responsive. Nothing you enter is uploaded or stored.</p></details></div>
+<p class="disclaimer">Unofficial tool. Not affiliated with any newspaper, magazine or puzzle publisher. Kakuro (cross sums) is a general puzzle type. The solver runs entirely in your browser; your puzzle is not sent anywhere.</p>
+</div></main>
+<footer class="site"><div class="wrap">
+<p><a href="/">Home</a><a href="/sumbreak-unlimited/">Sumbreak Unlimited</a><a href="/sumbreak-solver/">Sumbreak Solver</a><a href="/how-to-play-sumbreak/">How to Play Sumbreak</a><a href="/queens-unlimited/">Queens Unlimited</a><a href="/queens-solver/">Queens Solver</a><a href="/tango-unlimited/">Tango Unlimited</a><a href="/tango-solver/">Tango Solver</a><a href="/zip-unlimited/">Zip Unlimited</a><a href="/zip-solver/">Zip Solver</a><a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a><a href="/mini-sudoku-solver/">Mini Sudoku Solver</a><a href="/patches-unlimited/">Patches Unlimited</a><a href="/patches-solver/">Patches Solver</a><a href="/pips-unlimited/">Pips Unlimited</a><a href="/pips-solver/">Pips Solver</a><a href="/nerdle-unlimited/">Nerdle Unlimited</a><a href="/nerdle-solver/">Nerdle Solver</a><a href="/mathler-unlimited/">Mathler Unlimited</a><a href="/mathler-solver/">Mathler Solver</a><a href="/digits-unlimited/">Digits Unlimited</a><a href="/digits-solver/">Digits Solver</a><a href="/sumplete-unlimited/">Sumplete Unlimited</a><a href="/sumplete-solver/">Sumplete Solver</a><a href="/nonogram-unlimited/">Nonogram Unlimited</a><a href="/nonogram-solver/">Nonogram Solver</a><a href="/calcudoku-unlimited/">Calcudoku Unlimited</a><a href="/calcudoku-solver/">Calcudoku Solver</a><a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a><a href="/killer-sudoku-solver/">Killer Sudoku Solver</a><a href="/kakuro-unlimited/">Kakuro Unlimited</a><a href="/kakuro-solver/">Kakuro Solver</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></p>
+<p>© 2026 Unlimited Dailies. Free, unofficial practice puzzles. Not affiliated with, endorsed by or connected to LinkedIn Corporation, Microsoft, The New York Times Company or the makers of Nerdle or Mathler. "Sumbreak", "Queens", "Tango", "Zip", "Mini Sudoku", "Patches", "Pips", "Nerdle", "Mathler" and "Digits" are used only to describe puzzle styles.</p>
+</div></footer>
+<script src="/assets/kakuro-core.js?v=19"></script>
+<script src="/assets/kakuro-solver.js?v=19"></script><script>
+/* Monetag vignette: loaded a few seconds after the page opens so the first view is never blocked.
+   Vignette ads only appear when the visitor follows a link (e.g. "Next puzzle" after a win),
+   never in the middle of a game. */
+(function(){var load=function(){var s=document.createElement('script');s.dataset.zone='12312406';s.src='https://n6wxm.com/vignette.min.js';s.async=true;document.body.appendChild(s);};
+if(document.readyState==='complete')setTimeout(load,4000);else window.addEventListener('load',function(){setTimeout(load,4000);});})();
+</script>
+</body>
+</html>

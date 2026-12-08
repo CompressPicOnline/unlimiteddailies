@@ -280,3 +280,12 @@ input.stot{color:var(--ink)}
 .kgrid.killer .kcell.bt{border-top:3px solid var(--ink)}
 .kgrid.killer .kcell.bl{border-left:3px solid var(--ink)}
 #ksolver .kcell{font-size:calc(min(78vw,440px)/var(--kn)*.42)}
+.kblk{position:relative;box-sizing:border-box;aspect-ratio:1;min-width:0;border:0;margin:0;padding:0;border-radius:0;background:#3a3f4b;box-shadow:inset 0 0 0 .5px #555;display:block}
+.kblk.clue{background:linear-gradient(to top right,#3a3f4b calc(50% - .6px),#8a90a0 50%,#3a3f4b calc(50% + .6px))}
+.kblk i{position:absolute;font:700 clamp(.55rem,calc(min(92vw,440px)/var(--kn)*.26),1rem)/1 system-ui,sans-serif;font-style:normal;color:#fff}
+.kblk .ka{top:12%;right:10%}
+.kblk .kd{bottom:12%;left:10%}
+button.kblk{cursor:pointer}
+.kblk.sel{outline:3px solid var(--brand);outline-offset:-3px}
+.kgrid.kakuro .kcell{font-size:calc(min(92vw,440px)/var(--kn)*.5)}
+#kksolver .kcell{font-size:calc(min(78vw,440px)/var(--kn)*.5)}
