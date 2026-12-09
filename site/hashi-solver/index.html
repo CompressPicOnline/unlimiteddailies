@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  function gtag(){dataLayer.push(arguments);}
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-52WF64FM"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hashi Solver – Free Bridges Puzzle Answers</title>
+<meta name="description" content="Free hashi solver: place the islands of any bridges puzzle up to 15×15, press Solve and see every bridge drawn, with a check that the answer is unique.">
+<link rel="canonical" href="https://unlimiteddailies.com/hashi-solver/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Unlimited Dailies">
+<meta property="og:title" content="Hashi Solver – Free Bridges Puzzle Answers">
+<meta property="og:description" content="Free hashi solver: place the islands of any bridges puzzle up to 15×15, press Solve and see every bridge drawn, with a check that the answer is unique.">
+<meta property="og:url" content="https://unlimiteddailies.com/hashi-solver/">
+<meta property="og:image" content="https://unlimiteddailies.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2f6fed">
+<meta name="monetag" content="c643b64e9fb0e1e28f59dc44caa0c5cc">
+<meta name="msvalidate.01" content="DCD9377743936F2F6B4B5754198E0DD4">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css?v=20">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "name": "Hashi Solver breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Unlimited Dailies", "item": "https://unlimiteddailies.com/"}, {"@type": "ListItem", "position": 2, "name": "Hashi Solver", "item": "https://unlimiteddailies.com/hashi-solver/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I enter my hashi puzzle?", "acceptedAnswer": {"@type": "Answer", "text": "Choose the board size, tap a square where your puzzle has an island and press its number on the pad (or type it on a keyboard). Use ⌫ to remove an island. When every island is in place, press Solve."}}, {"@type": "Question", "name": "Which puzzles can it solve?", "acceptedAnswer": {"@type": "Answer", "text": "Any hashi or bridges puzzle with the usual rules – straight bridges across or down, at most two between the same islands, no crossing, all islands connected – on a square board from 5×5 to 15×15."}}, {"@type": "Question", "name": "Why does it say the numbers add up to an odd total?", "acceptedAnswer": {"@type": "Answer", "text": "Every bridge ends at two islands, so it is counted twice. That means the island numbers of a real puzzle always add up to an even total. An odd total almost always means one number was typed wrong."}}, {"@type": "Question", "name": "Does it tell me if my puzzle has more than one answer?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. After it finds an answer it keeps looking for a second one. If it finds one, it says so – usually a sign that an island is missing or a number is wrong."}}, {"@type": "Question", "name": "Is my puzzle sent anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The solver runs entirely in your browser, in the background so the page stays responsive. Nothing you enter is uploaded or stored."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Hashi Solver", "url": "https://unlimiteddailies.com/hashi-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><span>∞</span> Unlimited Dailies</a>
+<nav class="top"><a href="/sumbreak-unlimited/">Sumbreak</a><a href="/queens-unlimited/">Queens</a><a href="/tango-unlimited/">Tango</a><a href="/zip-unlimited/">Zip</a><a href="/mini-sudoku-unlimited/">Mini Sudoku</a><a href="/patches-unlimited/">Patches</a><a href="/pips-unlimited/">Pips</a><a href="/nerdle-unlimited/">Nerdle</a><a href="/mathler-unlimited/">Mathler</a><a href="/digits-unlimited/">Digits</a><a href="/sumplete-unlimited/">Sumplete</a><a href="/nonogram-unlimited/">Nonogram</a><a href="/calcudoku-unlimited/">Calcudoku</a><a href="/killer-sudoku-unlimited/">Killer Sudoku</a><a href="/kakuro-unlimited/">Kakuro</a><a href="/hashi-unlimited/">Hashi</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>Hashi Solver – Answer Any Bridges Puzzle Step by Step</h1>
+<p class="lead">Place your puzzle's islands, press Solve and see every bridge drawn in a second, with a check that the answer is the only one.</p>
+<form id="hssolver" class="card" autocomplete="off">
+  <p><label>Board size: <select name="size"><option value="5">5×5</option><option value="7">7×7</option><option value="8">8×8</option><option value="9" selected>9×9</option><option value="10">10×10</option><option value="11">11×11</option><option value="12">12×12</option><option value="13">13×13</option><option value="15">15×15</option></select></label></p>
+  <div class="hgrid" aria-label="Your hashi board: tap a square, then a number"></div>
+  <div class="kpad" role="group" aria-label="Island number"></div>
+  <button class="btn primary" type="submit">Solve</button>
+  <button class="btn" type="button" data-example>Load example</button>
+  <button class="btn" type="button" data-clear>Clear</button>
+</form>
+<div id="hssolver-out" aria-live="polite"></div>
+<div class="ad-slot"></div>
+
+<h2>Stuck on a bridges puzzle? Three steps to the answer</h2>
+<ol>
+<li><strong>Pick the size.</strong> Count the rows of your puzzle and choose the same board size.</li>
+<li><strong>Place the islands.</strong> Tap each square that holds a circle and press its number. Empty squares stay as dots.</li>
+<li><strong>Press Solve.</strong> All bridges are drawn – double lines for double bridges – and the message says whether this is the only answer.</li>
+</ol>
+<p>Only want a nudge? Copy one or two bridges into your own puzzle and carry on from there.</p>
+
+<h2>How the solver works</h2>
+<p>First the solver finds every pair of islands that can see each other in a straight line with nothing in between – those are the only places a bridge can go. Each place can hold 0, 1 or 2 bridges. The solver then narrows these choices with the island numbers: if an island's other bridges cannot reach its number, a bridge is forced; if they already fill it, the rest must be empty. A drawn bridge closes every line it would cross. After each step it checks that all islands can still be joined into one group and drops any branch where they cannot. Only when no rule helps does it try a choice and follow it. Most puzzles are finished in a few milliseconds, and it then keeps searching for a second answer so it can tell you whether yours is unique.</p>
+
+<h2>Worked example</h2>
+<p>Press <em>Load example</em> to fill a 7×7 board from our Easy level. Look first at the islands on the edge: a number that equals twice its neighbour count, such as a 4 with two neighbours, is solved at once with double bridges. Islands with odd numbers and few neighbours get one bridge to each side. Then the connection rule removes bridges that would close off a pair of islands. Press Solve to compare your own reasoning with the finished board and the message that it has exactly one answer.</p>
+
+<h2>Common mistakes when entering a puzzle</h2>
+<ul>
+<li><strong>Wrong board size.</strong> If your puzzle is 10×10 and you enter it on 9×9, islands shift and the lines between them change.</li>
+<li><strong>A missing island.</strong> One forgotten circle changes which islands can see each other. The odd-total check catches many of these.</li>
+<li><strong>Island in the wrong square.</strong> Two islands one square apart in different rows cannot be joined – check that rows and columns line up with your puzzle.</li>
+</ul>
+
+<h2>Practise without the solver</h2>
+<p>The best way to need a solver less is to play. <a href="/hashi-unlimited/">Hashi Unlimited</a> has endless boards with exactly one answer each, from Easy 7×7 to Expert 13×13, plus a daily puzzle. If you like path puzzles, the <a href="/zip-solver/">Zip solver</a> works on one-line puzzles too.</p>
+
+<h2>FAQ</h2>
+<div class="faq"><details><summary>How do I enter my hashi puzzle?</summary><p>Choose the board size, tap a square where your puzzle has an island and press its number on the pad (or type it on a keyboard). Use ⌫ to remove an island. When every island is in place, press Solve.</p></details><details><summary>Which puzzles can it solve?</summary><p>Any hashi or bridges puzzle with the usual rules – straight bridges across or down, at most two between the same islands, no crossing, all islands connected – on a square board from 5×5 to 15×15.</p></details><details><summary>Why does it say the numbers add up to an odd total?</summary><p>Every bridge ends at two islands, so it is counted twice. That means the island numbers of a real puzzle always add up to an even total. An odd total almost always means one number was typed wrong.</p></details><details><summary>Does it tell me if my puzzle has more than one answer?</summary><p>Yes. After it finds an answer it keeps looking for a second one. If it finds one, it says so – usually a sign that an island is missing or a number is wrong.</p></details><details><summary>Is my puzzle sent anywhere?</summary><p>No. The solver runs entirely in your browser, in the background so the page stays responsive. Nothing you enter is uploaded or stored.</p></details></div>
+<p class="disclaimer">Unofficial tool. Not affiliated with Nikoli or any newspaper, magazine or puzzle app. Hashi (Bridges) is a general puzzle type. The solver runs entirely in your browser; your puzzle is not sent anywhere.</p>
+</div></main>
+<footer class="site"><div class="wrap">
+<p><a href="/">Home</a><a href="/sumbreak-unlimited/">Sumbreak Unlimited</a><a href="/sumbreak-solver/">Sumbreak Solver</a><a href="/how-to-play-sumbreak/">How to Play Sumbreak</a><a href="/queens-unlimited/">Queens Unlimited</a><a href="/queens-solver/">Queens Solver</a><a href="/tango-unlimited/">Tango Unlimited</a><a href="/tango-solver/">Tango Solver</a><a href="/zip-unlimited/">Zip Unlimited</a><a href="/zip-solver/">Zip Solver</a><a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a><a href="/mini-sudoku-solver/">Mini Sudoku Solver</a><a href="/patches-unlimited/">Patches Unlimited</a><a href="/patches-solver/">Patches Solver</a><a href="/pips-unlimited/">Pips Unlimited</a><a href="/pips-solver/">Pips Solver</a><a href="/nerdle-unlimited/">Nerdle Unlimited</a><a href="/nerdle-solver/">Nerdle Solver</a><a href="/mathler-unlimited/">Mathler Unlimited</a><a href="/mathler-solver/">Mathler Solver</a><a href="/digits-unlimited/">Digits Unlimited</a><a href="/digits-solver/">Digits Solver</a><a href="/sumplete-unlimited/">Sumplete Unlimited</a><a href="/sumplete-solver/">Sumplete Solver</a><a href="/nonogram-unlimited/">Nonogram Unlimited</a><a href="/nonogram-solver/">Nonogram Solver</a><a href="/calcudoku-unlimited/">Calcudoku Unlimited</a><a href="/calcudoku-solver/">Calcudoku Solver</a><a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a><a href="/killer-sudoku-solver/">Killer Sudoku Solver</a><a href="/kakuro-unlimited/">Kakuro Unlimited</a><a href="/kakuro-solver/">Kakuro Solver</a><a href="/hashi-unlimited/">Hashi Unlimited</a><a href="/hashi-solver/">Hashi Solver</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></p>
+<p>© 2026 Unlimited Dailies. Free, unofficial practice puzzles. Not affiliated with, endorsed by or connected to LinkedIn Corporation, Microsoft, The New York Times Company or the makers of Nerdle or Mathler. "Sumbreak", "Queens", "Tango", "Zip", "Mini Sudoku", "Patches", "Pips", "Nerdle", "Mathler" and "Digits" are used only to describe puzzle styles.</p>
+</div></footer>
+<script src="/assets/hashi-core.js?v=20"></script>
+<script src="/assets/hashi-solver.js?v=20"></script><script>
+/* Monetag vignette: loaded a few seconds after the page opens so the first view is never blocked.
+   Vignette ads only appear when the visitor follows a link (e.g. "Next puzzle" after a win),
+   never in the middle of a game. */
+(function(){var load=function(){var s=document.createElement('script');s.dataset.zone='12312406';s.src='https://n6wxm.com/vignette.min.js';s.async=true;document.body.appendChild(s);};
+if(document.readyState==='complete')setTimeout(load,4000);else window.addEventListener('load',function(){setTimeout(load,4000);});})();
+</script>
+</body>
+</html>

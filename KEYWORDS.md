@@ -60,6 +60,8 @@ Daily check 2026-12-02 (data to 30 Nov): "sumbreak answer / sumbreak answers" (/
 
 2026-12-08 (daily, data to 6 Dec): no new query at pos 2–30 with ≥3 impressions on a page unchanged for 5+ days that is not already covered (sumbreak solver/solution already in /sumbreak-solver/ title+H1; nerdle/mathler solver titles changed 7 Dec – recheck CTR 14 Dec). Section 3 work: '= sign position' FAQ on /nerdle-solver/ (nerdle hints/clue intent). 'nerdle colors meaning' (pos 70, nerdle-solver) left to /nerdle-unlimited/, which already answers it.
 
+2026-12-09 (daily, data to 7 Dec): 'nerdle infinite' / 'infinite nerdle' (/nerdle-unlimited/ pos 7.8 / 10, 4+1 impr, www) worked in as new FAQ + JSON-LD "Is there an infinite Nerdle mode?" (only page targeting it). 'nerdle unlimited' pos ~7, 0 clicks – title changed 4 Dec, recheck CTR 14 Dec. Other pos 2–30 candidates are on pages changed <5 days (mathler/nerdle solver, sumbreak-unlimited) or Monday cannibalization pairs.
+
 ## Cannibalization
 
 | Date | Query | Kept page | Refocused page | What changed |

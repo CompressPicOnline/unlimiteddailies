@@ -7,10 +7,10 @@ SITE = "Unlimited Dailies"
 EMAIL = "contact@unlimiteddailies.com"
 TODAY = datetime.date.today().isoformat()
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
-V = "19"  # bump to bust asset cache
+V = "20"  # bump to bust asset cache
 INDEXNOW_KEY = "3753766b9ea89f1d1682ceed22f858eb"  # IndexNow key file served at /<key>.txt
 
-NAV = [("/sumbreak-unlimited/", "Sumbreak"), ("/queens-unlimited/", "Queens"), ("/tango-unlimited/", "Tango"), ("/zip-unlimited/", "Zip"), ("/mini-sudoku-unlimited/", "Mini Sudoku"), ("/patches-unlimited/", "Patches"), ("/pips-unlimited/", "Pips"), ("/nerdle-unlimited/", "Nerdle"), ("/mathler-unlimited/", "Mathler"), ("/digits-unlimited/", "Digits"), ("/sumplete-unlimited/", "Sumplete"), ("/nonogram-unlimited/", "Nonogram"), ("/calcudoku-unlimited/", "Calcudoku"), ("/killer-sudoku-unlimited/", "Killer Sudoku"), ("/kakuro-unlimited/", "Kakuro")]
+NAV = [("/sumbreak-unlimited/", "Sumbreak"), ("/queens-unlimited/", "Queens"), ("/tango-unlimited/", "Tango"), ("/zip-unlimited/", "Zip"), ("/mini-sudoku-unlimited/", "Mini Sudoku"), ("/patches-unlimited/", "Patches"), ("/pips-unlimited/", "Pips"), ("/nerdle-unlimited/", "Nerdle"), ("/mathler-unlimited/", "Mathler"), ("/digits-unlimited/", "Digits"), ("/sumplete-unlimited/", "Sumplete"), ("/nonogram-unlimited/", "Nonogram"), ("/calcudoku-unlimited/", "Calcudoku"), ("/killer-sudoku-unlimited/", "Killer Sudoku"), ("/kakuro-unlimited/", "Kakuro"), ("/hashi-unlimited/", "Hashi")]
 
 def head(title, desc, path, extra_schema=None, noindex=False):
     url = DOMAIN + path
@@ -62,7 +62,7 @@ def head(title, desc, path, extra_schema=None, noindex=False):
 
 FOOT = f"""</div></main>
 <footer class="site"><div class="wrap">
-<p><a href="/">Home</a><a href="/sumbreak-unlimited/">Sumbreak Unlimited</a><a href="/sumbreak-solver/">Sumbreak Solver</a><a href="/how-to-play-sumbreak/">How to Play Sumbreak</a><a href="/queens-unlimited/">Queens Unlimited</a><a href="/queens-solver/">Queens Solver</a><a href="/tango-unlimited/">Tango Unlimited</a><a href="/tango-solver/">Tango Solver</a><a href="/zip-unlimited/">Zip Unlimited</a><a href="/zip-solver/">Zip Solver</a><a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a><a href="/mini-sudoku-solver/">Mini Sudoku Solver</a><a href="/patches-unlimited/">Patches Unlimited</a><a href="/patches-solver/">Patches Solver</a><a href="/pips-unlimited/">Pips Unlimited</a><a href="/pips-solver/">Pips Solver</a><a href="/nerdle-unlimited/">Nerdle Unlimited</a><a href="/nerdle-solver/">Nerdle Solver</a><a href="/mathler-unlimited/">Mathler Unlimited</a><a href="/mathler-solver/">Mathler Solver</a><a href="/digits-unlimited/">Digits Unlimited</a><a href="/digits-solver/">Digits Solver</a><a href="/sumplete-unlimited/">Sumplete Unlimited</a><a href="/sumplete-solver/">Sumplete Solver</a><a href="/nonogram-unlimited/">Nonogram Unlimited</a><a href="/nonogram-solver/">Nonogram Solver</a><a href="/calcudoku-unlimited/">Calcudoku Unlimited</a><a href="/calcudoku-solver/">Calcudoku Solver</a><a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a><a href="/killer-sudoku-solver/">Killer Sudoku Solver</a><a href="/kakuro-unlimited/">Kakuro Unlimited</a><a href="/kakuro-solver/">Kakuro Solver</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></p>
+<p><a href="/">Home</a><a href="/sumbreak-unlimited/">Sumbreak Unlimited</a><a href="/sumbreak-solver/">Sumbreak Solver</a><a href="/how-to-play-sumbreak/">How to Play Sumbreak</a><a href="/queens-unlimited/">Queens Unlimited</a><a href="/queens-solver/">Queens Solver</a><a href="/tango-unlimited/">Tango Unlimited</a><a href="/tango-solver/">Tango Solver</a><a href="/zip-unlimited/">Zip Unlimited</a><a href="/zip-solver/">Zip Solver</a><a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a><a href="/mini-sudoku-solver/">Mini Sudoku Solver</a><a href="/patches-unlimited/">Patches Unlimited</a><a href="/patches-solver/">Patches Solver</a><a href="/pips-unlimited/">Pips Unlimited</a><a href="/pips-solver/">Pips Solver</a><a href="/nerdle-unlimited/">Nerdle Unlimited</a><a href="/nerdle-solver/">Nerdle Solver</a><a href="/mathler-unlimited/">Mathler Unlimited</a><a href="/mathler-solver/">Mathler Solver</a><a href="/digits-unlimited/">Digits Unlimited</a><a href="/digits-solver/">Digits Solver</a><a href="/sumplete-unlimited/">Sumplete Unlimited</a><a href="/sumplete-solver/">Sumplete Solver</a><a href="/nonogram-unlimited/">Nonogram Unlimited</a><a href="/nonogram-solver/">Nonogram Solver</a><a href="/calcudoku-unlimited/">Calcudoku Unlimited</a><a href="/calcudoku-solver/">Calcudoku Solver</a><a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a><a href="/killer-sudoku-solver/">Killer Sudoku Solver</a><a href="/kakuro-unlimited/">Kakuro Unlimited</a><a href="/kakuro-solver/">Kakuro Solver</a><a href="/hashi-unlimited/">Hashi Unlimited</a><a href="/hashi-solver/">Hashi Solver</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></p>
 <p>© {datetime.date.today().year} {SITE}. Free, unofficial practice puzzles. Not affiliated with, endorsed by or connected to LinkedIn Corporation, Microsoft, The New York Times Company or the makers of Nerdle or Mathler. "Sumbreak", "Queens", "Tango", "Zip", "Mini Sudoku", "Patches", "Pips", "Nerdle", "Mathler" and "Digits" are used only to describe puzzle styles.</p>
 </div></footer>
 """
@@ -1459,6 +1459,7 @@ def build():
         ("What counts as a valid guess?", "Every guess must be a true equation that fills all the squares: digits and + − × ÷ on the left, one = sign, and a single whole number on the right. Numbers cannot start with a zero (05 is not allowed, 0 on its own is), there are no minus signs in front of numbers, and division has to come out as a whole number."),
         ("Does × and ÷ come before + and −?", "Yes. The usual order of operations applies, so 3+4×2=11, not 14. If an equation looks wrong to you, check whether a multiplication or division should be worked out first."),
         ("What is the difference between the levels?", "Easy equations are 6 squares long with one sign (like 9×7=63), Medium are 7 squares, and Hard and the Daily use the classic 8 squares with one or two signs. Expert is a long 10-square equation with up to three signs and three-digit numbers."),
+        ("Is there an infinite Nerdle mode?", "Yes – this page works as infinite Nerdle. Every time you finish (or press New puzzle) our generator makes a brand-new equation, so there is no limit and no waiting until tomorrow. Each equation also has its own number in the address bar, so you can replay it or send it to a friend."),
         ("Can I play Nerdle more than once a day?", "Yes. That is the point of this page: press New puzzle as often as you like and a fresh equation appears. There is also one free daily equation of our own that is the same for everyone and keeps a streak."),
         ("How do I type × and ÷ on a keyboard?", "Use * or x for ×, and / or : for ÷. Enter checks your guess and Backspace deletes the last square. On a phone, use the keys under the board."),
         ("What does the Hint button do?", "It reveals one square of the equation that you have not yet found in green. The character appears in small green type in your current row, so you still have to type it yourself. Hints are counted in the result you share."),
@@ -2626,7 +2627,7 @@ def build():
     <a class="btn primary" data-next href="#" style="text-decoration:none;display:inline-block">Next puzzle</a>
     <button type="button" class="btn" data-share>Share result</button>
     <button type="button" class="btn" data-close>Close</button>
-    <p class="more-games">Try another game: <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a> – sudoku with cage sums – <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a> or <a href="/sumplete-unlimited/">Sumplete Unlimited</a>.</p>
+    <p class="more-games">Try another game: <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a> – sudoku with cage sums – <a href="/hashi-unlimited/">Hashi Unlimited</a> or <a href="/sumplete-unlimited/">Sumplete Unlimited</a>.</p>
   </div>
 </div>
 """
@@ -2745,6 +2746,173 @@ def build():
           "url": DOMAIN + "/kakuro-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}])
 
+    # ---------- Hashi unlimited ----------
+    hsfaqs = [
+        ("What is Hashi Unlimited?", "Hashi Unlimited is a free page where you can play as many hashi (bridges) puzzles as you like. Every board is made by our own generator the moment you ask for it, so you never run out and never see the same board twice unless you share its link."),
+        ("How do you play hashi?", "Each circle is an island with a number. Join the islands with straight bridges across or down so that each island has exactly as many bridges as its number. Two islands can share one or two bridges, bridges may not cross each other or pass over an island, and at the end every island must be connected into one group."),
+        ("What does hashi mean?", "Hashi is short for hashiwokakero, Japanese for \"build bridges\". In English the puzzle is often called Bridges or Bridge Puzzle. It is a general puzzle type with simple public rules, like sudoku or nonograms."),
+        ("Does every puzzle have exactly one answer?", "Yes. Before a board is shown, our solver searches every way to lay the bridges and keeps the board only if exactly one of them follows all the rules – including the rule that all islands are joined. You can always solve it by logic."),
+        ("What is the difference between the levels?", "Easy is a 7×7 board with 10 islands, Medium 9×9 with 16, Hard 11×11 with 24 and Expert 13×13 with 34 islands, where long chains of reasoning are needed. The Daily hashi is a 9×9 board that is the same for everyone each day."),
+        ("How do I add and remove bridges?", "Tap an island, then tap a neighbouring island in the same row or column. The first tap adds one bridge, the second makes it a double bridge and the third removes it. On a keyboard, select an island and press an arrow key."),
+        ("What does the Hint button do?", "If you have a wrong bridge, the hint fixes it first. Otherwise it lays one correct bridge and tells you which two islands it joins. Hints are counted in the result you share."),
+        ("Is there a hashi solver?", "Yes. In the <a href=\"/hashi-solver/\">hashi solver</a> you type the islands of any bridges puzzle up to 15×15 and get every bridge drawn, with a check that the answer is unique."),
+        ("Is this connected to Nikoli or a puzzle magazine?", "No. Unlimited Dailies is an independent website and is not affiliated with Nikoli, any newspaper, magazine or puzzle app. Hashi is a general puzzle type; every board, the design and the text on this page are our own."),
+    ]
+    hsgame_schema = {
+        "@context": "https://schema.org", "@type": ["VideoGame", "WebApplication"],
+        "name": "Hashi Unlimited", "url": DOMAIN + "/hashi-unlimited/",
+        "description": "Free unlimited hashi (bridges) puzzles: join the numbered islands with straight bridges. Easy 7×7 to Expert 13×13 and a daily puzzle.",
+        "applicationCategory": "GameApplication", "operatingSystem": "Any (web browser)",
+        "genre": ["Puzzle", "Logic puzzle"], "gamePlatform": "Web browser", "playMode": "SinglePlayer",
+        "isAccessibleForFree": True, "inLanguage": "en",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "publisher": {"@type": "Organization", "name": SITE, "url": DOMAIN}
+    }
+    hsgame = """
+<div id="hgame" data-default="easy">
+  <div class="levels" role="group" aria-label="Choose difficulty">
+    <button type="button" data-level-btn="daily">Daily</button>
+    <button type="button" data-level-btn="easy">Easy</button>
+    <button type="button" data-level-btn="medium">Medium</button>
+    <button type="button" data-level-btn="hard">Hard</button>
+    <button type="button" data-level-btn="expert">Expert</button>
+  </div>
+  <div class="meta"><span data-puzzle-title>Loading…</span><span>⏱ <span data-timer>0:00</span></span></div>
+  <div class="hgrid" aria-label="Hashi board"></div>
+  <p class="game-msg" aria-live="polite"></p>
+  <div class="ctrl">
+    <button type="button" data-action="undo">↶ Undo</button>
+    <button type="button" data-action="restart">Restart</button>
+    <button type="button" data-action="hint">💡 Hint</button>
+    <button type="button" data-action="new">New puzzle →</button>
+  </div>
+  <p class="stats" data-stats></p>
+</div>
+<div class="modal" id="win-modal" hidden role="dialog" aria-modal="true" aria-labelledby="win-title">
+  <div class="card">
+    <h2 id="win-title" style="margin-top:0">✅ Hashi solved!</h2>
+    <p data-win-text></p>
+    <a class="btn primary" data-next href="#" style="text-decoration:none;display:inline-block">Next puzzle</a>
+    <button type="button" class="btn" data-share>Share result</button>
+    <button type="button" class="btn" data-close>Close</button>
+    <p class="more-games">Try another game: <a href="/zip-unlimited/">Zip Unlimited</a> – one line through every square – <a href="/nonogram-unlimited/">Nonogram Unlimited</a> or <a href="/kakuro-unlimited/">Kakuro Unlimited</a>.</p>
+  </div>
+</div>
+"""
+    body = f"""
+<h1>Hashi Unlimited – Play Free Bridges Puzzles Online</h1>
+<p class="lead">Join the numbered islands with bridges. Endless new boards from Easy to Expert, a daily hashi, hints and undo – free, no sign-up.</p>
+{hsgame}
+<div class="ad-slot"></div>
+<h2>How to play hashi</h2>
+<ol>
+<li>Every circle is an <strong>island</strong>. Its number says how many bridges must end at it.</li>
+<li>Bridges run in <strong>straight lines</strong>, across or down, between two islands with nothing in between. Tap one island, then the other.</li>
+<li>Two islands can be joined by <strong>one or two bridges</strong> – never three. Tap the pair again for a double bridge, a third time to remove it.</li>
+<li>Bridges may <strong>not cross</strong> each other.</li>
+<li>When you finish, <strong>all islands must be connected</strong> into one group, so you could walk from any island to any other.</li>
+</ol>
+<p>An island turns green when it has exactly its number of bridges and red when it has too many. Have a bridges puzzle from a book or app that will not come out? Type it into the <a href="/hashi-solver/">hashi solver</a>.</p>
+
+<h2>Why play unlimited hashi?</h2>
+<p>Hashi – also called Bridges or hashiwokakero – needs no maths beyond counting to eight, yet good boards take real thought because every bridge you draw limits the islands around it. Puzzle books run out and many apps give only one board a day. Here every board is generated on the spot and checked by our solver, so you can play as long as you like. Start with Easy to get used to the counting, move to Medium when you finish without hints, and keep Hard and Expert for long sessions where the last few bridges depend on the rule that everything must be joined. Each board has its own number in the address bar, so you can send the same puzzle to a friend and race.</p>
+<ul>
+<li><strong>Four levels</strong>: Easy 7×7 with 10 islands, Medium 9×9 with 16, Hard 11×11 with 24 and Expert 13×13 with 34.</li>
+<li><strong>Exactly one answer</strong> for every board, checked before you see it.</li>
+<li><strong>A daily hashi</strong> of our own, the same for everyone, with a streak and an archive of past dailies.</li>
+<li><strong>Hints, undo and restart</strong>, plus green and red islands so you see your progress at a glance.</li>
+<li><strong>Fast on any phone</strong>: boards are built in the background, so the page never freezes.</li>
+<li><strong>Share your result</strong> without spoilers – just the level, island count and your time.</li>
+</ul>
+
+<h2>Hashi strategy: seven tips</h2>
+<h3>1. Count the neighbours</h3>
+<p>An island can connect to at most four neighbours – one in each direction – and at most two bridges to each. So a 4 with only two neighbours needs a double bridge to both. An 8 always has double bridges in all four directions, and a 6 with three neighbours needs doubles to all three.</p>
+<h3>2. Odd numbers with few neighbours</h3>
+<p>A 3 with two neighbours must have at least one bridge to each of them, because two bridges to one side still leave one to place. A 5 with three neighbours, or a 7 with four, works the same way: draw one bridge to every neighbour straight away.</p>
+<h3>3. Corners and edges</h3>
+<p>Islands at the edge of the board have fewer possible directions. A 4 in a corner and a 6 on an edge are always fully forced. Start every new board by scanning the border.</p>
+<h3>4. Never shut a group away</h3>
+<p>Two 1s next to each other can never be joined to each other: they would form a closed pair cut off from the rest. The same goes for two 2s joined by a double bridge. Use this to rule bridges out – it is often the only way into a Hard board.</p>
+<h3>5. Use blocked lines</h3>
+<p>Once a bridge is drawn, any bridge that would cross it is impossible. That can take a neighbour away from an island on the other side and suddenly force its remaining bridges.</p>
+<h3>6. Finish an island, then look at its neighbours</h3>
+<p>When an island is green, every direction without a bridge is closed. Its neighbours lose an option, and often one of them becomes forced. Work outwards in waves like this.</p>
+<h3>7. Think about the last link</h3>
+<p>Near the end, check which groups are still separate. If only one possible bridge can join two groups, it must be part of the answer – that is the connection rule doing its work.</p>
+
+<h2>Worked example</h2>
+<p>Here is a typical opening from one of our Medium boards. A <strong>4</strong> sits in the top-left corner with one neighbour to the right and one below, so it takes a double bridge each way – two moves for free. On the right edge a <strong>3</strong> has only two neighbours, so it gets at least one bridge to each. Lower down, two <strong>1</strong>s face each other across three empty squares; they cannot join each other, because that pair would be cut off from all other islands, so each 1 must link to some other neighbour. With those bridges drawn, a bridge from the top row now blocks a column, which leaves a <strong>2</strong> in the middle with only one neighbour – a double bridge. Keep going like this and the board falls into place without a single guess.</p>
+
+<h2>Daily hashi archive</h2>
+<p>Past daily puzzles stay playable here. Archive puzzles count towards your stats; only today's puzzle extends your streak.</p>
+{game_archive(datetime.date(2026, 12, 9), "/hashi-unlimited/")}
+
+<h2>Frequently asked questions</h2>
+{faq_html(hsfaqs)}
+<p class="disclaimer">Unlimited Dailies is an independent website. It is not affiliated with, sponsored by or endorsed by Nikoli or any newspaper, magazine or puzzle publisher. Hashi (Bridges) is a general puzzle type; every puzzle on this page is created by our own code.</p>
+"""
+    page("/hashi-unlimited/", "Hashi Unlimited – Play Free Bridges Puzzles Online",
+         "Play hashi unlimited for free: join the numbered islands with bridges. Easy to Expert boards, a daily bridges puzzle, hints and undo, no sign-up.",
+         body, f'<script src="/assets/hashi-core.js?v={V}"></script>\n<script src="/assets/hashi.js?v={V}"></script>', [hsgame_schema, faq_schema(hsfaqs)])
+
+    # ---------- Hashi solver ----------
+    hssofaqs = [
+        ("How do I enter my hashi puzzle?", "Choose the board size, tap a square where your puzzle has an island and press its number on the pad (or type it on a keyboard). Use ⌫ to remove an island. When every island is in place, press Solve."),
+        ("Which puzzles can it solve?", "Any hashi or bridges puzzle with the usual rules – straight bridges across or down, at most two between the same islands, no crossing, all islands connected – on a square board from 5×5 to 15×15."),
+        ("Why does it say the numbers add up to an odd total?", "Every bridge ends at two islands, so it is counted twice. That means the island numbers of a real puzzle always add up to an even total. An odd total almost always means one number was typed wrong."),
+        ("Does it tell me if my puzzle has more than one answer?", "Yes. After it finds an answer it keeps looking for a second one. If it finds one, it says so – usually a sign that an island is missing or a number is wrong."),
+        ("Is my puzzle sent anywhere?", "No. The solver runs entirely in your browser, in the background so the page stays responsive. Nothing you enter is uploaded or stored."),
+    ]
+    body = """
+<h1>Hashi Solver – Answer Any Bridges Puzzle Step by Step</h1>
+<p class="lead">Place your puzzle's islands, press Solve and see every bridge drawn in a second, with a check that the answer is the only one.</p>
+<form id="hssolver" class="card" autocomplete="off">
+  <p><label>Board size: <select name="size"><option value="5">5×5</option><option value="7">7×7</option><option value="8">8×8</option><option value="9" selected>9×9</option><option value="10">10×10</option><option value="11">11×11</option><option value="12">12×12</option><option value="13">13×13</option><option value="15">15×15</option></select></label></p>
+  <div class="hgrid" aria-label="Your hashi board: tap a square, then a number"></div>
+  <div class="kpad" role="group" aria-label="Island number"></div>
+  <button class="btn primary" type="submit">Solve</button>
+  <button class="btn" type="button" data-example>Load example</button>
+  <button class="btn" type="button" data-clear>Clear</button>
+</form>
+<div id="hssolver-out" aria-live="polite"></div>
+<div class="ad-slot"></div>
+
+<h2>Stuck on a bridges puzzle? Three steps to the answer</h2>
+<ol>
+<li><strong>Pick the size.</strong> Count the rows of your puzzle and choose the same board size.</li>
+<li><strong>Place the islands.</strong> Tap each square that holds a circle and press its number. Empty squares stay as dots.</li>
+<li><strong>Press Solve.</strong> All bridges are drawn – double lines for double bridges – and the message says whether this is the only answer.</li>
+</ol>
+<p>Only want a nudge? Copy one or two bridges into your own puzzle and carry on from there.</p>
+
+<h2>How the solver works</h2>
+<p>First the solver finds every pair of islands that can see each other in a straight line with nothing in between – those are the only places a bridge can go. Each place can hold 0, 1 or 2 bridges. The solver then narrows these choices with the island numbers: if an island's other bridges cannot reach its number, a bridge is forced; if they already fill it, the rest must be empty. A drawn bridge closes every line it would cross. After each step it checks that all islands can still be joined into one group and drops any branch where they cannot. Only when no rule helps does it try a choice and follow it. Most puzzles are finished in a few milliseconds, and it then keeps searching for a second answer so it can tell you whether yours is unique.</p>
+
+<h2>Worked example</h2>
+<p>Press <em>Load example</em> to fill a 7×7 board from our Easy level. Look first at the islands on the edge: a number that equals twice its neighbour count, such as a 4 with two neighbours, is solved at once with double bridges. Islands with odd numbers and few neighbours get one bridge to each side. Then the connection rule removes bridges that would close off a pair of islands. Press Solve to compare your own reasoning with the finished board and the message that it has exactly one answer.</p>
+
+<h2>Common mistakes when entering a puzzle</h2>
+<ul>
+<li><strong>Wrong board size.</strong> If your puzzle is 10×10 and you enter it on 9×9, islands shift and the lines between them change.</li>
+<li><strong>A missing island.</strong> One forgotten circle changes which islands can see each other. The odd-total check catches many of these.</li>
+<li><strong>Island in the wrong square.</strong> Two islands one square apart in different rows cannot be joined – check that rows and columns line up with your puzzle.</li>
+</ul>
+
+<h2>Practise without the solver</h2>
+<p>The best way to need a solver less is to play. <a href="/hashi-unlimited/">Hashi Unlimited</a> has endless boards with exactly one answer each, from Easy 7×7 to Expert 13×13, plus a daily puzzle. If you like path puzzles, the <a href="/zip-solver/">Zip solver</a> works on one-line puzzles too.</p>
+
+<h2>FAQ</h2>
+""" + faq_html(hssofaqs) + """
+<p class="disclaimer">Unofficial tool. Not affiliated with Nikoli or any newspaper, magazine or puzzle app. Hashi (Bridges) is a general puzzle type. The solver runs entirely in your browser; your puzzle is not sent anywhere.</p>
+"""
+    page("/hashi-solver/", "Hashi Solver – Free Bridges Puzzle Answers",
+         "Free hashi solver: place the islands of any bridges puzzle up to 15×15, press Solve and see every bridge drawn, with a check that the answer is unique.",
+         body, f'<script src="/assets/hashi-core.js?v={V}"></script>\n<script src="/assets/hashi-solver.js?v={V}"></script>',
+         [faq_schema(hssofaqs), {"@context": "https://schema.org", "@type": "WebApplication", "name": "Hashi Solver",
+          "url": DOMAIN + "/hashi-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}])
+
     # ---------- Home ----------
     launch = datetime.date(2026, 11, 21)
     today_n = (datetime.date.today() - launch).days + 1
@@ -2788,8 +2956,10 @@ def build():
   <a class="card" href="/nonogram-solver/"><strong>Nonogram Solver</strong><small>Type your clues and see the picture at once or one row at a time.</small></a>
   <a class="card" href="/killer-sudoku-unlimited/"><strong>Killer Sudoku Unlimited</strong><small>Sudoku with cage sums and no starting numbers. Easy 6×6 to Expert 9×9 & a daily.</small></a>
   <a class="card" href="/killer-sudoku-solver/"><strong>Killer Sudoku Solver</strong><small>Draw your cages and totals to see the finished grid.</small></a>
-  <a class="card" href="/kakuro-unlimited/"><strong>Kakuro Unlimited <span class="tag">New</span></strong><small>The number crossword: every run adds up to its clue. Easy to Expert & a daily.</small></a>
+  <a class="card" href="/kakuro-unlimited/"><strong>Kakuro Unlimited</strong><small>The number crossword: every run adds up to its clue. Easy to Expert & a daily.</small></a>
   <a class="card" href="/kakuro-solver/"><strong>Kakuro Solver</strong><small>Draw your grid and clues to see the finished kakuro.</small></a>
+  <a class="card" href="/hashi-unlimited/"><strong>Hashi Unlimited <span class="tag">New</span></strong><small>Bridges puzzle: join the numbered islands with straight bridges. Easy to Expert & a daily.</small></a>
+  <a class="card" href="/hashi-solver/"><strong>Hashi Solver</strong><small>Place your islands and see every bridge drawn.</small></a>
   <a class="card" href="/calcudoku-unlimited/"><strong>Calcudoku Unlimited</strong><small>KenKen-style maths grid: no repeats, every cage hits its target. 4×4 to 7×7 & a daily.</small></a>
   <a class="card" href="/calcudoku-solver/"><strong>Calcudoku Solver</strong><small>Draw your cages and targets to see the finished grid.</small></a>
   <a class="card" href="/how-to-play-sumbreak/"><strong>How to Play Sumbreak</strong><small>Rules, dead spots and strategy tips.</small></a>
@@ -2804,7 +2974,7 @@ def build():
 <li><strong>Always solvable</strong> puzzles, with hints and undo.</li>
 <li><strong>Fast and private</strong> – everything runs in your browser.</li>
 </ul>
-<p>Right now you can play <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, the newest daily number-merge puzzle, <a href="/queens-unlimited/">Queens Unlimited</a>, the colour-region logic puzzle with one queen per row, column and region, <a href="/tango-unlimited/">Tango Unlimited</a>, the sun-and-moon balance grid, <a href="/zip-unlimited/">Zip Unlimited</a>, the one-line path puzzle, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, the 6×6 number grid, <a href="/patches-unlimited/">Patches Unlimited</a>, the rectangle-splitting puzzle, <a href="/pips-unlimited/">Pips Unlimited</a>, the domino logic puzzle, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, the equation-guessing maths game, <a href="/mathler-unlimited/">Mathler Unlimited</a>, the target-number maths puzzle, <a href="/digits-unlimited/">Digits Unlimited</a>, the reach-the-target numbers game, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, the cross-out-to-match-the-totals grid, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic fill-the-squares picture logic puzzle, <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, the KenKen-style maths grid, <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a>, sudoku with cage sums, and <a href="/kakuro-unlimited/">Kakuro Unlimited</a>, the number crossword – each with its own solver. More puzzle styles are on the way.</p>
+<p>Right now you can play <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, the newest daily number-merge puzzle, <a href="/queens-unlimited/">Queens Unlimited</a>, the colour-region logic puzzle with one queen per row, column and region, <a href="/tango-unlimited/">Tango Unlimited</a>, the sun-and-moon balance grid, <a href="/zip-unlimited/">Zip Unlimited</a>, the one-line path puzzle, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, the 6×6 number grid, <a href="/patches-unlimited/">Patches Unlimited</a>, the rectangle-splitting puzzle, <a href="/pips-unlimited/">Pips Unlimited</a>, the domino logic puzzle, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, the equation-guessing maths game, <a href="/mathler-unlimited/">Mathler Unlimited</a>, the target-number maths puzzle, <a href="/digits-unlimited/">Digits Unlimited</a>, the reach-the-target numbers game, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, the cross-out-to-match-the-totals grid, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic fill-the-squares picture logic puzzle, <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, the KenKen-style maths grid, <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a>, sudoku with cage sums, <a href="/kakuro-unlimited/">Kakuro Unlimited</a>, the number crossword, and <a href="/hashi-unlimited/">Hashi Unlimited</a>, the bridges puzzle – each with its own solver. More puzzle styles are on the way.</p>
 <h2 id="archive">Daily puzzle archive</h2>
 <p>Missed a day? Every daily puzzle we have published stays here. Pick a number to replay it – the ones you have solved on this device are ticked. Only today's puzzle counts towards your streak.</p>
 <ul class="archive" data-archive>{archive_html}</ul>
@@ -2823,7 +2993,7 @@ def build():
     # ---------- About / Contact / Privacy / Terms ----------
     page("/about/", "About Unlimited Dailies", "About Unlimited Dailies: free unlimited practice versions of popular daily puzzle games.", f"""
 <h1>About Unlimited Dailies</h1>
-<p>Unlimited Dailies is a small independent website that makes free, unlimited practice versions of popular daily puzzle styles. Our games are <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, a number-merge logic puzzle with a <a href="/sumbreak-solver/">solver</a> and a <a href="/how-to-play-sumbreak/">strategy guide</a>, <a href="/queens-unlimited/">Queens Unlimited</a>, a colour-region queen-placement puzzle with its own <a href="/queens-solver/">Queens solver</a>, <a href="/tango-unlimited/">Tango Unlimited</a>, a sun-and-moon binary grid with a <a href="/tango-solver/">Tango solver</a>, <a href="/zip-unlimited/">Zip Unlimited</a>, a numbered path puzzle with a <a href="/zip-solver/">Zip solver</a>, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, a 6×6 sudoku with a <a href="/mini-sudoku-solver/">Mini Sudoku solver</a>, <a href="/patches-unlimited/">Patches Unlimited</a>, a rectangle-splitting puzzle with a <a href="/patches-solver/">Patches solver</a>, <a href="/pips-unlimited/">Pips Unlimited</a>, a domino logic puzzle with a <a href="/pips-solver/">Pips solver</a>, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, an equation-guessing maths game with a <a href="/nerdle-solver/">Nerdle solver</a>, <a href="/mathler-unlimited/">Mathler Unlimited</a>, a target-number maths puzzle with a <a href="/mathler-solver/">Mathler solver</a>, <a href="/digits-unlimited/">Digits Unlimited</a>, a reach-the-target numbers game with a <a href="/digits-solver/">Digits solver</a>, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, a sum-grid puzzle with a <a href="/sumplete-solver/">Sumplete solver</a>, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic picture logic puzzle with a <a href="/nonogram-solver/">nonogram solver</a>, <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, a KenKen-style maths grid with a <a href="/calcudoku-solver/">calcudoku solver</a>, <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a>, sudoku with cage sums, with a <a href="/killer-sudoku-solver/">killer sudoku solver</a>, and <a href="/kakuro-unlimited/">Kakuro Unlimited</a>, the number crossword, with a <a href="/kakuro-solver/">kakuro solver</a>.</p>
+<p>Unlimited Dailies is a small independent website that makes free, unlimited practice versions of popular daily puzzle styles. Our games are <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, a number-merge logic puzzle with a <a href="/sumbreak-solver/">solver</a> and a <a href="/how-to-play-sumbreak/">strategy guide</a>, <a href="/queens-unlimited/">Queens Unlimited</a>, a colour-region queen-placement puzzle with its own <a href="/queens-solver/">Queens solver</a>, <a href="/tango-unlimited/">Tango Unlimited</a>, a sun-and-moon binary grid with a <a href="/tango-solver/">Tango solver</a>, <a href="/zip-unlimited/">Zip Unlimited</a>, a numbered path puzzle with a <a href="/zip-solver/">Zip solver</a>, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, a 6×6 sudoku with a <a href="/mini-sudoku-solver/">Mini Sudoku solver</a>, <a href="/patches-unlimited/">Patches Unlimited</a>, a rectangle-splitting puzzle with a <a href="/patches-solver/">Patches solver</a>, <a href="/pips-unlimited/">Pips Unlimited</a>, a domino logic puzzle with a <a href="/pips-solver/">Pips solver</a>, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, an equation-guessing maths game with a <a href="/nerdle-solver/">Nerdle solver</a>, <a href="/mathler-unlimited/">Mathler Unlimited</a>, a target-number maths puzzle with a <a href="/mathler-solver/">Mathler solver</a>, <a href="/digits-unlimited/">Digits Unlimited</a>, a reach-the-target numbers game with a <a href="/digits-solver/">Digits solver</a>, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, a sum-grid puzzle with a <a href="/sumplete-solver/">Sumplete solver</a>, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic picture logic puzzle with a <a href="/nonogram-solver/">nonogram solver</a>, <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, a KenKen-style maths grid with a <a href="/calcudoku-solver/">calcudoku solver</a>, <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a>, sudoku with cage sums, with a <a href="/killer-sudoku-solver/">killer sudoku solver</a>, <a href="/kakuro-unlimited/">Kakuro Unlimited</a>, the number crossword, with a <a href="/kakuro-solver/">kakuro solver</a>, and <a href="/hashi-unlimited/">Hashi Unlimited</a>, the bridges puzzle, with a <a href="/hashi-solver/">hashi solver</a>.</p>
 <p>All puzzles are created by our own generator, and every board is checked to be solvable. The site is free to use and is supported by advertising.</p>
 <p>We are not affiliated with LinkedIn, Microsoft, The New York Times or any other game publisher. Game names are used only to describe the style of puzzle.</p>
 <p>Questions or ideas for the next game? <a href="/contact/">Contact us</a>.</p>
@@ -2877,6 +3047,7 @@ def build():
             ("/calcudoku-unlimited/", "1.0"), ("/calcudoku-solver/", "0.9"),
             ("/killer-sudoku-unlimited/", "1.0"), ("/killer-sudoku-solver/", "0.9"),
             ("/kakuro-unlimited/", "1.0"), ("/kakuro-solver/", "0.9"),
+            ("/hashi-unlimited/", "1.0"), ("/hashi-solver/", "0.9"),
             ("/about/", "0.3"), ("/contact/", "0.3"), ("/privacy-policy/", "0.2"), ("/terms/", "0.2")]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{DOMAIN}{u}</loc><lastmod>{TODAY}</lastmod><priority>{p}</priority></url>\n" for u, p in urls)
