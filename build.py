@@ -7,10 +7,10 @@ SITE = "Unlimited Dailies"
 EMAIL = "contact@unlimiteddailies.com"
 TODAY = datetime.date.today().isoformat()
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
-V = "20"  # bump to bust asset cache
+V = "21"  # bump to bust asset cache
 INDEXNOW_KEY = "3753766b9ea89f1d1682ceed22f858eb"  # IndexNow key file served at /<key>.txt
 
-NAV = [("/sumbreak-unlimited/", "Sumbreak"), ("/queens-unlimited/", "Queens"), ("/tango-unlimited/", "Tango"), ("/zip-unlimited/", "Zip"), ("/mini-sudoku-unlimited/", "Mini Sudoku"), ("/patches-unlimited/", "Patches"), ("/pips-unlimited/", "Pips"), ("/nerdle-unlimited/", "Nerdle"), ("/mathler-unlimited/", "Mathler"), ("/digits-unlimited/", "Digits"), ("/sumplete-unlimited/", "Sumplete"), ("/nonogram-unlimited/", "Nonogram"), ("/calcudoku-unlimited/", "Calcudoku"), ("/killer-sudoku-unlimited/", "Killer Sudoku"), ("/kakuro-unlimited/", "Kakuro"), ("/hashi-unlimited/", "Hashi")]
+NAV = [("/sumbreak-unlimited/", "Sumbreak"), ("/queens-unlimited/", "Queens"), ("/tango-unlimited/", "Tango"), ("/zip-unlimited/", "Zip"), ("/mini-sudoku-unlimited/", "Mini Sudoku"), ("/patches-unlimited/", "Patches"), ("/pips-unlimited/", "Pips"), ("/nerdle-unlimited/", "Nerdle"), ("/mathler-unlimited/", "Mathler"), ("/digits-unlimited/", "Digits"), ("/sumplete-unlimited/", "Sumplete"), ("/nonogram-unlimited/", "Nonogram"), ("/calcudoku-unlimited/", "Calcudoku"), ("/killer-sudoku-unlimited/", "Killer Sudoku"), ("/kakuro-unlimited/", "Kakuro"), ("/hashi-unlimited/", "Hashi"), ("/futoshiki-unlimited/", "Futoshiki")]
 
 def head(title, desc, path, extra_schema=None, noindex=False):
     url = DOMAIN + path
@@ -62,7 +62,7 @@ def head(title, desc, path, extra_schema=None, noindex=False):
 
 FOOT = f"""</div></main>
 <footer class="site"><div class="wrap">
-<p><a href="/">Home</a><a href="/sumbreak-unlimited/">Sumbreak Unlimited</a><a href="/sumbreak-solver/">Sumbreak Solver</a><a href="/how-to-play-sumbreak/">How to Play Sumbreak</a><a href="/queens-unlimited/">Queens Unlimited</a><a href="/queens-solver/">Queens Solver</a><a href="/tango-unlimited/">Tango Unlimited</a><a href="/tango-solver/">Tango Solver</a><a href="/zip-unlimited/">Zip Unlimited</a><a href="/zip-solver/">Zip Solver</a><a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a><a href="/mini-sudoku-solver/">Mini Sudoku Solver</a><a href="/patches-unlimited/">Patches Unlimited</a><a href="/patches-solver/">Patches Solver</a><a href="/pips-unlimited/">Pips Unlimited</a><a href="/pips-solver/">Pips Solver</a><a href="/nerdle-unlimited/">Nerdle Unlimited</a><a href="/nerdle-solver/">Nerdle Solver</a><a href="/mathler-unlimited/">Mathler Unlimited</a><a href="/mathler-solver/">Mathler Solver</a><a href="/digits-unlimited/">Digits Unlimited</a><a href="/digits-solver/">Digits Solver</a><a href="/sumplete-unlimited/">Sumplete Unlimited</a><a href="/sumplete-solver/">Sumplete Solver</a><a href="/nonogram-unlimited/">Nonogram Unlimited</a><a href="/nonogram-solver/">Nonogram Solver</a><a href="/calcudoku-unlimited/">Calcudoku Unlimited</a><a href="/calcudoku-solver/">Calcudoku Solver</a><a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a><a href="/killer-sudoku-solver/">Killer Sudoku Solver</a><a href="/kakuro-unlimited/">Kakuro Unlimited</a><a href="/kakuro-solver/">Kakuro Solver</a><a href="/hashi-unlimited/">Hashi Unlimited</a><a href="/hashi-solver/">Hashi Solver</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></p>
+<p><a href="/">Home</a><a href="/sumbreak-unlimited/">Sumbreak Unlimited</a><a href="/sumbreak-solver/">Sumbreak Solver</a><a href="/how-to-play-sumbreak/">How to Play Sumbreak</a><a href="/queens-unlimited/">Queens Unlimited</a><a href="/queens-solver/">Queens Solver</a><a href="/tango-unlimited/">Tango Unlimited</a><a href="/tango-solver/">Tango Solver</a><a href="/zip-unlimited/">Zip Unlimited</a><a href="/zip-solver/">Zip Solver</a><a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a><a href="/mini-sudoku-solver/">Mini Sudoku Solver</a><a href="/patches-unlimited/">Patches Unlimited</a><a href="/patches-solver/">Patches Solver</a><a href="/pips-unlimited/">Pips Unlimited</a><a href="/pips-solver/">Pips Solver</a><a href="/nerdle-unlimited/">Nerdle Unlimited</a><a href="/nerdle-solver/">Nerdle Solver</a><a href="/mathler-unlimited/">Mathler Unlimited</a><a href="/mathler-solver/">Mathler Solver</a><a href="/digits-unlimited/">Digits Unlimited</a><a href="/digits-solver/">Digits Solver</a><a href="/sumplete-unlimited/">Sumplete Unlimited</a><a href="/sumplete-solver/">Sumplete Solver</a><a href="/nonogram-unlimited/">Nonogram Unlimited</a><a href="/nonogram-solver/">Nonogram Solver</a><a href="/calcudoku-unlimited/">Calcudoku Unlimited</a><a href="/calcudoku-solver/">Calcudoku Solver</a><a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a><a href="/killer-sudoku-solver/">Killer Sudoku Solver</a><a href="/kakuro-unlimited/">Kakuro Unlimited</a><a href="/kakuro-solver/">Kakuro Solver</a><a href="/hashi-unlimited/">Hashi Unlimited</a><a href="/hashi-solver/">Hashi Solver</a><a href="/futoshiki-unlimited/">Futoshiki Unlimited</a><a href="/futoshiki-solver/">Futoshiki Solver</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></p>
 <p>© {datetime.date.today().year} {SITE}. Free, unofficial practice puzzles. Not affiliated with, endorsed by or connected to LinkedIn Corporation, Microsoft, The New York Times Company or the makers of Nerdle or Mathler. "Sumbreak", "Queens", "Tango", "Zip", "Mini Sudoku", "Patches", "Pips", "Nerdle", "Mathler" and "Digits" are used only to describe puzzle styles.</p>
 </div></footer>
 """
@@ -1934,6 +1934,7 @@ def build():
         ("What is the difference between the levels?", "Easy is a 4×4 grid, Medium 5×5 and Hard 6×6, all with numbers from 1 to 9. Expert is a 7×7 grid with numbers up to 19, so the sums are bigger and there are many more combinations to consider. The Daily puzzle is a 5×5 grid that is the same for everyone each day."),
         ("What does circling a number do?", "Circling is just a note for yourself: it marks a number you have proved must stay. It does not change the sums, because a number that is not crossed out always counts. Circles help you keep track on bigger grids."),
         ("What does the Hint button do?", "It fixes the first number that you marked the wrong way. If nothing is wrong, it crosses out or circles the next number for you and tells you which one it was. Hints are counted in the result you share."),
+        ("Is there a daily Sumplete puzzle?", "Yes. Press Daily above the grid to get the Sumplete daily puzzle: one 5×5 grid that is the same for every player on the same date, with a new one every day. Solving it on consecutive days builds your streak. When you want more, the other levels give you a fresh grid every time, so you never run out of Sumplete puzzles."),
         ("Is there a Sumplete solver?", "Yes. In the <a href=\"/sumplete-solver/\">Sumplete solver</a> you type the numbers and totals of any grid from 2×2 to 8×8, and it shows which numbers to cross out."),
         ("Is this the official Sumplete game?", "No. Unlimited Dailies is an independent website and is not connected to the makers of Sumplete. We only use the general rule of crossing out numbers to match row and column totals; the puzzles, design and text here are our own."),
         ("Can I play on my phone?", "Yes. The game works in any modern browser on a phone, tablet or computer with no app, account or download. Your stats and daily streak are kept only on your own device."),
@@ -2394,7 +2395,7 @@ def build():
 <p>Press <em>Load example</em> to fill a 4×4 puzzle. The two single squares give 2 in row 1, column 4 and 4 in row 4, column 1. The <strong>3÷</strong> cage in row 1, columns 1–2, must be 1 and 3. The <strong>2÷</strong> cage in column 1, rows 2–3, can be 1 and 2 or 2 and 4 – but column 1 already has a 4 in row 4, so it is 1 and 2, and that forces row 1, column 1 to be 3 and row 1, column 2 to be 1. Row 1 then needs a 4 in column 3, so the <strong>32×</strong> cage (row 1, column 3 and row 2, columns 3–4) is 4 × 2 × 4 with the second 4 in row 2, column 4. The <strong>12×</strong> cage in column 2 is 3 and 4, and the <strong>1−</strong> and <strong>9×</strong> cages fill in the rest. The solver reaches the same grid and confirms it is the only answer.</p>
 
 <h2>Practise without the solver</h2>
-<p>The quickest way to need the solver less is to play lots of small grids and learn which cages are forced. You can play endless puzzles with exactly one answer each in <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>. If you prefer a grid without arithmetic, try the <a href="/mini-sudoku-solver/">Mini Sudoku solver</a>; for sudoku with cage sums, there is a <a href="/killer-sudoku-solver/">killer sudoku solver</a>.</p>
+<p>The quickest way to need the solver less is to play lots of small grids and learn which cages are forced. You can play endless puzzles with exactly one answer each in <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>. If you prefer a grid without arithmetic, try the <a href="/mini-sudoku-solver/">Mini Sudoku solver</a> or the <a href="/futoshiki-solver/">futoshiki solver</a> for greater-than and less-than puzzles; for sudoku with cage sums, there is a <a href="/killer-sudoku-solver/">killer sudoku solver</a>.</p>
 
 <h2>FAQ</h2>
 """ + faq_html(kksfaqs) + """
@@ -2913,6 +2914,172 @@ def build():
           "url": DOMAIN + "/hashi-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}])
 
+    # ---------- Futoshiki unlimited ----------
+    ftfaqs = [
+        ("What is Futoshiki Unlimited?", "Futoshiki Unlimited is a free page where you can play as many futoshiki puzzles as you like. Each grid is built by our own generator when you ask for it and checked by our solver, so you never run out of puzzles and every one can be solved by logic."),
+        ("How do you play futoshiki?", "Fill every square with a number from 1 to the size of the grid – 1 to 5 on a 5×5 board – so that no number repeats in any row or column. Between some squares there is a sign: the number on the open side of &lt; or &gt; must be bigger than the number at the point. Vertical signs (∧ and ∨) work the same way between a square and the one below it."),
+        ("What does futoshiki mean?", "Futoshiki is Japanese for \"not equal\" or \"inequality\". The puzzle is also known as an inequality puzzle or \"more or less\". It is a general puzzle type with simple public rules, like sudoku."),
+        ("Does every puzzle have exactly one answer?", "Yes. Before a grid is shown, our solver searches all possible fillings and keeps the grid only if exactly one of them matches every sign and given number. That means you never need to guess."),
+        ("What is the difference between the levels?", "Easy is a 4×4 grid, Medium 5×5, Hard 6×6 and Expert 7×7. Easier levels get a few extra signs; Expert has only the signs needed for a single answer, so you have to chain long runs of reasoning. The Daily futoshiki is a 5×5 grid that is the same for everyone each day."),
+        ("Why are there almost no starting numbers?", "In futoshiki the signs do most of the work. Our generator removes every clue it can while keeping one answer, and it removes the starting numbers first, so most grids begin with only signs – a chain like 4 &gt; ? &gt; ? &gt; ? on a 4×4 grid is enough to fill a whole row."),
+        ("What does the Hint button do?", "If a number you entered is wrong, the hint fixes it first. Otherwise it fills the next empty square with the right number and tells you where. Hints are counted in the result you share."),
+        ("Is there a futoshiki solver?", "Yes. In the <a href=\"/futoshiki-solver/\">futoshiki solver</a> you type the numbers and signs of any puzzle from 3×3 to 9×9 and get the finished grid, with a check that the answer is unique."),
+        ("Is this connected to a newspaper or puzzle app?", "No. Unlimited Dailies is an independent website and is not affiliated with any newspaper, magazine or puzzle app that publishes futoshiki. Every grid, the design and the text on this page are our own."),
+    ]
+    ftgame_schema = {
+        "@context": "https://schema.org", "@type": ["VideoGame", "WebApplication"],
+        "name": "Futoshiki Unlimited", "url": DOMAIN + "/futoshiki-unlimited/",
+        "description": "Free unlimited futoshiki puzzles: fill the grid so no number repeats and every greater-than and less-than sign is true. 4×4 to 7×7 and a daily puzzle.",
+        "applicationCategory": "GameApplication", "operatingSystem": "Any (web browser)",
+        "genre": ["Puzzle", "Logic puzzle", "Number puzzle"], "gamePlatform": "Web browser", "playMode": "SinglePlayer",
+        "isAccessibleForFree": True, "inLanguage": "en",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "publisher": {"@type": "Organization", "name": SITE, "url": DOMAIN}
+    }
+    ftgame = """
+<div id="fgame" data-default="easy">
+  <div class="levels" role="group" aria-label="Choose difficulty">
+    <button type="button" data-level-btn="daily">Daily</button>
+    <button type="button" data-level-btn="easy">Easy</button>
+    <button type="button" data-level-btn="medium">Medium</button>
+    <button type="button" data-level-btn="hard">Hard</button>
+    <button type="button" data-level-btn="expert">Expert</button>
+  </div>
+  <div class="meta"><span data-puzzle-title>Loading…</span><span>⏱ <span data-timer>0:00</span></span></div>
+  <div class="fgrid" aria-label="Futoshiki grid with inequality signs"></div>
+  <div class="kpad" role="group" aria-label="Number pad"></div>
+  <p class="game-msg" aria-live="polite"></p>
+  <div class="ctrl">
+    <button type="button" data-action="undo">↶ Undo</button>
+    <button type="button" data-action="restart">Restart</button>
+    <button type="button" data-action="hint">💡 Hint</button>
+    <button type="button" data-action="new">New puzzle →</button>
+  </div>
+  <p class="stats" data-stats></p>
+</div>
+<div class="modal" id="win-modal" hidden role="dialog" aria-modal="true" aria-labelledby="win-title">
+  <div class="card">
+    <h2 id="win-title" style="margin-top:0">✅ Futoshiki solved!</h2>
+    <p data-win-text></p>
+    <a class="btn primary" data-next href="#" style="text-decoration:none;display:inline-block">Next puzzle</a>
+    <button type="button" class="btn" data-share>Share result</button>
+    <button type="button" class="btn" data-close>Close</button>
+    <p class="more-games">Try another game: <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a> – the KenKen-style maths grid – <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a> or <a href="/kakuro-unlimited/">Kakuro Unlimited</a>.</p>
+  </div>
+</div>
+"""
+    body = f"""
+<h1>Futoshiki Unlimited – Free Futoshiki Puzzles Online</h1>
+<p class="lead">Fill the grid so no number repeats and every &lt; and &gt; sign is true. Endless new puzzles from 4×4 to 7×7, a daily futoshiki, hints and undo – free, no sign-up.</p>
+{ftgame}
+<div class="ad-slot"></div>
+<h2>How to play futoshiki</h2>
+<ol>
+<li><strong>Use each number once per line.</strong> On a 5×5 grid every row and every column holds 1, 2, 3, 4 and 5 exactly once.</li>
+<li><strong>Obey the signs.</strong> A sign between two squares says which number is bigger: in 4 &gt; 2 the open side faces the bigger number. Signs between rows (∧ and ∨) point at the smaller number in the same way.</li>
+<li><strong>Grey squares are given.</strong> Some grids start with a number or two; they cannot be changed.</li>
+<li><strong>Tap a square, then a number</strong> on the pad, or use the arrow keys and digits on a keyboard. Repeats and broken signs turn red at once.</li>
+</ol>
+<p>Have a futoshiki from a newspaper or puzzle book that will not come out? Type it into the <a href="/futoshiki-solver/">futoshiki solver</a>.</p>
+
+<h2>Why play unlimited futoshiki?</h2>
+<p>Futoshiki looks like a small sudoku, but it plays very differently: instead of boxes you have signs, and a single chain of signs can decide a whole row. It needs no arithmetic at all – only comparing numbers – so it suits players of every age and is a favourite warm-up for logic fans. Newspapers usually print one grid a day, and many apps lock more behind a subscription. Here every grid is generated on the spot and checked by our solver, so you can play as many as you like. Start on Easy 4×4 grids to learn how chains of signs work, move to Medium 5×5 when you finish without hints, and keep Hard 6×6 and Expert 7×7 for longer sessions. Every grid has its own number in the address bar, so you can send the same puzzle to a friend and race.</p>
+<ul>
+<li><strong>Four levels</strong>: Easy 4×4, Medium 5×5, Hard 6×6 and Expert 7×7, plus a daily 5×5.</li>
+<li><strong>Exactly one answer</strong> for every grid, checked before you see it.</li>
+<li><strong>A daily futoshiki</strong> of our own, the same for everyone, with a streak and an archive of past dailies.</li>
+<li><strong>Live mistake check</strong>, undo, restart and a hint that fixes your first wrong square.</li>
+<li><strong>Fast on any phone</strong>: grids are built in the background, so the page never freezes.</li>
+<li><strong>Share your result</strong> with your time and grid size – no spoilers.</li>
+</ul>
+
+<h2>Futoshiki strategy: six tips</h2>
+<h3>1. Ends of a chain</h3>
+<p>The smallest number can never sit on the open side of a sign, and the biggest number can never sit at the point. So on a 5×5 grid a square that is bigger than its neighbour cannot be 1, and a square that is smaller cannot be 5. Mark these at the start.</p>
+<h3>2. Count the length of a chain</h3>
+<p>A chain a &gt; b &gt; c of three squares means a is at least 3 and c is at most 3 on any grid. A chain of four on a 4×4 grid fixes the whole row as 4, 3, 2, 1. The longer the chain, the fewer numbers fit at its ends.</p>
+<h3>3. Follow chains around corners</h3>
+<p>Chains do not have to be straight. If a square is bigger than the square to its left and also bigger than the one below it, it has two smaller neighbours – on a 4×4 grid that alone rules out 1 and often 2.</p>
+<h3>4. Look for the only place</h3>
+<p>Pick a number, say 5 on a 5×5 grid, and look along one row: every square at the point of a sign is ruled out. If only one square is left for the 5, it goes there. This "only place" check, done row by row and column by column, cracks most Medium grids.</p>
+<h3>5. Pairs and triples</h3>
+<p>When two squares in a row can only hold the same two numbers, those numbers are used up for the rest of that row. The same works with three squares and three numbers on larger grids.</p>
+<h3>6. Push information along the signs</h3>
+<p>Each time you place a number, look at its signs again. A 2 with a &lt; sign next to it means the neighbour is 3 or more; that may be the last step needed to place a number in the next row.</p>
+
+<h2>Worked example</h2>
+<p>Easy puzzle #1 is a 4×4 grid with a single given number: a 2 in the bottom-right corner. Row 3 has the chain <strong>a &gt; b &gt; c</strong> across its first three squares, so its first square is at least 3. Above it, the sign in column 1 says row 2 is bigger than row 3 – and the only number bigger than 3 is 4, so row 2, column 1 is 4 and row 3, column 1 is 3. Row 3 then reads 3 &gt; 2 &gt; 1, with 4 in the last square. In column 1 only 1 and 2 are left; row 4 already has its 2, so row 4, column 1 is 1 and row 1, column 1 is 2. Row 4 needs 3 and 4 in the middle with a &lt; sign between them: 3 then 4. Column 2 now has only 1 and 4 left for rows 1 and 2, and the ∨ sign says row 1 is bigger, so row 1 gets the 4. The last few squares follow from the rows – and at no point did we need to guess.</p>
+
+<h2>Daily futoshiki archive</h2>
+<p>Past daily puzzles stay playable here. Archive puzzles count towards your stats; only today's puzzle extends your streak.</p>
+{game_archive(datetime.date(2026, 12, 10), "/futoshiki-unlimited/")}
+
+<h2>Frequently asked questions</h2>
+{faq_html(ftfaqs)}
+<p class="disclaimer">Unlimited Dailies is an independent website. It is not affiliated with, sponsored by or endorsed by any newspaper, magazine or puzzle publisher. Futoshiki is a general puzzle type; every puzzle on this page is created by our own code.</p>
+"""
+    page("/futoshiki-unlimited/", "Futoshiki Unlimited – Free Futoshiki Puzzles Online",
+         "Play futoshiki unlimited for free: fill the grid so no number repeats and every greater-than sign is true. 4×4 to 7×7, a daily puzzle, hints, no sign-up.",
+         body, f'<script src="/assets/futoshiki-core.js?v={V}"></script>\n<script src="/assets/futoshiki.js?v={V}"></script>', [ftgame_schema, faq_schema(ftfaqs)])
+
+    # ---------- Futoshiki solver ----------
+    ftsofaqs = [
+        ("How do I enter my futoshiki puzzle?", "Choose the grid size. Tap a square and press its number on the pad (or type it) for every given number. Then tap the small dots between squares to set the signs: one tap gives &lt; (or ∧), a second tap &gt; (or ∨), a third tap removes the sign. Press Solve when everything matches your puzzle."),
+        ("Which puzzles can it solve?", "Any futoshiki or inequality puzzle with the usual rules – numbers 1 to n once in every row and column, plus greater-than and less-than signs between neighbouring squares – from 3×3 to 9×9, with or without starting numbers."),
+        ("Which way round do the signs go?", "The open side faces the bigger number and the point faces the smaller one, just like in maths: 4 &gt; 2. Between two rows, ∧ means the upper square is smaller and ∨ means the upper square is bigger."),
+        ("What if it says there is no answer?", "Then no grid fits the numbers and signs you entered. Usually one sign points the wrong way or a number sits in the wrong square. Compare your grid with the puzzle line by line."),
+        ("What if my puzzle has more than one answer?", "Published futoshiki have exactly one answer. If your entry allows several, the solver shows one of them and tells you, which usually means a sign or number is missing."),
+        ("Is my puzzle sent anywhere?", "No. The solver runs entirely in your browser, in the background so the page stays responsive. Nothing you enter is uploaded or stored."),
+    ]
+    body = """
+<h1>Futoshiki Solver – Answer Any Inequality Puzzle</h1>
+<p class="lead">Type your puzzle's numbers and signs, press Solve and get the finished grid in a moment – with a check that the answer is the only one.</p>
+<form id="fsolver" class="card" autocomplete="off">
+  <p><label>Grid size: <select name="size"><option value="3">3×3</option><option value="4">4×4</option><option value="5" selected>5×5</option><option value="6">6×6</option><option value="7">7×7</option><option value="8">8×8</option><option value="9">9×9</option></select></label></p>
+  <div class="fgrid" aria-label="Your futoshiki: tap a square for a number, tap a dot for a sign"></div>
+  <div class="kpad" role="group" aria-label="Number pad"></div>
+  <button class="btn primary" type="submit">Solve</button>
+  <button class="btn" type="button" data-example>Load example</button>
+  <button class="btn" type="button" data-clear>Clear</button>
+</form>
+<div id="fsolver-out" aria-live="polite"></div>
+<div class="ad-slot"></div>
+
+<h2>Stuck on today's futoshiki? Three steps to the answer</h2>
+<ol>
+<li><strong>Pick the size</strong> of your grid.</li>
+<li><strong>Copy the clues.</strong> Tap each square that has a number and press it on the pad. Tap the dots between squares to add the signs exactly as printed.</li>
+<li><strong>Press Solve.</strong> The missing numbers appear in blue, and the message says whether this is the only answer.</li>
+</ol>
+<p>Only want a nudge? Copy one number into your own grid and carry on by yourself.</p>
+
+<h2>How the solver works</h2>
+<p>The solver keeps a list of possible numbers for every square. Each given number is removed from the rest of its row and column. Each sign trims both squares: the square at the point must be smaller than the biggest option of its neighbour, and the square on the open side must be bigger than the smallest. It also checks every row and column for a number that has only one possible place left. These rules repeat until nothing changes. Only then does it try a number in the square with the fewest options and follow it, undoing the choice if it leads to a contradiction. Most grids are solved in a few milliseconds. It then keeps looking for a second answer, which is how it can tell you whether your puzzle is unique.</p>
+
+<h2>Worked example</h2>
+<p>Press <em>Load example</em> to fill a 4×4 grid of our own that has no starting numbers at all. The top row is a chain of three signs: <strong>? &gt; ? &gt; ? &gt; ?</strong>. Four different numbers in falling order on a 4×4 grid can only be 4, 3, 2, 1, so the first row is solved at once. Under the 2 in column 3 there is a ∨ sign, so the square below must be smaller than 2 – it is 1. From there the &lt; signs in rows 2, 3 and 4 and the ∨ and ∧ signs in column 1 settle the other squares. Press Solve to compare your reasoning with the finished grid and the message that it is the only answer.</p>
+
+<h2>Common mistakes when entering a puzzle</h2>
+<ul>
+<li><strong>A sign the wrong way round.</strong> Check that the open side of each sign faces the bigger number, exactly as in your puzzle.</li>
+<li><strong>A sign between the wrong squares.</strong> The dots sit between neighbours; a sign placed one gap to the left changes the whole row.</li>
+<li><strong>Wrong grid size.</strong> A 6×6 puzzle entered on 5×5 has no answer, because each row needs one more number.</li>
+</ul>
+
+<h2>Practise without the solver</h2>
+<p>The quickest way to need a solver less is to play. <a href="/futoshiki-unlimited/">Futoshiki Unlimited</a> has endless grids with exactly one answer each, from Easy 4×4 to Expert 7×7, plus a daily puzzle. If you like number grids with arithmetic, the <a href="/calcudoku-solver/">calcudoku solver</a> handles KenKen-style cages.</p>
+
+<h2>FAQ</h2>
+""" + faq_html(ftsofaqs) + """
+<p class="disclaimer">Unofficial tool. Not affiliated with any newspaper, magazine or puzzle app. Futoshiki is a general puzzle type. The solver runs entirely in your browser; your puzzle is not sent anywhere.</p>
+"""
+    page("/futoshiki-solver/", "Futoshiki Solver – Free Answers for Any Futoshiki",
+         "Free futoshiki solver: type the numbers and greater-than or less-than signs of any puzzle from 3×3 to 9×9 and get the answer with a uniqueness check.",
+         body, f'<script src="/assets/futoshiki-core.js?v={V}"></script>\n<script src="/assets/futoshiki-solver.js?v={V}"></script>',
+         [faq_schema(ftsofaqs), {"@context": "https://schema.org", "@type": "WebApplication", "name": "Futoshiki Solver",
+          "url": DOMAIN + "/futoshiki-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}])
+
     # ---------- Home ----------
     launch = datetime.date(2026, 11, 21)
     today_n = (datetime.date.today() - launch).days + 1
@@ -2958,8 +3125,10 @@ def build():
   <a class="card" href="/killer-sudoku-solver/"><strong>Killer Sudoku Solver</strong><small>Draw your cages and totals to see the finished grid.</small></a>
   <a class="card" href="/kakuro-unlimited/"><strong>Kakuro Unlimited</strong><small>The number crossword: every run adds up to its clue. Easy to Expert & a daily.</small></a>
   <a class="card" href="/kakuro-solver/"><strong>Kakuro Solver</strong><small>Draw your grid and clues to see the finished kakuro.</small></a>
-  <a class="card" href="/hashi-unlimited/"><strong>Hashi Unlimited <span class="tag">New</span></strong><small>Bridges puzzle: join the numbered islands with straight bridges. Easy to Expert & a daily.</small></a>
+  <a class="card" href="/hashi-unlimited/"><strong>Hashi Unlimited</strong><small>Bridges puzzle: join the numbered islands with straight bridges. Easy to Expert & a daily.</small></a>
   <a class="card" href="/hashi-solver/"><strong>Hashi Solver</strong><small>Place your islands and see every bridge drawn.</small></a>
+  <a class="card" href="/futoshiki-unlimited/"><strong>Futoshiki Unlimited <span class="tag">New</span></strong><small>Fill the grid so no number repeats and every &lt; and &gt; sign is true. 4×4 to 7×7 & a daily.</small></a>
+  <a class="card" href="/futoshiki-solver/"><strong>Futoshiki Solver</strong><small>Type your numbers and signs to see the finished grid.</small></a>
   <a class="card" href="/calcudoku-unlimited/"><strong>Calcudoku Unlimited</strong><small>KenKen-style maths grid: no repeats, every cage hits its target. 4×4 to 7×7 & a daily.</small></a>
   <a class="card" href="/calcudoku-solver/"><strong>Calcudoku Solver</strong><small>Draw your cages and targets to see the finished grid.</small></a>
   <a class="card" href="/how-to-play-sumbreak/"><strong>How to Play Sumbreak</strong><small>Rules, dead spots and strategy tips.</small></a>
@@ -2974,7 +3143,7 @@ def build():
 <li><strong>Always solvable</strong> puzzles, with hints and undo.</li>
 <li><strong>Fast and private</strong> – everything runs in your browser.</li>
 </ul>
-<p>Right now you can play <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, the newest daily number-merge puzzle, <a href="/queens-unlimited/">Queens Unlimited</a>, the colour-region logic puzzle with one queen per row, column and region, <a href="/tango-unlimited/">Tango Unlimited</a>, the sun-and-moon balance grid, <a href="/zip-unlimited/">Zip Unlimited</a>, the one-line path puzzle, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, the 6×6 number grid, <a href="/patches-unlimited/">Patches Unlimited</a>, the rectangle-splitting puzzle, <a href="/pips-unlimited/">Pips Unlimited</a>, the domino logic puzzle, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, the equation-guessing maths game, <a href="/mathler-unlimited/">Mathler Unlimited</a>, the target-number maths puzzle, <a href="/digits-unlimited/">Digits Unlimited</a>, the reach-the-target numbers game, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, the cross-out-to-match-the-totals grid, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic fill-the-squares picture logic puzzle, <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, the KenKen-style maths grid, <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a>, sudoku with cage sums, <a href="/kakuro-unlimited/">Kakuro Unlimited</a>, the number crossword, and <a href="/hashi-unlimited/">Hashi Unlimited</a>, the bridges puzzle – each with its own solver. More puzzle styles are on the way.</p>
+<p>Right now you can play <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, the newest daily number-merge puzzle, <a href="/queens-unlimited/">Queens Unlimited</a>, the colour-region logic puzzle with one queen per row, column and region, <a href="/tango-unlimited/">Tango Unlimited</a>, the sun-and-moon balance grid, <a href="/zip-unlimited/">Zip Unlimited</a>, the one-line path puzzle, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, the 6×6 number grid, <a href="/patches-unlimited/">Patches Unlimited</a>, the rectangle-splitting puzzle, <a href="/pips-unlimited/">Pips Unlimited</a>, the domino logic puzzle, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, the equation-guessing maths game, <a href="/mathler-unlimited/">Mathler Unlimited</a>, the target-number maths puzzle, <a href="/digits-unlimited/">Digits Unlimited</a>, the reach-the-target numbers game, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, the cross-out-to-match-the-totals grid, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic fill-the-squares picture logic puzzle, <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, the KenKen-style maths grid, <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a>, sudoku with cage sums, <a href="/kakuro-unlimited/">Kakuro Unlimited</a>, the number crossword, <a href="/hashi-unlimited/">Hashi Unlimited</a>, the bridges puzzle, and <a href="/futoshiki-unlimited/">Futoshiki Unlimited</a>, the greater-than/less-than grid – each with its own solver. More puzzle styles are on the way.</p>
 <h2 id="archive">Daily puzzle archive</h2>
 <p>Missed a day? Every daily puzzle we have published stays here. Pick a number to replay it – the ones you have solved on this device are ticked. Only today's puzzle counts towards your streak.</p>
 <ul class="archive" data-archive>{archive_html}</ul>
@@ -2993,7 +3162,7 @@ def build():
     # ---------- About / Contact / Privacy / Terms ----------
     page("/about/", "About Unlimited Dailies", "About Unlimited Dailies: free unlimited practice versions of popular daily puzzle games.", f"""
 <h1>About Unlimited Dailies</h1>
-<p>Unlimited Dailies is a small independent website that makes free, unlimited practice versions of popular daily puzzle styles. Our games are <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, a number-merge logic puzzle with a <a href="/sumbreak-solver/">solver</a> and a <a href="/how-to-play-sumbreak/">strategy guide</a>, <a href="/queens-unlimited/">Queens Unlimited</a>, a colour-region queen-placement puzzle with its own <a href="/queens-solver/">Queens solver</a>, <a href="/tango-unlimited/">Tango Unlimited</a>, a sun-and-moon binary grid with a <a href="/tango-solver/">Tango solver</a>, <a href="/zip-unlimited/">Zip Unlimited</a>, a numbered path puzzle with a <a href="/zip-solver/">Zip solver</a>, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, a 6×6 sudoku with a <a href="/mini-sudoku-solver/">Mini Sudoku solver</a>, <a href="/patches-unlimited/">Patches Unlimited</a>, a rectangle-splitting puzzle with a <a href="/patches-solver/">Patches solver</a>, <a href="/pips-unlimited/">Pips Unlimited</a>, a domino logic puzzle with a <a href="/pips-solver/">Pips solver</a>, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, an equation-guessing maths game with a <a href="/nerdle-solver/">Nerdle solver</a>, <a href="/mathler-unlimited/">Mathler Unlimited</a>, a target-number maths puzzle with a <a href="/mathler-solver/">Mathler solver</a>, <a href="/digits-unlimited/">Digits Unlimited</a>, a reach-the-target numbers game with a <a href="/digits-solver/">Digits solver</a>, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, a sum-grid puzzle with a <a href="/sumplete-solver/">Sumplete solver</a>, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic picture logic puzzle with a <a href="/nonogram-solver/">nonogram solver</a>, <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, a KenKen-style maths grid with a <a href="/calcudoku-solver/">calcudoku solver</a>, <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a>, sudoku with cage sums, with a <a href="/killer-sudoku-solver/">killer sudoku solver</a>, <a href="/kakuro-unlimited/">Kakuro Unlimited</a>, the number crossword, with a <a href="/kakuro-solver/">kakuro solver</a>, and <a href="/hashi-unlimited/">Hashi Unlimited</a>, the bridges puzzle, with a <a href="/hashi-solver/">hashi solver</a>.</p>
+<p>Unlimited Dailies is a small independent website that makes free, unlimited practice versions of popular daily puzzle styles. Our games are <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, a number-merge logic puzzle with a <a href="/sumbreak-solver/">solver</a> and a <a href="/how-to-play-sumbreak/">strategy guide</a>, <a href="/queens-unlimited/">Queens Unlimited</a>, a colour-region queen-placement puzzle with its own <a href="/queens-solver/">Queens solver</a>, <a href="/tango-unlimited/">Tango Unlimited</a>, a sun-and-moon binary grid with a <a href="/tango-solver/">Tango solver</a>, <a href="/zip-unlimited/">Zip Unlimited</a>, a numbered path puzzle with a <a href="/zip-solver/">Zip solver</a>, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, a 6×6 sudoku with a <a href="/mini-sudoku-solver/">Mini Sudoku solver</a>, <a href="/patches-unlimited/">Patches Unlimited</a>, a rectangle-splitting puzzle with a <a href="/patches-solver/">Patches solver</a>, <a href="/pips-unlimited/">Pips Unlimited</a>, a domino logic puzzle with a <a href="/pips-solver/">Pips solver</a>, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, an equation-guessing maths game with a <a href="/nerdle-solver/">Nerdle solver</a>, <a href="/mathler-unlimited/">Mathler Unlimited</a>, a target-number maths puzzle with a <a href="/mathler-solver/">Mathler solver</a>, <a href="/digits-unlimited/">Digits Unlimited</a>, a reach-the-target numbers game with a <a href="/digits-solver/">Digits solver</a>, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, a sum-grid puzzle with a <a href="/sumplete-solver/">Sumplete solver</a>, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic picture logic puzzle with a <a href="/nonogram-solver/">nonogram solver</a>, <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, a KenKen-style maths grid with a <a href="/calcudoku-solver/">calcudoku solver</a>, <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a>, sudoku with cage sums, with a <a href="/killer-sudoku-solver/">killer sudoku solver</a>, <a href="/kakuro-unlimited/">Kakuro Unlimited</a>, the number crossword, with a <a href="/kakuro-solver/">kakuro solver</a>, <a href="/hashi-unlimited/">Hashi Unlimited</a>, the bridges puzzle, with a <a href="/hashi-solver/">hashi solver</a>, and <a href="/futoshiki-unlimited/">Futoshiki Unlimited</a>, the inequality grid, with a <a href="/futoshiki-solver/">futoshiki solver</a>.</p>
 <p>All puzzles are created by our own generator, and every board is checked to be solvable. The site is free to use and is supported by advertising.</p>
 <p>We are not affiliated with LinkedIn, Microsoft, The New York Times or any other game publisher. Game names are used only to describe the style of puzzle.</p>
 <p>Questions or ideas for the next game? <a href="/contact/">Contact us</a>.</p>
@@ -3048,6 +3217,7 @@ def build():
             ("/killer-sudoku-unlimited/", "1.0"), ("/killer-sudoku-solver/", "0.9"),
             ("/kakuro-unlimited/", "1.0"), ("/kakuro-solver/", "0.9"),
             ("/hashi-unlimited/", "1.0"), ("/hashi-solver/", "0.9"),
+            ("/futoshiki-unlimited/", "1.0"), ("/futoshiki-solver/", "0.9"),
             ("/about/", "0.3"), ("/contact/", "0.3"), ("/privacy-policy/", "0.2"), ("/terms/", "0.2")]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{DOMAIN}{u}</loc><lastmod>{TODAY}</lastmod><priority>{p}</priority></url>\n" for u, p in urls)

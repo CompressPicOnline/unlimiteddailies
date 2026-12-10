@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  function gtag(){dataLayer.push(arguments);}
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-52WF64FM"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Futoshiki Solver – Free Answers for Any Futoshiki</title>
+<meta name="description" content="Free futoshiki solver: type the numbers and greater-than or less-than signs of any puzzle from 3×3 to 9×9 and get the answer with a uniqueness check.">
+<link rel="canonical" href="https://unlimiteddailies.com/futoshiki-solver/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Unlimited Dailies">
+<meta property="og:title" content="Futoshiki Solver – Free Answers for Any Futoshiki">
+<meta property="og:description" content="Free futoshiki solver: type the numbers and greater-than or less-than signs of any puzzle from 3×3 to 9×9 and get the answer with a uniqueness check.">
+<meta property="og:url" content="https://unlimiteddailies.com/futoshiki-solver/">
+<meta property="og:image" content="https://unlimiteddailies.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2f6fed">
+<meta name="monetag" content="c643b64e9fb0e1e28f59dc44caa0c5cc">
+<meta name="msvalidate.01" content="DCD9377743936F2F6B4B5754198E0DD4">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css?v=21">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "name": "Futoshiki Solver breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Unlimited Dailies", "item": "https://unlimiteddailies.com/"}, {"@type": "ListItem", "position": 2, "name": "Futoshiki Solver", "item": "https://unlimiteddailies.com/futoshiki-solver/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I enter my futoshiki puzzle?", "acceptedAnswer": {"@type": "Answer", "text": "Choose the grid size. Tap a square and press its number on the pad (or type it) for every given number. Then tap the small dots between squares to set the signs: one tap gives &lt; (or ∧), a second tap &gt; (or ∨), a third tap removes the sign. Press Solve when everything matches your puzzle."}}, {"@type": "Question", "name": "Which puzzles can it solve?", "acceptedAnswer": {"@type": "Answer", "text": "Any futoshiki or inequality puzzle with the usual rules – numbers 1 to n once in every row and column, plus greater-than and less-than signs between neighbouring squares – from 3×3 to 9×9, with or without starting numbers."}}, {"@type": "Question", "name": "Which way round do the signs go?", "acceptedAnswer": {"@type": "Answer", "text": "The open side faces the bigger number and the point faces the smaller one, just like in maths: 4 &gt; 2. Between two rows, ∧ means the upper square is smaller and ∨ means the upper square is bigger."}}, {"@type": "Question", "name": "What if it says there is no answer?", "acceptedAnswer": {"@type": "Answer", "text": "Then no grid fits the numbers and signs you entered. Usually one sign points the wrong way or a number sits in the wrong square. Compare your grid with the puzzle line by line."}}, {"@type": "Question", "name": "What if my puzzle has more than one answer?", "acceptedAnswer": {"@type": "Answer", "text": "Published futoshiki have exactly one answer. If your entry allows several, the solver shows one of them and tells you, which usually means a sign or number is missing."}}, {"@type": "Question", "name": "Is my puzzle sent anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The solver runs entirely in your browser, in the background so the page stays responsive. Nothing you enter is uploaded or stored."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Futoshiki Solver", "url": "https://unlimiteddailies.com/futoshiki-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><span>∞</span> Unlimited Dailies</a>
+<nav class="top"><a href="/sumbreak-unlimited/">Sumbreak</a><a href="/queens-unlimited/">Queens</a><a href="/tango-unlimited/">Tango</a><a href="/zip-unlimited/">Zip</a><a href="/mini-sudoku-unlimited/">Mini Sudoku</a><a href="/patches-unlimited/">Patches</a><a href="/pips-unlimited/">Pips</a><a href="/nerdle-unlimited/">Nerdle</a><a href="/mathler-unlimited/">Mathler</a><a href="/digits-unlimited/">Digits</a><a href="/sumplete-unlimited/">Sumplete</a><a href="/nonogram-unlimited/">Nonogram</a><a href="/calcudoku-unlimited/">Calcudoku</a><a href="/killer-sudoku-unlimited/">Killer Sudoku</a><a href="/kakuro-unlimited/">Kakuro</a><a href="/hashi-unlimited/">Hashi</a><a href="/futoshiki-unlimited/">Futoshiki</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>Futoshiki Solver – Answer Any Inequality Puzzle</h1>
+<p class="lead">Type your puzzle's numbers and signs, press Solve and get the finished grid in a moment – with a check that the answer is the only one.</p>
+<form id="fsolver" class="card" autocomplete="off">
+  <p><label>Grid size: <select name="size"><option value="3">3×3</option><option value="4">4×4</option><option value="5" selected>5×5</option><option value="6">6×6</option><option value="7">7×7</option><option value="8">8×8</option><option value="9">9×9</option></select></label></p>
+  <div class="fgrid" aria-label="Your futoshiki: tap a square for a number, tap a dot for a sign"></div>
+  <div class="kpad" role="group" aria-label="Number pad"></div>
+  <button class="btn primary" type="submit">Solve</button>
+  <button class="btn" type="button" data-example>Load example</button>
+  <button class="btn" type="button" data-clear>Clear</button>
+</form>
+<div id="fsolver-out" aria-live="polite"></div>
+<div class="ad-slot"></div>
+
+<h2>Stuck on today's futoshiki? Three steps to the answer</h2>
+<ol>
+<li><strong>Pick the size</strong> of your grid.</li>
+<li><strong>Copy the clues.</strong> Tap each square that has a number and press it on the pad. Tap the dots between squares to add the signs exactly as printed.</li>
+<li><strong>Press Solve.</strong> The missing numbers appear in blue, and the message says whether this is the only answer.</li>
+</ol>
+<p>Only want a nudge? Copy one number into your own grid and carry on by yourself.</p>
+
+<h2>How the solver works</h2>
+<p>The solver keeps a list of possible numbers for every square. Each given number is removed from the rest of its row and column. Each sign trims both squares: the square at the point must be smaller than the biggest option of its neighbour, and the square on the open side must be bigger than the smallest. It also checks every row and column for a number that has only one possible place left. These rules repeat until nothing changes. Only then does it try a number in the square with the fewest options and follow it, undoing the choice if it leads to a contradiction. Most grids are solved in a few milliseconds. It then keeps looking for a second answer, which is how it can tell you whether your puzzle is unique.</p>
+
+<h2>Worked example</h2>
+<p>Press <em>Load example</em> to fill a 4×4 grid of our own that has no starting numbers at all. The top row is a chain of three signs: <strong>? &gt; ? &gt; ? &gt; ?</strong>. Four different numbers in falling order on a 4×4 grid can only be 4, 3, 2, 1, so the first row is solved at once. Under the 2 in column 3 there is a ∨ sign, so the square below must be smaller than 2 – it is 1. From there the &lt; signs in rows 2, 3 and 4 and the ∨ and ∧ signs in column 1 settle the other squares. Press Solve to compare your reasoning with the finished grid and the message that it is the only answer.</p>
+
+<h2>Common mistakes when entering a puzzle</h2>
+<ul>
+<li><strong>A sign the wrong way round.</strong> Check that the open side of each sign faces the bigger number, exactly as in your puzzle.</li>
+<li><strong>A sign between the wrong squares.</strong> The dots sit between neighbours; a sign placed one gap to the left changes the whole row.</li>
+<li><strong>Wrong grid size.</strong> A 6×6 puzzle entered on 5×5 has no answer, because each row needs one more number.</li>
+</ul>
+
+<h2>Practise without the solver</h2>
+<p>The quickest way to need a solver less is to play. <a href="/futoshiki-unlimited/">Futoshiki Unlimited</a> has endless grids with exactly one answer each, from Easy 4×4 to Expert 7×7, plus a daily puzzle. If you like number grids with arithmetic, the <a href="/calcudoku-solver/">calcudoku solver</a> handles KenKen-style cages.</p>
+
+<h2>FAQ</h2>
+<div class="faq"><details><summary>How do I enter my futoshiki puzzle?</summary><p>Choose the grid size. Tap a square and press its number on the pad (or type it) for every given number. Then tap the small dots between squares to set the signs: one tap gives &lt; (or ∧), a second tap &gt; (or ∨), a third tap removes the sign. Press Solve when everything matches your puzzle.</p></details><details><summary>Which puzzles can it solve?</summary><p>Any futoshiki or inequality puzzle with the usual rules – numbers 1 to n once in every row and column, plus greater-than and less-than signs between neighbouring squares – from 3×3 to 9×9, with or without starting numbers.</p></details><details><summary>Which way round do the signs go?</summary><p>The open side faces the bigger number and the point faces the smaller one, just like in maths: 4 &gt; 2. Between two rows, ∧ means the upper square is smaller and ∨ means the upper square is bigger.</p></details><details><summary>What if it says there is no answer?</summary><p>Then no grid fits the numbers and signs you entered. Usually one sign points the wrong way or a number sits in the wrong square. Compare your grid with the puzzle line by line.</p></details><details><summary>What if my puzzle has more than one answer?</summary><p>Published futoshiki have exactly one answer. If your entry allows several, the solver shows one of them and tells you, which usually means a sign or number is missing.</p></details><details><summary>Is my puzzle sent anywhere?</summary><p>No. The solver runs entirely in your browser, in the background so the page stays responsive. Nothing you enter is uploaded or stored.</p></details></div>
+<p class="disclaimer">Unofficial tool. Not affiliated with any newspaper, magazine or puzzle app. Futoshiki is a general puzzle type. The solver runs entirely in your browser; your puzzle is not sent anywhere.</p>
+</div></main>
+<footer class="site"><div class="wrap">
+<p><a href="/">Home</a><a href="/sumbreak-unlimited/">Sumbreak Unlimited</a><a href="/sumbreak-solver/">Sumbreak Solver</a><a href="/how-to-play-sumbreak/">How to Play Sumbreak</a><a href="/queens-unlimited/">Queens Unlimited</a><a href="/queens-solver/">Queens Solver</a><a href="/tango-unlimited/">Tango Unlimited</a><a href="/tango-solver/">Tango Solver</a><a href="/zip-unlimited/">Zip Unlimited</a><a href="/zip-solver/">Zip Solver</a><a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a><a href="/mini-sudoku-solver/">Mini Sudoku Solver</a><a href="/patches-unlimited/">Patches Unlimited</a><a href="/patches-solver/">Patches Solver</a><a href="/pips-unlimited/">Pips Unlimited</a><a href="/pips-solver/">Pips Solver</a><a href="/nerdle-unlimited/">Nerdle Unlimited</a><a href="/nerdle-solver/">Nerdle Solver</a><a href="/mathler-unlimited/">Mathler Unlimited</a><a href="/mathler-solver/">Mathler Solver</a><a href="/digits-unlimited/">Digits Unlimited</a><a href="/digits-solver/">Digits Solver</a><a href="/sumplete-unlimited/">Sumplete Unlimited</a><a href="/sumplete-solver/">Sumplete Solver</a><a href="/nonogram-unlimited/">Nonogram Unlimited</a><a href="/nonogram-solver/">Nonogram Solver</a><a href="/calcudoku-unlimited/">Calcudoku Unlimited</a><a href="/calcudoku-solver/">Calcudoku Solver</a><a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a><a href="/killer-sudoku-solver/">Killer Sudoku Solver</a><a href="/kakuro-unlimited/">Kakuro Unlimited</a><a href="/kakuro-solver/">Kakuro Solver</a><a href="/hashi-unlimited/">Hashi Unlimited</a><a href="/hashi-solver/">Hashi Solver</a><a href="/futoshiki-unlimited/">Futoshiki Unlimited</a><a href="/futoshiki-solver/">Futoshiki Solver</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></p>
+<p>© 2026 Unlimited Dailies. Free, unofficial practice puzzles. Not affiliated with, endorsed by or connected to LinkedIn Corporation, Microsoft, The New York Times Company or the makers of Nerdle or Mathler. "Sumbreak", "Queens", "Tango", "Zip", "Mini Sudoku", "Patches", "Pips", "Nerdle", "Mathler" and "Digits" are used only to describe puzzle styles.</p>
+</div></footer>
+<script src="/assets/futoshiki-core.js?v=21"></script>
+<script src="/assets/futoshiki-solver.js?v=21"></script><script>
+/* Monetag vignette: loaded a few seconds after the page opens so the first view is never blocked.
+   Vignette ads only appear when the visitor follows a link (e.g. "Next puzzle" after a win),
+   never in the middle of a game. */
+(function(){var load=function(){var s=document.createElement('script');s.dataset.zone='12312406';s.src='https://n6wxm.com/vignette.min.js';s.async=true;document.body.appendChild(s);};
+if(document.readyState==='complete')setTimeout(load,4000);else window.addEventListener('load',function(){setTimeout(load,4000);});})();
+</script>
+</body>
+</html>
