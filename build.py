@@ -7,10 +7,10 @@ SITE = "Unlimited Dailies"
 EMAIL = "contact@unlimiteddailies.com"
 TODAY = datetime.date.today().isoformat()
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
-V = "21"  # bump to bust asset cache
+V = "22"  # bump to bust asset cache
 INDEXNOW_KEY = "3753766b9ea89f1d1682ceed22f858eb"  # IndexNow key file served at /<key>.txt
 
-NAV = [("/sumbreak-unlimited/", "Sumbreak"), ("/queens-unlimited/", "Queens"), ("/tango-unlimited/", "Tango"), ("/zip-unlimited/", "Zip"), ("/mini-sudoku-unlimited/", "Mini Sudoku"), ("/patches-unlimited/", "Patches"), ("/pips-unlimited/", "Pips"), ("/nerdle-unlimited/", "Nerdle"), ("/mathler-unlimited/", "Mathler"), ("/digits-unlimited/", "Digits"), ("/sumplete-unlimited/", "Sumplete"), ("/nonogram-unlimited/", "Nonogram"), ("/calcudoku-unlimited/", "Calcudoku"), ("/killer-sudoku-unlimited/", "Killer Sudoku"), ("/kakuro-unlimited/", "Kakuro"), ("/hashi-unlimited/", "Hashi"), ("/futoshiki-unlimited/", "Futoshiki")]
+NAV = [("/sumbreak-unlimited/", "Sumbreak"), ("/queens-unlimited/", "Queens"), ("/tango-unlimited/", "Tango"), ("/zip-unlimited/", "Zip"), ("/mini-sudoku-unlimited/", "Mini Sudoku"), ("/patches-unlimited/", "Patches"), ("/pips-unlimited/", "Pips"), ("/nerdle-unlimited/", "Nerdle"), ("/mathler-unlimited/", "Mathler"), ("/digits-unlimited/", "Digits"), ("/sumplete-unlimited/", "Sumplete"), ("/nonogram-unlimited/", "Nonogram"), ("/calcudoku-unlimited/", "Calcudoku"), ("/killer-sudoku-unlimited/", "Killer Sudoku"), ("/kakuro-unlimited/", "Kakuro"), ("/hashi-unlimited/", "Hashi"), ("/futoshiki-unlimited/", "Futoshiki"), ("/skyscrapers-unlimited/", "Skyscrapers")]
 
 def head(title, desc, path, extra_schema=None, noindex=False):
     url = DOMAIN + path
@@ -62,7 +62,7 @@ def head(title, desc, path, extra_schema=None, noindex=False):
 
 FOOT = f"""</div></main>
 <footer class="site"><div class="wrap">
-<p><a href="/">Home</a><a href="/sumbreak-unlimited/">Sumbreak Unlimited</a><a href="/sumbreak-solver/">Sumbreak Solver</a><a href="/how-to-play-sumbreak/">How to Play Sumbreak</a><a href="/queens-unlimited/">Queens Unlimited</a><a href="/queens-solver/">Queens Solver</a><a href="/tango-unlimited/">Tango Unlimited</a><a href="/tango-solver/">Tango Solver</a><a href="/zip-unlimited/">Zip Unlimited</a><a href="/zip-solver/">Zip Solver</a><a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a><a href="/mini-sudoku-solver/">Mini Sudoku Solver</a><a href="/patches-unlimited/">Patches Unlimited</a><a href="/patches-solver/">Patches Solver</a><a href="/pips-unlimited/">Pips Unlimited</a><a href="/pips-solver/">Pips Solver</a><a href="/nerdle-unlimited/">Nerdle Unlimited</a><a href="/nerdle-solver/">Nerdle Solver</a><a href="/mathler-unlimited/">Mathler Unlimited</a><a href="/mathler-solver/">Mathler Solver</a><a href="/digits-unlimited/">Digits Unlimited</a><a href="/digits-solver/">Digits Solver</a><a href="/sumplete-unlimited/">Sumplete Unlimited</a><a href="/sumplete-solver/">Sumplete Solver</a><a href="/nonogram-unlimited/">Nonogram Unlimited</a><a href="/nonogram-solver/">Nonogram Solver</a><a href="/calcudoku-unlimited/">Calcudoku Unlimited</a><a href="/calcudoku-solver/">Calcudoku Solver</a><a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a><a href="/killer-sudoku-solver/">Killer Sudoku Solver</a><a href="/kakuro-unlimited/">Kakuro Unlimited</a><a href="/kakuro-solver/">Kakuro Solver</a><a href="/hashi-unlimited/">Hashi Unlimited</a><a href="/hashi-solver/">Hashi Solver</a><a href="/futoshiki-unlimited/">Futoshiki Unlimited</a><a href="/futoshiki-solver/">Futoshiki Solver</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></p>
+<p><a href="/">Home</a><a href="/sumbreak-unlimited/">Sumbreak Unlimited</a><a href="/sumbreak-solver/">Sumbreak Solver</a><a href="/how-to-play-sumbreak/">How to Play Sumbreak</a><a href="/queens-unlimited/">Queens Unlimited</a><a href="/queens-solver/">Queens Solver</a><a href="/tango-unlimited/">Tango Unlimited</a><a href="/tango-solver/">Tango Solver</a><a href="/zip-unlimited/">Zip Unlimited</a><a href="/zip-solver/">Zip Solver</a><a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a><a href="/mini-sudoku-solver/">Mini Sudoku Solver</a><a href="/patches-unlimited/">Patches Unlimited</a><a href="/patches-solver/">Patches Solver</a><a href="/pips-unlimited/">Pips Unlimited</a><a href="/pips-solver/">Pips Solver</a><a href="/nerdle-unlimited/">Nerdle Unlimited</a><a href="/nerdle-solver/">Nerdle Solver</a><a href="/mathler-unlimited/">Mathler Unlimited</a><a href="/mathler-solver/">Mathler Solver</a><a href="/digits-unlimited/">Digits Unlimited</a><a href="/digits-solver/">Digits Solver</a><a href="/sumplete-unlimited/">Sumplete Unlimited</a><a href="/sumplete-solver/">Sumplete Solver</a><a href="/nonogram-unlimited/">Nonogram Unlimited</a><a href="/nonogram-solver/">Nonogram Solver</a><a href="/calcudoku-unlimited/">Calcudoku Unlimited</a><a href="/calcudoku-solver/">Calcudoku Solver</a><a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a><a href="/killer-sudoku-solver/">Killer Sudoku Solver</a><a href="/kakuro-unlimited/">Kakuro Unlimited</a><a href="/kakuro-solver/">Kakuro Solver</a><a href="/hashi-unlimited/">Hashi Unlimited</a><a href="/hashi-solver/">Hashi Solver</a><a href="/futoshiki-unlimited/">Futoshiki Unlimited</a><a href="/futoshiki-solver/">Futoshiki Solver</a><a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a><a href="/skyscrapers-solver/">Skyscrapers Solver</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></p>
 <p>© {datetime.date.today().year} {SITE}. Free, unofficial practice puzzles. Not affiliated with, endorsed by or connected to LinkedIn Corporation, Microsoft, The New York Times Company or the makers of Nerdle or Mathler. "Sumbreak", "Queens", "Tango", "Zip", "Mini Sudoku", "Patches", "Pips", "Nerdle", "Mathler" and "Digits" are used only to describe puzzle styles.</p>
 </div></footer>
 """
@@ -1460,6 +1460,8 @@ def build():
         ("Does × and ÷ come before + and −?", "Yes. The usual order of operations applies, so 3+4×2=11, not 14. If an equation looks wrong to you, check whether a multiplication or division should be worked out first."),
         ("What is the difference between the levels?", "Easy equations are 6 squares long with one sign (like 9×7=63), Medium are 7 squares, and Hard and the Daily use the classic 8 squares with one or two signs. Expert is a long 10-square equation with up to three signs and three-digit numbers."),
         ("Is there an infinite Nerdle mode?", "Yes – this page works as infinite Nerdle. Every time you finish (or press New puzzle) our generator makes a brand-new equation, so there is no limit and no waiting until tomorrow. Each equation also has its own number in the address bar, so you can replay it or send it to a friend."),
+        ("Can I practise shorter, Mini-style equations?", "Yes. Choose Easy for 6-square equations with a single sign, such as 9×7=63, or Medium for 7 squares. They are a good warm-up before the classic 8-square length, and you can play as many as you like."),
+        ("When does the daily equation change?", "Our own daily equation changes at midnight UTC, which is the evening before in the Americas and the morning in Asia. Older dailies stay playable in the archive on this page."),
         ("Can I play Nerdle more than once a day?", "Yes. That is the point of this page: press New puzzle as often as you like and a fresh equation appears. There is also one free daily equation of our own that is the same for everyone and keeps a streak."),
         ("How do I type × and ÷ on a keyboard?", "Use * or x for ×, and / or : for ÷. Enter checks your guess and Backspace deletes the last square. On a phone, use the keys under the board."),
         ("What does the Hint button do?", "It reveals one square of the equation that you have not yet found in green. The character appears in small green type in your current row, so you still have to type it yourself. Hints are counted in the result you share."),
@@ -1563,8 +1565,8 @@ def build():
 {faq_html(nfaqs)}
 <p class="disclaimer">Unlimited Dailies is an independent website. It is not affiliated with, sponsored by or endorsed by Nerdle or its makers. "Nerdle" is used only to describe the puzzle style. Every equation on this page is created by our own code.</p>
 """
-    page("/nerdle-unlimited/", "Nerdle Unlimited – Free Nerdle Game, Endless Equations",
-         "Play Nerdle unlimited for free: guess the hidden equation in six tries using colour clues. Easy to Expert lengths, a daily puzzle, hints, no sign-up.",
+    page("/nerdle-unlimited/", "Nerdle Unlimited – Play Free, No Daily Limit",
+         "Nerdle unlimited, free with no daily limit: guess the hidden equation in six tries from colour clues. New puzzle every time, 6–10 squares, no sign-up.",
          body, f'<script src="/assets/nerdle-core.js?v={V}"></script>\n<script src="/assets/nerdle.js?v={V}"></script>', [ngame_schema, faq_schema(nfaqs)])
 
     # ---------- Nerdle solver ----------
@@ -2964,7 +2966,7 @@ def build():
     <a class="btn primary" data-next href="#" style="text-decoration:none;display:inline-block">Next puzzle</a>
     <button type="button" class="btn" data-share>Share result</button>
     <button type="button" class="btn" data-close>Close</button>
-    <p class="more-games">Try another game: <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a> – the KenKen-style maths grid – <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a> or <a href="/kakuro-unlimited/">Kakuro Unlimited</a>.</p>
+    <p class="more-games">Try another game: <a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a> – the building-heights grid – <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a> or <a href="/kakuro-unlimited/">Kakuro Unlimited</a>.</p>
   </div>
 </div>
 """
@@ -3080,6 +3082,171 @@ def build():
           "url": DOMAIN + "/futoshiki-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}])
 
+    # ---------- Skyscrapers unlimited ----------
+    skfaqs = [
+        ("What is Skyscrapers Unlimited?", "Skyscrapers Unlimited is a free page where you can play as many skyscrapers puzzles as you like. Every grid is made by our own generator when you ask for it and checked by our solver, so you never run out and every puzzle can be solved by logic alone."),
+        ("How do you play the skyscrapers puzzle?", "Each square holds a building from 1 to the size of the grid – 1 to 5 on a 5×5 board – and every height appears once in each row and column. A number outside the grid says how many buildings you can see from that spot, looking along the row or column. Taller buildings hide every shorter building behind them."),
+        ("What does a clue of 1 mean?", "Only one building is visible, so the tallest building must stand right next to the clue. A clue equal to the size of the grid is the opposite: every building is visible, so the row rises 1, 2, 3 … in order from that side."),
+        ("Does every puzzle have exactly one answer?", "Yes. Before a grid is shown, our solver tries every possible city and keeps the grid only if exactly one of them matches all the clues. You never have to guess."),
+        ("What is the difference between the levels?", "Easy is a 4×4 grid, Medium 5×5, Hard 6×6 and Expert 7×7. Easier levels get a few extra edge clues; Hard and Expert keep only the clues needed for a single answer and may start with a few given heights. The daily skyscrapers puzzle is a 5×5 grid that is the same for everyone each day."),
+        ("Why does a clue turn green or red?", "As soon as a row or column is full, its clues are checked: green means the number of visible buildings matches, red means it does not. Repeated heights in a row or column are marked red straight away."),
+        ("What does the Hint button do?", "If a height you entered is wrong, the hint fixes it first. Otherwise it fills the next empty square and tells you where. Hints are counted in the result you share."),
+        ("Is there a skyscrapers solver?", "Yes. In the <a href=\"/skyscrapers-solver/\">skyscrapers solver</a> you type the edge clues and any given heights of a puzzle from 3×3 to 8×8 and get the finished grid, with a check that the answer is unique."),
+        ("Is this connected to a newspaper or puzzle app?", "No. Unlimited Dailies is an independent website and is not affiliated with any newspaper, magazine or puzzle app that prints skyscrapers puzzles. Every grid, the design and the text on this page are our own."),
+    ]
+    skgame_schema = {
+        "@context": "https://schema.org", "@type": ["VideoGame", "WebApplication"],
+        "name": "Skyscrapers Unlimited", "url": DOMAIN + "/skyscrapers-unlimited/",
+        "description": "Free unlimited skyscrapers puzzles: place buildings so every height appears once per row and column and the edge clues match. 4×4 to 7×7 and a daily puzzle.",
+        "applicationCategory": "GameApplication", "operatingSystem": "Any (web browser)",
+        "genre": ["Puzzle", "Logic puzzle", "Number puzzle"], "gamePlatform": "Web browser", "playMode": "SinglePlayer",
+        "isAccessibleForFree": True, "inLanguage": "en",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "publisher": {"@type": "Organization", "name": SITE, "url": DOMAIN}
+    }
+    skgame = """
+<div id="sgame" data-default="easy">
+  <div class="levels" role="group" aria-label="Choose difficulty">
+    <button type="button" data-level-btn="daily">Daily</button>
+    <button type="button" data-level-btn="easy">Easy</button>
+    <button type="button" data-level-btn="medium">Medium</button>
+    <button type="button" data-level-btn="hard">Hard</button>
+    <button type="button" data-level-btn="expert">Expert</button>
+  </div>
+  <div class="meta"><span data-puzzle-title>Loading…</span><span>⏱ <span data-timer>0:00</span></span></div>
+  <div class="sgrid" aria-label="Skyscrapers grid with clues around the edge"></div>
+  <div class="kpad" role="group" aria-label="Number pad"></div>
+  <p class="game-msg" aria-live="polite"></p>
+  <div class="ctrl">
+    <button type="button" data-action="undo">↶ Undo</button>
+    <button type="button" data-action="restart">Restart</button>
+    <button type="button" data-action="hint">💡 Hint</button>
+    <button type="button" data-action="new">New puzzle →</button>
+  </div>
+  <p class="stats" data-stats></p>
+</div>
+<div class="modal" id="win-modal" hidden role="dialog" aria-modal="true" aria-labelledby="win-title">
+  <div class="card">
+    <h2 id="win-title" style="margin-top:0">✅ City complete!</h2>
+    <p data-win-text></p>
+    <a class="btn primary" data-next href="#" style="text-decoration:none;display:inline-block">Next puzzle</a>
+    <button type="button" class="btn" data-share>Share result</button>
+    <button type="button" class="btn" data-close>Close</button>
+    <p class="more-games">Try another game: <a href="/futoshiki-unlimited/">Futoshiki Unlimited</a> – the greater-than grid – <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a> or <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>.</p>
+  </div>
+</div>
+"""
+    body = f"""
+<h1>Skyscrapers Unlimited – Free Skyscrapers Puzzle Online</h1>
+<p class="lead">Build a city of towers: every height once in each row and column, and the clues around the edge tell you how many buildings you can see. Endless grids from 4×4 to 7×7, a daily puzzle, hints and undo – free, no sign-up.</p>
+{skgame}
+<div class="ad-slot"></div>
+<h2>How to play skyscrapers</h2>
+<ol>
+<li><strong>One of each height per line.</strong> On a 5×5 grid every row and column holds the heights 1, 2, 3, 4 and 5 exactly once.</li>
+<li><strong>Read the edge clues.</strong> A clue says how many buildings you would see standing at that spot and looking into the grid. A tall building blocks every shorter one behind it.</li>
+<li><strong>Tap a square, then a height</strong> on the pad, or use the arrow keys and digits on a keyboard. Repeated heights turn red at once; a clue turns green or red when its line is full.</li>
+<li><strong>Grey squares are given</strong> and cannot be changed. Harder grids sometimes start with a few.</li>
+</ol>
+<p>Have a skyscrapers puzzle from a book or app that will not come out? Type its clues into the <a href="/skyscrapers-solver/">skyscrapers solver</a>.</p>
+
+<h2>Why play unlimited skyscrapers?</h2>
+<p>Skyscrapers, sometimes called towers or building puzzles, is one of the most satisfying pure-logic grids: the rules fit in two sentences, yet a 6×6 city can keep you busy for a quarter of an hour. Unlike sudoku there are no boxes – all the information sits around the edge, and you have to picture the skyline from each side. Puzzle books and apps usually give you one grid a day or lock more behind a subscription. Here every grid is generated on the spot and checked by our solver, so you can play as many as you like. Start on Easy 4×4 to learn what each clue allows, move up to Medium 5×5 once you finish without hints, and keep Hard 6×6 and Expert 7×7 for a longer session. Every grid has its own number in the address bar, so you can send a friend the same city and compare times.</p>
+<ul>
+<li><strong>Four levels</strong>: Easy 4×4, Medium 5×5, Hard 6×6 and Expert 7×7, plus a daily 5×5.</li>
+<li><strong>Exactly one answer</strong> for every grid, checked before you see it.</li>
+<li><strong>A daily skyscrapers puzzle</strong> of our own, the same for everyone, with a streak and an archive.</li>
+<li><strong>Live clue check</strong>: clues turn green or red as soon as their line is full.</li>
+<li><strong>Undo, restart and hints</strong> that fix your first wrong square.</li>
+<li><strong>Fast on any phone</strong>: grids are built in the background, so the page never freezes.</li>
+</ul>
+
+<h2>Skyscrapers strategy: six tips</h2>
+<h3>1. Clue 1 and the full-size clue</h3>
+<p>A 1 means the tallest building stands right next to the clue. A clue equal to the grid size means you see every building, so the line climbs 1, 2, 3 … from that side. These two clues fill squares straight away – start with them.</p>
+<h3>2. Keep the tallest away from big clues</h3>
+<p>The tallest building hides everything behind it. With a clue of 3, at least two shorter buildings must stand in front of the tallest one, so it cannot be in the first two squares. In general, the tallest building is at least clue − 1 squares away from the clue.</p>
+<h3>3. What a 2 allows</h3>
+<p>The building next to a clue of 2 can never be the tallest – then you would see only one. Every building between that first building and the tallest must be shorter than the first one, so a 2 often puts a fairly tall building, such as the second tallest, right beside the clue.</p>
+<h3>4. Opposite clues add up</h3>
+<p>Clues on opposite ends of the same line can never add up to more than the grid size plus one, because both views meet at the tallest building. A 3 and a 3 on a 5×5 row put the 5 in the middle square.</p>
+<h3>5. Look for the only place</h3>
+<p>Take one height, say 4 on a 5×5 grid, and look along a row: rule out every square where it would show too many or too few buildings. If only one square is left, it goes there. Do the same for each column.</p>
+<h3>6. Count visible buildings as you go</h3>
+<p>When a line is nearly full, count what you can already see. If a clue of 2 already sees two buildings, everything left in that line must be hidden behind them – that often decides the last two squares.</p>
+
+<h2>Worked example</h2>
+<p>Easy puzzle #1 is a 4×4 grid with no starting heights. Row 2 has a <strong>4</strong> on its left, so you can see all four buildings: the row reads 1, 2, 3, 4. Row 4 has a <strong>1</strong> on its left, so its first square is the 4. Column 3 has a 4 below it, so looking up from the bottom the heights climb 1, 2, 3, 4 – the column reads 4, 3, 2, 1 from the top. Row 4 now reads 4, ?, 1, ? with 2 and 3 left; its right-hand clue is 3, and only 4, 3, 1, 2 lets you see three buildings from the right. Column 4 still needs 1 and 3 in rows 1 and 3, and its bottom clue of 2 only works with the 1 in row 3. Row 1 is then ?, ?, 4, 3 with 1 and 2 left, and its left clue of 2 makes it 2, 1, 4, 3. The last two squares, 3 and 4 in row 3, follow from column 1 – no guessing at any step.</p>
+
+<h2>Daily skyscrapers archive</h2>
+<p>Past daily puzzles stay playable here. Archive puzzles count towards your stats; only today's puzzle extends your streak.</p>
+{game_archive(datetime.date(2026, 12, 11), "/skyscrapers-unlimited/")}
+
+<h2>Frequently asked questions</h2>
+{faq_html(skfaqs)}
+<p class="disclaimer">Unlimited Dailies is an independent website. It is not affiliated with, sponsored by or endorsed by any newspaper, magazine or puzzle publisher. Skyscrapers is a general puzzle type; every puzzle on this page is created by our own code.</p>
+"""
+    page("/skyscrapers-unlimited/", "Skyscrapers Unlimited – Free Skyscrapers Puzzle Online",
+         "Play the skyscrapers puzzle free and unlimited: every height once per row and column, edge clues show what you see. 4×4 to 7×7, a daily grid, hints.",
+         body, f'<script src="/assets/skyscrapers-core.js?v={V}"></script>\n<script src="/assets/skyscrapers.js?v={V}"></script>', [skgame_schema, faq_schema(skfaqs)])
+
+    # ---------- Skyscrapers solver ----------
+    sksofaqs = [
+        ("How do I enter my skyscrapers puzzle?", "Choose the grid size. Tap a dotted square around the edge and press its clue on the pad (or type it); do this for every clue in your puzzle. If your puzzle starts with heights inside the grid, tap those squares and enter them too. Then press Solve."),
+        ("Which puzzles can it solve?", "Any skyscrapers or towers puzzle with the usual rules – heights 1 to n once in every row and column, with visibility clues around the edge – from 3×3 to 8×8, with or without starting heights. Clues can be missing on any side."),
+        ("What if it says there is no answer?", "Then no city fits the clues you entered. Usually a clue is on the wrong side of the grid or one square along. Compare each side with your puzzle; the top and bottom clues belong to columns, the left and right clues to rows."),
+        ("What if my puzzle has more than one answer?", "Published skyscrapers puzzles have exactly one answer. If your entry allows several, the solver shows one and tells you, which usually means a clue is missing."),
+        ("Can it give me just a hint?", "Yes – solve it here, then copy only one height into your own grid and carry on by yourself. The tips on this page explain why each clue forces the heights it does."),
+        ("Is my puzzle sent anywhere?", "No. The solver runs entirely in your browser, in the background so the page stays responsive. Nothing you enter is uploaded or stored."),
+    ]
+    body = """
+<h1>Skyscrapers Solver – Answer Any Skyscraper Puzzle</h1>
+<p class="lead">Type the clues around the edge of your puzzle, press Solve and see every building's height in a moment – with a check that the answer is the only one.</p>
+<form id="ssolver" class="card" autocomplete="off">
+  <p><label>Grid size: <select name="size"><option value="3">3×3</option><option value="4">4×4</option><option value="5" selected>5×5</option><option value="6">6×6</option><option value="7">7×7</option><option value="8">8×8</option></select></label></p>
+  <div class="sgrid" aria-label="Your skyscrapers puzzle: tap an edge square for a clue or an inner square for a given height"></div>
+  <div class="kpad" role="group" aria-label="Number pad"></div>
+  <button class="btn primary" type="submit">Solve</button>
+  <button class="btn" type="button" data-example>Load example</button>
+  <button class="btn" type="button" data-clear>Clear</button>
+</form>
+<div id="ssolver-out" aria-live="polite"></div>
+<div class="ad-slot"></div>
+
+<h2>Stuck on a skyscrapers puzzle? Three steps to the answer</h2>
+<ol>
+<li><strong>Pick the size</strong> of your grid – the number of squares in one row.</li>
+<li><strong>Copy the clues.</strong> Tap each dotted square around the edge and press its number. Leave a side square empty where your puzzle has no clue. Add any heights printed inside the grid.</li>
+<li><strong>Press Solve.</strong> The heights appear in blue, and the message says whether this is the only answer.</li>
+</ol>
+
+<h2>How the solver works</h2>
+<p>The solver keeps a list of possible heights for every square. For each row or column that has a clue, it looks at every order the heights could stand in, keeps only the orders that show the right number of buildings from both ends and still fit the squares' lists, and then trims each square to the heights that survive. Ordinary row and column rules – each height once, and a height with only one place left must go there – run in between. When nothing more can be trimmed, it tries a height in the square with the fewest options and follows it, undoing the choice if it leads to a contradiction. A 6×6 puzzle is usually solved in a few milliseconds. It then searches for a second answer, which is how it can tell you whether your puzzle is unique.</p>
+
+<h2>Worked example</h2>
+<p>Press <em>Load example</em> to fill a 4×4 puzzle of our own with seven clues and no starting heights. Column 2 has a <strong>4</strong> above it: all four buildings are visible, so from the top they stand 1, 2, 3, 4. The <strong>1</strong> below the same column agrees – from below only the 4 is seen. Column 3 has a 2 at both ends, so its 4 cannot stand at either end – it must be in one of the two middle squares. From here the 3 above column 4 and the 3 to the right of row 4 settle the rest. Press Solve to compare your reasoning with the finished grid.</p>
+
+<h2>Common mistakes when entering a puzzle</h2>
+<ul>
+<li><strong>Clues on the wrong side.</strong> Top and bottom clues describe columns; left and right clues describe rows. A clue moved to the opposite side changes the whole line.</li>
+<li><strong>Clue shifted by one.</strong> Check that each clue sits exactly in line with its row or column.</li>
+<li><strong>Wrong grid size.</strong> A clue bigger than the grid size is impossible, so the pad only offers numbers up to the size you picked.</li>
+</ul>
+
+<h2>Practise without the solver</h2>
+<p>The quickest way to need a solver less is to play. <a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a> has endless grids with exactly one answer each, from Easy 4×4 to Expert 7×7, plus a daily puzzle. If you like grids where every number appears once per line, the <a href="/futoshiki-solver/">futoshiki solver</a> handles greater-than and less-than puzzles.</p>
+
+<h2>FAQ</h2>
+""" + faq_html(sksofaqs) + """
+<p class="disclaimer">Unofficial tool. Not affiliated with any newspaper, magazine or puzzle app. Skyscrapers is a general puzzle type. The solver runs entirely in your browser; your puzzle is not sent anywhere.</p>
+"""
+    page("/skyscrapers-solver/", "Skyscrapers Solver – Free Skyscraper Puzzle Answers",
+         "Free skyscrapers solver: type the edge clues of any skyscraper puzzle from 3×3 to 8×8, press Solve and get every height with a check that it is unique.",
+         body, f'<script src="/assets/skyscrapers-core.js?v={V}"></script>\n<script src="/assets/skyscrapers-solver.js?v={V}"></script>',
+         [faq_schema(sksofaqs), {"@context": "https://schema.org", "@type": "WebApplication", "name": "Skyscrapers Solver",
+          "url": DOMAIN + "/skyscrapers-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}])
+
     # ---------- Home ----------
     launch = datetime.date(2026, 11, 21)
     today_n = (datetime.date.today() - launch).days + 1
@@ -3127,7 +3294,9 @@ def build():
   <a class="card" href="/kakuro-solver/"><strong>Kakuro Solver</strong><small>Draw your grid and clues to see the finished kakuro.</small></a>
   <a class="card" href="/hashi-unlimited/"><strong>Hashi Unlimited</strong><small>Bridges puzzle: join the numbered islands with straight bridges. Easy to Expert & a daily.</small></a>
   <a class="card" href="/hashi-solver/"><strong>Hashi Solver</strong><small>Place your islands and see every bridge drawn.</small></a>
-  <a class="card" href="/futoshiki-unlimited/"><strong>Futoshiki Unlimited <span class="tag">New</span></strong><small>Fill the grid so no number repeats and every &lt; and &gt; sign is true. 4×4 to 7×7 & a daily.</small></a>
+  <a class="card" href="/skyscrapers-unlimited/"><strong>Skyscrapers Unlimited <span class="tag">New</span></strong><small>Place buildings so each row and column has every height once and the edge clues show how many you see. 4×4 to 7×7 & a daily.</small></a>
+  <a class="card" href="/skyscrapers-solver/"><strong>Skyscrapers Solver</strong><small>Type your edge clues to see the finished city.</small></a>
+  <a class="card" href="/futoshiki-unlimited/"><strong>Futoshiki Unlimited</strong><small>Fill the grid so no number repeats and every &lt; and &gt; sign is true. 4×4 to 7×7 & a daily.</small></a>
   <a class="card" href="/futoshiki-solver/"><strong>Futoshiki Solver</strong><small>Type your numbers and signs to see the finished grid.</small></a>
   <a class="card" href="/calcudoku-unlimited/"><strong>Calcudoku Unlimited</strong><small>KenKen-style maths grid: no repeats, every cage hits its target. 4×4 to 7×7 & a daily.</small></a>
   <a class="card" href="/calcudoku-solver/"><strong>Calcudoku Solver</strong><small>Draw your cages and targets to see the finished grid.</small></a>
@@ -3143,7 +3312,7 @@ def build():
 <li><strong>Always solvable</strong> puzzles, with hints and undo.</li>
 <li><strong>Fast and private</strong> – everything runs in your browser.</li>
 </ul>
-<p>Right now you can play <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, the newest daily number-merge puzzle, <a href="/queens-unlimited/">Queens Unlimited</a>, the colour-region logic puzzle with one queen per row, column and region, <a href="/tango-unlimited/">Tango Unlimited</a>, the sun-and-moon balance grid, <a href="/zip-unlimited/">Zip Unlimited</a>, the one-line path puzzle, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, the 6×6 number grid, <a href="/patches-unlimited/">Patches Unlimited</a>, the rectangle-splitting puzzle, <a href="/pips-unlimited/">Pips Unlimited</a>, the domino logic puzzle, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, the equation-guessing maths game, <a href="/mathler-unlimited/">Mathler Unlimited</a>, the target-number maths puzzle, <a href="/digits-unlimited/">Digits Unlimited</a>, the reach-the-target numbers game, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, the cross-out-to-match-the-totals grid, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic fill-the-squares picture logic puzzle, <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, the KenKen-style maths grid, <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a>, sudoku with cage sums, <a href="/kakuro-unlimited/">Kakuro Unlimited</a>, the number crossword, <a href="/hashi-unlimited/">Hashi Unlimited</a>, the bridges puzzle, and <a href="/futoshiki-unlimited/">Futoshiki Unlimited</a>, the greater-than/less-than grid – each with its own solver. More puzzle styles are on the way.</p>
+<p>Right now you can play <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, the newest daily number-merge puzzle, <a href="/queens-unlimited/">Queens Unlimited</a>, the colour-region logic puzzle with one queen per row, column and region, <a href="/tango-unlimited/">Tango Unlimited</a>, the sun-and-moon balance grid, <a href="/zip-unlimited/">Zip Unlimited</a>, the one-line path puzzle, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, the 6×6 number grid, <a href="/patches-unlimited/">Patches Unlimited</a>, the rectangle-splitting puzzle, <a href="/pips-unlimited/">Pips Unlimited</a>, the domino logic puzzle, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, the equation-guessing maths game, <a href="/mathler-unlimited/">Mathler Unlimited</a>, the target-number maths puzzle, <a href="/digits-unlimited/">Digits Unlimited</a>, the reach-the-target numbers game, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, the cross-out-to-match-the-totals grid, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic fill-the-squares picture logic puzzle, <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, the KenKen-style maths grid, <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a>, sudoku with cage sums, <a href="/kakuro-unlimited/">Kakuro Unlimited</a>, the number crossword, <a href="/hashi-unlimited/">Hashi Unlimited</a>, the bridges puzzle, <a href="/futoshiki-unlimited/">Futoshiki Unlimited</a>, the greater-than/less-than grid, and <a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a>, the building-heights logic grid – each with its own solver. More puzzle styles are on the way.</p>
 <h2 id="archive">Daily puzzle archive</h2>
 <p>Missed a day? Every daily puzzle we have published stays here. Pick a number to replay it – the ones you have solved on this device are ticked. Only today's puzzle counts towards your streak.</p>
 <ul class="archive" data-archive>{archive_html}</ul>
@@ -3162,7 +3331,7 @@ def build():
     # ---------- About / Contact / Privacy / Terms ----------
     page("/about/", "About Unlimited Dailies", "About Unlimited Dailies: free unlimited practice versions of popular daily puzzle games.", f"""
 <h1>About Unlimited Dailies</h1>
-<p>Unlimited Dailies is a small independent website that makes free, unlimited practice versions of popular daily puzzle styles. Our games are <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, a number-merge logic puzzle with a <a href="/sumbreak-solver/">solver</a> and a <a href="/how-to-play-sumbreak/">strategy guide</a>, <a href="/queens-unlimited/">Queens Unlimited</a>, a colour-region queen-placement puzzle with its own <a href="/queens-solver/">Queens solver</a>, <a href="/tango-unlimited/">Tango Unlimited</a>, a sun-and-moon binary grid with a <a href="/tango-solver/">Tango solver</a>, <a href="/zip-unlimited/">Zip Unlimited</a>, a numbered path puzzle with a <a href="/zip-solver/">Zip solver</a>, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, a 6×6 sudoku with a <a href="/mini-sudoku-solver/">Mini Sudoku solver</a>, <a href="/patches-unlimited/">Patches Unlimited</a>, a rectangle-splitting puzzle with a <a href="/patches-solver/">Patches solver</a>, <a href="/pips-unlimited/">Pips Unlimited</a>, a domino logic puzzle with a <a href="/pips-solver/">Pips solver</a>, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, an equation-guessing maths game with a <a href="/nerdle-solver/">Nerdle solver</a>, <a href="/mathler-unlimited/">Mathler Unlimited</a>, a target-number maths puzzle with a <a href="/mathler-solver/">Mathler solver</a>, <a href="/digits-unlimited/">Digits Unlimited</a>, a reach-the-target numbers game with a <a href="/digits-solver/">Digits solver</a>, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, a sum-grid puzzle with a <a href="/sumplete-solver/">Sumplete solver</a>, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic picture logic puzzle with a <a href="/nonogram-solver/">nonogram solver</a>, <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, a KenKen-style maths grid with a <a href="/calcudoku-solver/">calcudoku solver</a>, <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a>, sudoku with cage sums, with a <a href="/killer-sudoku-solver/">killer sudoku solver</a>, <a href="/kakuro-unlimited/">Kakuro Unlimited</a>, the number crossword, with a <a href="/kakuro-solver/">kakuro solver</a>, <a href="/hashi-unlimited/">Hashi Unlimited</a>, the bridges puzzle, with a <a href="/hashi-solver/">hashi solver</a>, and <a href="/futoshiki-unlimited/">Futoshiki Unlimited</a>, the inequality grid, with a <a href="/futoshiki-solver/">futoshiki solver</a>.</p>
+<p>Unlimited Dailies is a small independent website that makes free, unlimited practice versions of popular daily puzzle styles. Our games are <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, a number-merge logic puzzle with a <a href="/sumbreak-solver/">solver</a> and a <a href="/how-to-play-sumbreak/">strategy guide</a>, <a href="/queens-unlimited/">Queens Unlimited</a>, a colour-region queen-placement puzzle with its own <a href="/queens-solver/">Queens solver</a>, <a href="/tango-unlimited/">Tango Unlimited</a>, a sun-and-moon binary grid with a <a href="/tango-solver/">Tango solver</a>, <a href="/zip-unlimited/">Zip Unlimited</a>, a numbered path puzzle with a <a href="/zip-solver/">Zip solver</a>, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, a 6×6 sudoku with a <a href="/mini-sudoku-solver/">Mini Sudoku solver</a>, <a href="/patches-unlimited/">Patches Unlimited</a>, a rectangle-splitting puzzle with a <a href="/patches-solver/">Patches solver</a>, <a href="/pips-unlimited/">Pips Unlimited</a>, a domino logic puzzle with a <a href="/pips-solver/">Pips solver</a>, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, an equation-guessing maths game with a <a href="/nerdle-solver/">Nerdle solver</a>, <a href="/mathler-unlimited/">Mathler Unlimited</a>, a target-number maths puzzle with a <a href="/mathler-solver/">Mathler solver</a>, <a href="/digits-unlimited/">Digits Unlimited</a>, a reach-the-target numbers game with a <a href="/digits-solver/">Digits solver</a>, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, a sum-grid puzzle with a <a href="/sumplete-solver/">Sumplete solver</a>, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic picture logic puzzle with a <a href="/nonogram-solver/">nonogram solver</a>, <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, a KenKen-style maths grid with a <a href="/calcudoku-solver/">calcudoku solver</a>, <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a>, sudoku with cage sums, with a <a href="/killer-sudoku-solver/">killer sudoku solver</a>, <a href="/kakuro-unlimited/">Kakuro Unlimited</a>, the number crossword, with a <a href="/kakuro-solver/">kakuro solver</a>, <a href="/hashi-unlimited/">Hashi Unlimited</a>, the bridges puzzle, with a <a href="/hashi-solver/">hashi solver</a>, <a href="/futoshiki-unlimited/">Futoshiki Unlimited</a>, the inequality grid, with a <a href="/futoshiki-solver/">futoshiki solver</a>, and <a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a>, the building-heights puzzle, with a <a href="/skyscrapers-solver/">skyscrapers solver</a>.</p>
 <p>All puzzles are created by our own generator, and every board is checked to be solvable. The site is free to use and is supported by advertising.</p>
 <p>We are not affiliated with LinkedIn, Microsoft, The New York Times or any other game publisher. Game names are used only to describe the style of puzzle.</p>
 <p>Questions or ideas for the next game? <a href="/contact/">Contact us</a>.</p>
@@ -3218,6 +3387,7 @@ def build():
             ("/kakuro-unlimited/", "1.0"), ("/kakuro-solver/", "0.9"),
             ("/hashi-unlimited/", "1.0"), ("/hashi-solver/", "0.9"),
             ("/futoshiki-unlimited/", "1.0"), ("/futoshiki-solver/", "0.9"),
+            ("/skyscrapers-unlimited/", "1.0"), ("/skyscrapers-solver/", "0.9"),
             ("/about/", "0.3"), ("/contact/", "0.3"), ("/privacy-policy/", "0.2"), ("/terms/", "0.2")]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{DOMAIN}{u}</loc><lastmod>{TODAY}</lastmod><priority>{p}</priority></url>\n" for u, p in urls)

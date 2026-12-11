@@ -314,3 +314,11 @@ button.kblk{cursor:pointer}
 button.fs{margin:0;padding:0;border:0;background:none;cursor:pointer;width:100%;height:100%;min-height:24px;border-radius:4px}
 button.fs:hover{background:rgba(47,111,237,.12)}
 #fsolver .fs.tap{color:var(--muted)}
+.sgrid{--fn:7;display:grid;gap:3px;width:100%;max-width:420px;margin:10px auto;align-items:center;justify-items:center;user-select:none;-webkit-user-select:none}
+.sgrid .fcell{font-size:calc(min(92vw,420px)/var(--fn)*.46)}
+.sclue{box-sizing:border-box;width:100%;aspect-ratio:1;min-width:0;display:flex;align-items:center;justify-content:center;font:700 calc(min(92vw,420px)/var(--fn)*.4)/1 system-ui,sans-serif;color:var(--ink)}
+.sclue.ok{color:#18794e}
+.sclue.bad{color:#c4161c}
+button.sclue{margin:0;padding:0;border:1px dashed var(--line);border-radius:6px;background:none;cursor:pointer}
+button.sclue.tap{color:var(--muted)}
+button.sclue.sel{background:rgba(47,111,237,.18);color:var(--ink)}

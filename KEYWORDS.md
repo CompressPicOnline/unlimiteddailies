@@ -64,6 +64,11 @@ Daily check 2026-12-02 (data to 30 Nov): "sumbreak answer / sumbreak answers" (/
 
 2026-12-10 (Thursday full sweep, 28 days to 9 Dec, 175 query+page rows): new queries since last sweep – 'sumplete daily' (sumplete-unlimited 20, 2), 'sumplete' (18.5, 2), 'sumplete unlimited' (8.5, 2) → worked in: new FAQ + JSON-LD "Is there a daily Sumplete puzzle?" on /sumplete-unlimited/. 'nerdle answer' (www nerdle-solver 10.6, 57 impr), 'nerdle unlimited' (www 7, 34 impr), 'mathler answer today' (8.4, 52) – titles changed 4/7 Dec, recheck CTR 14 Dec. 'todays sumbreak' (solver 16.6, 5) – already covered in title/H1/H2 (ignore, no stuffing). 'nerdle hint(s)/help/clue today' (solver 35–55) – solver changed 8 Dec; possible guide later if it grows ('needs own page?' – not yet, low impressions). 'tango unlimited' (39, 8), 'pips unlimited' (47, 7) – need ranking work, not text. Ignore: 'custom nocle solution', 'zip ultimate', 'numberle unlimited', typos. No 4B guide page this week (no query with enough proven demand).
 
+## 2026-12-11 daily check
+- "nerdle unlimited" /nerdle-unlimited/ pos ~7, 45 impr, 0 clicks → title/meta rewritten (no daily limit, 6–10 squares, free) + 2 FAQ items (Mini-style lengths, daily reset).
+- "todays mathler answer"/"mathler answer today" /mathler-solver/ pos ~8, 0–1 clicks → title changed 7 Dec, re-check after 12 Dec.
+- "sumbreak" how-to pos 15 (41 impr) – page already has "What is Sumbreak?"; no change.
+
 ## Cannibalization
 
 | Date | Query | Kept page | Refocused page | What changed |

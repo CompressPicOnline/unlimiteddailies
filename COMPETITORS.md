@@ -269,3 +269,21 @@ Gap list 2026-12-08:
 - (a) They have, we lacked: clear, correct answer to "where does the = sign go" (wordauditor contradicts itself) → **closed today**: new FAQ + JSON-LD on /nerdle-solver/ with our own counted data (65,704 valid 8-square equations; = in 7th square 81%). Colours FAQ already on /nerdle-unlimited/ – not repeated on the solver (cannibalization).
 - (b) We are better: Pips – levels, daily + archive, hints, undo, streak, share, solver (pipsgame-dfa has none of these).
 - (c) Nobody does well: a kakuro solver where you draw your own grid with a uniqueness check → ours launched today with Kakuro Unlimited.
+
+## 2026-12-11 check (main run, Friday)
+
+Search Console (28 days to ~9 Dec): "sumbreak unlimited" /sumbreak-unlimited/ pos 11.4 (56 impr, 2 clicks; 8 Dec: 10.9); "how to play sumbreak" 5.5 (1 click); "sumbreak" how-to 15.0; "nerdle unlimited" 7.0 www / 7.9 non-www (45 impr, 0 clicks); "nerdle answer" 10.6 (www); "mathler answer today" 8.5 (54 impr, 1 click); "todays mathler answer" 7.8 (13 impr); "pips unlimited" 49.1 (was 46.7); "tango solver" 7.7; "queens unlimited" 43; "sumplete unlimited" 8.2; "digits solver" 4.5.
+
+| Keyword | Our pos today vs last | Non-official sites above us (WebSearch, not Google) | Likely reasons |
+|---|---|---|---|
+| nerdle unlimited | 7.0–7.9 (7.0) | nerdschalk guide (2022), wordle.global mathle unlimited | old big-domain guide; covers modes (Mini/Instant/Speed), reset time |
+| sumbreak unlimited | 11.4 (10.9) | search engine returned no Sumbreak sites | EMD competitors, older pages |
+| mathler solver | 10 (–) | mathler.com blog (official), unrelated maths-solver apps | official blog authority |
+| how to play sumbreak | 5.5 (5.7) | no relevant results | – |
+
+Fetched 11 Dec: **nerdschalk.com/nerdle-unlimited-how-to-play-more-nerdle-games-without-limits/** – H1 "Nerdle Unlimited: How to Play More Nerdle Games Without Limits"; ~2,200 words; H2 What is Nerdle / types of challenges / how to play unlimited (replay, URL date trick, Wayback) / Instant offline / first game date / FAQs; 3 FAQs (system date, Wayback, reset time); no playable game; dated Mar 2022 (methods likely stale).
+
+Gap list 2026-12-11:
+- (a) They have, we lacked: answer for shorter "Mini"-style equations and when the daily changes → **closed today**: 2 new FAQ items + JSON-LD on /nerdle-unlimited/ (Easy 6 / Medium 7 squares; our daily changes at midnight UTC). Nerdle Unlimited title/meta rewritten for CTR (pos ~7, 45 impr, 0 clicks).
+- (b) We are better: a real playable unlimited game with levels, daily, archive, hints, share (nerdschalk is only a text guide with outdated tricks).
+- (c) Nobody does well: a free skyscrapers solver where you type edge clues with a uniqueness check → launched today with Skyscrapers Unlimited.
