@@ -322,3 +322,14 @@ button.fs:hover{background:rgba(47,111,237,.12)}
 button.sclue{margin:0;padding:0;border:1px dashed var(--line);border-radius:6px;background:none;cursor:pointer}
 button.sclue.tap{color:var(--muted)}
 button.sclue.sel{background:rgba(47,111,237,.18);color:var(--ink)}
+.lgrid{--fn:7;display:grid;gap:2px;width:100%;max-width:440px;margin:10px auto;padding:2px;background:var(--ink);border-radius:6px;box-sizing:border-box;user-select:none;-webkit-user-select:none}
+.lcell{box-sizing:border-box;width:100%;aspect-ratio:1;min-width:0;margin:0;padding:0;border:0;border-radius:3px;background:var(--card);color:var(--muted);font:800 calc(min(92vw,440px)/var(--fn)*.42)/1 system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lcell.lit{background:#fde68a;color:#7a5c00}
+.lcell.blk{background:#1d2333;color:#fff;cursor:default}
+button.lcell.blk{cursor:pointer}
+.lcell.blk.ok{color:#5be39a}
+.lcell.blk.bad{color:#ff6b6b}
+.lcell.bad{background:#fca5a5}
+.lcell.sel{box-shadow:inset 0 0 0 3px var(--brand)}
+.lcell:focus-visible{outline:3px solid var(--brand);outline-offset:-3px}
+.bulb{display:block;width:58%;height:58%;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff7cc,#f5b400 60%,#b97f00);box-shadow:0 0 6px #f5b400}

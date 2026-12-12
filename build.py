@@ -7,10 +7,10 @@ SITE = "Unlimited Dailies"
 EMAIL = "contact@unlimiteddailies.com"
 TODAY = datetime.date.today().isoformat()
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
-V = "22"  # bump to bust asset cache
+V = "23"  # bump to bust asset cache
 INDEXNOW_KEY = "3753766b9ea89f1d1682ceed22f858eb"  # IndexNow key file served at /<key>.txt
 
-NAV = [("/sumbreak-unlimited/", "Sumbreak"), ("/queens-unlimited/", "Queens"), ("/tango-unlimited/", "Tango"), ("/zip-unlimited/", "Zip"), ("/mini-sudoku-unlimited/", "Mini Sudoku"), ("/patches-unlimited/", "Patches"), ("/pips-unlimited/", "Pips"), ("/nerdle-unlimited/", "Nerdle"), ("/mathler-unlimited/", "Mathler"), ("/digits-unlimited/", "Digits"), ("/sumplete-unlimited/", "Sumplete"), ("/nonogram-unlimited/", "Nonogram"), ("/calcudoku-unlimited/", "Calcudoku"), ("/killer-sudoku-unlimited/", "Killer Sudoku"), ("/kakuro-unlimited/", "Kakuro"), ("/hashi-unlimited/", "Hashi"), ("/futoshiki-unlimited/", "Futoshiki"), ("/skyscrapers-unlimited/", "Skyscrapers")]
+NAV = [("/sumbreak-unlimited/", "Sumbreak"), ("/queens-unlimited/", "Queens"), ("/tango-unlimited/", "Tango"), ("/zip-unlimited/", "Zip"), ("/mini-sudoku-unlimited/", "Mini Sudoku"), ("/patches-unlimited/", "Patches"), ("/pips-unlimited/", "Pips"), ("/nerdle-unlimited/", "Nerdle"), ("/mathler-unlimited/", "Mathler"), ("/digits-unlimited/", "Digits"), ("/sumplete-unlimited/", "Sumplete"), ("/nonogram-unlimited/", "Nonogram"), ("/calcudoku-unlimited/", "Calcudoku"), ("/killer-sudoku-unlimited/", "Killer Sudoku"), ("/kakuro-unlimited/", "Kakuro"), ("/hashi-unlimited/", "Hashi"), ("/futoshiki-unlimited/", "Futoshiki"), ("/skyscrapers-unlimited/", "Skyscrapers"), ("/light-up-unlimited/", "Light Up")]
 
 def head(title, desc, path, extra_schema=None, noindex=False):
     url = DOMAIN + path
@@ -62,7 +62,7 @@ def head(title, desc, path, extra_schema=None, noindex=False):
 
 FOOT = f"""</div></main>
 <footer class="site"><div class="wrap">
-<p><a href="/">Home</a><a href="/sumbreak-unlimited/">Sumbreak Unlimited</a><a href="/sumbreak-solver/">Sumbreak Solver</a><a href="/how-to-play-sumbreak/">How to Play Sumbreak</a><a href="/queens-unlimited/">Queens Unlimited</a><a href="/queens-solver/">Queens Solver</a><a href="/tango-unlimited/">Tango Unlimited</a><a href="/tango-solver/">Tango Solver</a><a href="/zip-unlimited/">Zip Unlimited</a><a href="/zip-solver/">Zip Solver</a><a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a><a href="/mini-sudoku-solver/">Mini Sudoku Solver</a><a href="/patches-unlimited/">Patches Unlimited</a><a href="/patches-solver/">Patches Solver</a><a href="/pips-unlimited/">Pips Unlimited</a><a href="/pips-solver/">Pips Solver</a><a href="/nerdle-unlimited/">Nerdle Unlimited</a><a href="/nerdle-solver/">Nerdle Solver</a><a href="/mathler-unlimited/">Mathler Unlimited</a><a href="/mathler-solver/">Mathler Solver</a><a href="/digits-unlimited/">Digits Unlimited</a><a href="/digits-solver/">Digits Solver</a><a href="/sumplete-unlimited/">Sumplete Unlimited</a><a href="/sumplete-solver/">Sumplete Solver</a><a href="/nonogram-unlimited/">Nonogram Unlimited</a><a href="/nonogram-solver/">Nonogram Solver</a><a href="/calcudoku-unlimited/">Calcudoku Unlimited</a><a href="/calcudoku-solver/">Calcudoku Solver</a><a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a><a href="/killer-sudoku-solver/">Killer Sudoku Solver</a><a href="/kakuro-unlimited/">Kakuro Unlimited</a><a href="/kakuro-solver/">Kakuro Solver</a><a href="/hashi-unlimited/">Hashi Unlimited</a><a href="/hashi-solver/">Hashi Solver</a><a href="/futoshiki-unlimited/">Futoshiki Unlimited</a><a href="/futoshiki-solver/">Futoshiki Solver</a><a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a><a href="/skyscrapers-solver/">Skyscrapers Solver</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></p>
+<p><a href="/">Home</a><a href="/sumbreak-unlimited/">Sumbreak Unlimited</a><a href="/sumbreak-solver/">Sumbreak Solver</a><a href="/how-to-play-sumbreak/">How to Play Sumbreak</a><a href="/queens-unlimited/">Queens Unlimited</a><a href="/queens-solver/">Queens Solver</a><a href="/tango-unlimited/">Tango Unlimited</a><a href="/tango-solver/">Tango Solver</a><a href="/zip-unlimited/">Zip Unlimited</a><a href="/zip-solver/">Zip Solver</a><a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a><a href="/mini-sudoku-solver/">Mini Sudoku Solver</a><a href="/patches-unlimited/">Patches Unlimited</a><a href="/patches-solver/">Patches Solver</a><a href="/pips-unlimited/">Pips Unlimited</a><a href="/pips-solver/">Pips Solver</a><a href="/nerdle-unlimited/">Nerdle Unlimited</a><a href="/nerdle-solver/">Nerdle Solver</a><a href="/mathler-unlimited/">Mathler Unlimited</a><a href="/mathler-solver/">Mathler Solver</a><a href="/digits-unlimited/">Digits Unlimited</a><a href="/digits-solver/">Digits Solver</a><a href="/sumplete-unlimited/">Sumplete Unlimited</a><a href="/sumplete-solver/">Sumplete Solver</a><a href="/nonogram-unlimited/">Nonogram Unlimited</a><a href="/nonogram-solver/">Nonogram Solver</a><a href="/calcudoku-unlimited/">Calcudoku Unlimited</a><a href="/calcudoku-solver/">Calcudoku Solver</a><a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a><a href="/killer-sudoku-solver/">Killer Sudoku Solver</a><a href="/kakuro-unlimited/">Kakuro Unlimited</a><a href="/kakuro-solver/">Kakuro Solver</a><a href="/hashi-unlimited/">Hashi Unlimited</a><a href="/hashi-solver/">Hashi Solver</a><a href="/futoshiki-unlimited/">Futoshiki Unlimited</a><a href="/futoshiki-solver/">Futoshiki Solver</a><a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a><a href="/skyscrapers-solver/">Skyscrapers Solver</a><a href="/light-up-unlimited/">Light Up Unlimited</a><a href="/light-up-solver/">Light Up Solver</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></p>
 <p>© {datetime.date.today().year} {SITE}. Free, unofficial practice puzzles. Not affiliated with, endorsed by or connected to LinkedIn Corporation, Microsoft, The New York Times Company or the makers of Nerdle or Mathler. "Sumbreak", "Queens", "Tango", "Zip", "Mini Sudoku", "Patches", "Pips", "Nerdle", "Mathler" and "Digits" are used only to describe puzzle styles.</p>
 </div></footer>
 """
@@ -3132,7 +3132,7 @@ def build():
     <a class="btn primary" data-next href="#" style="text-decoration:none;display:inline-block">Next puzzle</a>
     <button type="button" class="btn" data-share>Share result</button>
     <button type="button" class="btn" data-close>Close</button>
-    <p class="more-games">Try another game: <a href="/futoshiki-unlimited/">Futoshiki Unlimited</a> – the greater-than grid – <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a> or <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>.</p>
+    <p class="more-games">Try another game: <a href="/futoshiki-unlimited/">Futoshiki Unlimited</a> – the greater-than grid – <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a> or <a href="/light-up-unlimited/">Light Up Unlimited</a>.</p>
   </div>
 </div>
 """
@@ -3247,6 +3247,170 @@ def build():
           "url": DOMAIN + "/skyscrapers-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}])
 
+    # ---------- Light Up unlimited ----------
+    lufaqs = [
+        ("What is Light Up Unlimited?", "Light Up Unlimited is a free page where you can play as many Light Up puzzles as you like. Every grid is built by our own generator the moment you ask for it and checked by our solver, so you never run out and every puzzle has exactly one answer."),
+        ("How do you play Light Up?", "Put bulbs in white squares so that every white square is lit. A bulb shines along its row and column until it hits a black square or the edge. Two bulbs may never shine on each other, and a number on a black square tells you exactly how many bulbs touch it from above, below, left and right."),
+        ("Is Light Up the same as Akari?", "Yes. The puzzle is known in English as Light Up and in Japan as Akari; the rules are the same. Our version uses the standard rules with grids made by our own code."),
+        ("Does every puzzle have exactly one answer?", "Yes. Before a grid is shown, our solver searches every possible set of bulbs and keeps the grid only if exactly one of them works. You can solve every puzzle by logic without guessing."),
+        ("What is the difference between the levels?", "Easy is a 7×7 grid where every black square shows its number, Medium 8×8, Hard 9×9 and Expert 10×10. On harder levels most numbers are removed – only the ones needed for a single answer stay – so you need longer chains of reasoning. The daily Light Up puzzle is an 8×8 grid that is the same for everyone each day."),
+        ("What are the dots for?", "Tap a square twice to put a dot in it. A dot means you have decided that no bulb goes there. Dots are only a note for you, but they make the next steps much easier to see – especially next to 0s."),
+        ("Why do squares or numbers turn red?", "A white square turns red when its bulb shines on another bulb. A number turns red when it already touches too many bulbs or cannot reach its count any more, and green when it is exactly right."),
+        ("Is there a Light Up solver?", "Yes. In the <a href=\"/light-up-solver/\">Light Up solver</a> you draw the black squares and numbers of any puzzle from 5×5 to 14×14 and see where every bulb goes, with a check that the answer is unique."),
+        ("Is this connected to Nikoli or a puzzle app?", "No. Unlimited Dailies is an independent website and is not affiliated with Nikoli or with any newspaper, magazine or app that publishes Light Up or Akari puzzles. Every grid, the design and the text on this page are our own."),
+    ]
+    lugame_schema = {
+        "@context": "https://schema.org", "@type": ["VideoGame", "WebApplication"],
+        "name": "Light Up Unlimited", "url": DOMAIN + "/light-up-unlimited/",
+        "description": "Free unlimited Light Up (Akari-style) puzzles: place bulbs so every white square is lit, no two bulbs see each other and every number is matched. 7×7 to 10×10 and a daily puzzle.",
+        "applicationCategory": "GameApplication", "operatingSystem": "Any (web browser)",
+        "genre": ["Puzzle", "Logic puzzle"], "gamePlatform": "Web browser", "playMode": "SinglePlayer",
+        "isAccessibleForFree": True, "inLanguage": "en",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "publisher": {"@type": "Organization", "name": SITE, "url": DOMAIN}
+    }
+    lugame = """
+<div id="lgame" data-default="easy">
+  <div class="levels" role="group" aria-label="Choose difficulty">
+    <button type="button" data-level-btn="daily">Daily</button>
+    <button type="button" data-level-btn="easy">Easy</button>
+    <button type="button" data-level-btn="medium">Medium</button>
+    <button type="button" data-level-btn="hard">Hard</button>
+    <button type="button" data-level-btn="expert">Expert</button>
+  </div>
+  <div class="meta"><span data-puzzle-title>Loading…</span><span>⏱ <span data-timer>0:00</span></span></div>
+  <div class="lgrid" aria-label="Light Up grid: tap a white square to cycle bulb, dot and empty"></div>
+  <p class="game-msg" aria-live="polite"></p>
+  <div class="ctrl">
+    <button type="button" data-action="undo">↶ Undo</button>
+    <button type="button" data-action="restart">Restart</button>
+    <button type="button" data-action="hint">💡 Hint</button>
+    <button type="button" data-action="new">New puzzle →</button>
+  </div>
+  <p class="stats" data-stats></p>
+</div>
+<div class="modal" id="win-modal" hidden role="dialog" aria-modal="true" aria-labelledby="win-title">
+  <div class="card">
+    <h2 id="win-title" style="margin-top:0">✅ All lit up!</h2>
+    <p data-win-text></p>
+    <a class="btn primary" data-next href="#" style="text-decoration:none;display:inline-block">Next puzzle</a>
+    <button type="button" class="btn" data-share>Share result</button>
+    <button type="button" class="btn" data-close>Close</button>
+    <p class="more-games">Try another game: <a href="/hashi-unlimited/">Hashi Unlimited</a> – the bridges puzzle – <a href="/nonogram-unlimited/">Nonogram Unlimited</a> or <a href="/queens-unlimited/">Queens Unlimited</a>.</p>
+  </div>
+</div>
+"""
+    body = f"""
+<h1>Light Up Unlimited – Free Akari-Style Logic Puzzle</h1>
+<p class="lead">Place bulbs until every white square glows – but no bulb may shine on another, and the numbers on the black squares say how many bulbs touch them. Endless grids from 7×7 to 10×10, a daily puzzle, hints and undo – free, no sign-up.</p>
+{lugame}
+<div class="ad-slot"></div>
+<h2>How to play Light Up</h2>
+<ol>
+<li><strong>Light every white square.</strong> A bulb lights its own square and shines along its row and column until a black square or the edge stops it.</li>
+<li><strong>Bulbs must not see each other.</strong> Two bulbs in the same row or column with no black square between them are not allowed – both turn red.</li>
+<li><strong>Numbers count touching bulbs.</strong> A black square with a number has exactly that many bulbs directly above, below, left and right of it (not diagonally). Black squares without a number can have any number of bulbs around them.</li>
+<li><strong>Tap to play.</strong> One tap places a bulb, a second tap swaps it for a dot (your note that no bulb goes there), a third tap clears the square. On a computer, right-click places a dot straight away.</li>
+</ol>
+<p>Have a Light Up or Akari puzzle from a book or app that will not come out? Draw it in the <a href="/light-up-solver/">Light Up solver</a>.</p>
+
+<h2>Why play unlimited Light Up?</h2>
+<p>Light Up, also called Akari, is one of the classic Japanese pencil puzzles and a favourite of people who like Queens-style placement puzzles: you decide where a few pieces go, and each one rules out whole lines of the grid. The rules fit in three sentences, yet a 10×10 grid with only a handful of numbers can keep you thinking for twenty minutes. Puzzle books and apps usually give you one grid a day or lock the rest behind a subscription. Here every grid is generated on the spot and checked by our solver, so you can play as many as you like. Start on Easy, where every black square shows its number, move up to Medium once you finish without hints, and save Hard and Expert for a longer session. Every grid has its own number in the address bar, so you can send a friend the same puzzle and compare times.</p>
+<ul>
+<li><strong>Four levels</strong>: Easy 7×7, Medium 8×8, Hard 9×9 and Expert 10×10, plus a daily 8×8.</li>
+<li><strong>Exactly one answer</strong> for every grid, checked by our solver before you see it.</li>
+<li><strong>A daily Light Up puzzle</strong> of our own, the same for everyone, with a streak and an archive.</li>
+<li><strong>Live checking</strong>: lit squares glow yellow, clashing bulbs turn red, and numbers turn green when they are satisfied.</li>
+<li><strong>Undo, restart and hints</strong> – a hint removes your first wrong bulb or places a correct one.</li>
+<li><strong>Fast on any phone</strong>: grids are built in the background, so the page never freezes.</li>
+</ul>
+
+<h2>Light Up strategy: six tips</h2>
+<h3>1. Start with 0s and 4s</h3>
+<p>A 0 means none of its neighbours holds a bulb – put a dot on each of them. A 4 is the opposite: all four neighbours hold bulbs. A 3 in a corner or against a wall, and a 2 in a corner, work the same way: there are exactly as many free neighbours as the number asks for.</p>
+<h3>2. Count free neighbours</h3>
+<p>For every number, compare how many bulbs it still needs with how many of its neighbours could still take one. If they are equal, all of those squares get bulbs; if it already has enough bulbs, the rest get dots.</p>
+<h3>3. Find squares with only one way to be lit</h3>
+<p>Look at a dark square and list every square that could light it: itself plus the squares it can see along its row and column. If only one of them can still hold a bulb – the others are dots, or already see a bulb – that one must get a bulb. Corners boxed in by black squares are the best places to look.</p>
+<h3>4. One bulb per straight run</h3>
+<p>A run of white squares between two black squares can hold at most one bulb, because two bulbs in it would see each other. When a number needs a bulb in one of two squares that sit in the same run, you know the run's bulb is one of those two – every other square in the run gets a dot.</p>
+<h3>5. Watch diagonal pairs around a number</h3>
+<p>A 3 needs three of its four neighbours. Whichever one is left out, the squares diagonally next to the 3 are always lit by the bulbs around it, so they can never hold a bulb themselves – a quick source of dots. The same trick works for a 2 that sits against a wall.</p>
+<h3>6. Use dots generously</h3>
+<p>Most of the work in Light Up is deciding where bulbs cannot go. Dot every square you have ruled out; after a few dots, the squares with only one way to be lit (tip 3) start to appear on their own.</p>
+
+<h2>Worked example</h2>
+<p>Easy puzzle #1 is a 7×7 grid. In the top row there is a 1 with a <strong>0</strong> directly to its right, in column 6. The 0 forbids a bulb on its two white neighbours, so the top-right corner and the square below the 0 get dots. Now look at that corner again: it cannot hold a bulb and the black 0 blocks its row, so the only way to light it is a bulb somewhere lower down in column 7 – and because column 7 has no black squares, there will be exactly one bulb in it. The bottom-left corner tells the same story: the 0 beside it in the bottom row gives it a dot, so it must be lit from column 1. Next, the 1 in row 3, column 6 already has a dot above it and a black square below it, so its single bulb is either to its left or to its right. Every step is forced like this – keep dotting squares next to 0s and checking which dark squares have only one possible light, and the grid fills without a single guess.</p>
+
+<h2>Daily Light Up archive</h2>
+<p>Past daily puzzles stay playable here. Archive puzzles count towards your stats; only today's puzzle extends your streak.</p>
+{game_archive(datetime.date(2026, 12, 12), "/light-up-unlimited/")}
+
+<h2>Frequently asked questions</h2>
+{faq_html(lufaqs)}
+<p class="disclaimer">Unlimited Dailies is an independent website. It is not affiliated with, sponsored by or endorsed by Nikoli or any newspaper, magazine or puzzle publisher. Light Up (Akari) is a general puzzle type; every puzzle on this page is created by our own code.</p>
+"""
+    page("/light-up-unlimited/", "Light Up Unlimited – Free Akari-Style Logic Puzzle",
+         "Play Light Up (Akari) free and unlimited: place bulbs so every square is lit and no two bulbs meet. 7×7 to 10×10 grids, a daily puzzle, hints, no sign-up.",
+         body, f'<script src="/assets/lightup-core.js?v={V}"></script>\n<script src="/assets/lightup.js?v={V}"></script>', [lugame_schema, faq_schema(lufaqs)])
+
+    # ---------- Light Up solver ----------
+    lusofaqs = [
+        ("How do I enter my Light Up puzzle?", "Choose the grid size. Tap a square to select it, then press ⬛ for a black square, a number 0–4 for a black square with a number, or ⬜ to make it white again. Tapping the selected square a second time switches it between white and black, which is the quickest way to draw the black squares. Then press Solve."),
+        ("Which puzzles can it solve?", "Any Light Up or Akari puzzle with the standard rules – light every white square, no two bulbs in sight of each other, numbers count the bulbs next to them – from 5×5 to 14×14, with any mix of numbered and plain black squares."),
+        ("What if it says there is no answer?", "Then no set of bulbs fits the board you entered. Usually a number is wrong, or a black square is one place off. Compare each row with your puzzle and look closely at the numbers next to the edge."),
+        ("What if my puzzle has more than one answer?", "Published Light Up puzzles have exactly one answer. If your board allows several, the solver shows one and tells you, which usually means a number or a black square is missing."),
+        ("Stuck on today's puzzle in an app? Can I use it for just a hint?", "Yes. Enter the board, solve it, and copy only one bulb into your own grid, then carry on by yourself. The tips on the <a href=\"/light-up-unlimited/\">Light Up Unlimited</a> page explain the logic behind each step."),
+        ("Is my puzzle sent anywhere?", "No. The solver runs entirely in your browser, in the background so the page stays responsive. Nothing you enter is uploaded or stored."),
+    ]
+    body = """
+<h1>Light Up Solver – Find Every Bulb in Any Akari Puzzle</h1>
+<p class="lead">Draw the black squares and numbers of your Light Up puzzle, press Solve and see where every bulb goes – with a check that the answer is the only one.</p>
+<form id="lsolver" class="card" autocomplete="off">
+  <p><label>Grid size: <select name="size"><option value="5">5×5</option><option value="6">6×6</option><option value="7" selected>7×7</option><option value="8">8×8</option><option value="9">9×9</option><option value="10">10×10</option><option value="12">12×12</option><option value="14">14×14</option></select></label></p>
+  <div class="lgrid" aria-label="Your Light Up puzzle: tap a square, then choose white, black or a number"></div>
+  <div class="kpad" role="group" aria-label="Square type"></div>
+  <button class="btn primary" type="submit">Solve</button>
+  <button class="btn" type="button" data-example>Load example</button>
+  <button class="btn" type="button" data-clear>Clear</button>
+</form>
+<div id="lsolver-out" aria-live="polite"></div>
+<div class="ad-slot"></div>
+
+<h2>Stuck on a Light Up puzzle? Three steps to the answer</h2>
+<ol>
+<li><strong>Pick the size</strong> of your grid – the number of squares in one row.</li>
+<li><strong>Draw the black squares.</strong> Tap a square, then tap it again to turn it black, or press a number 0–4 on the pad for a numbered black square. On a keyboard, use the arrow keys, B for black, 0–4 for numbers and Backspace for white.</li>
+<li><strong>Press Solve.</strong> The bulbs appear and every lit square turns yellow. The message tells you whether this is the only answer.</li>
+</ol>
+
+<h2>How the solver works</h2>
+<p>The solver first works out, for every white square, which other squares it can see along its row and column. It then repeats three simple rules until nothing changes: a bulb puts every square it sees out of bounds for other bulbs; a number that already has enough bulbs rules out its other neighbours, and a number with exactly as many free neighbours as it still needs fills them all; and a dark square that can be lit from only one place forces a bulb there. When the rules stop, it picks the darkest square with the fewest ways to be lit, tries a bulb in one of those places and follows the consequences, stepping back if they lead to a contradiction. Even a 14×14 board usually takes a few milliseconds. Finally it looks for a second answer, which is how it can tell you whether your puzzle is unique.</p>
+
+<h2>Worked example</h2>
+<p>Press <em>Load example</em> to fill a 7×7 puzzle of our own with five numbers: a 1, two 3s, a 2 and a 0. The 0 in row 4 is the easiest start – its four neighbours get no bulb. The two 3s each need three of their four neighbours, so the squares diagonally next to them are lit by those bulbs and can never hold one themselves. The 2 in row 5 sits between the two 3s and shares neighbours with both, which pins down which side of each 3 stays empty. From there, the corners settle the rest. Press Solve to check: the answer has 11 bulbs, and the solver confirms it is the only one.</p>
+
+<h2>Common mistakes when entering a puzzle</h2>
+<ul>
+<li><strong>A number on the wrong square.</strong> Numbers sit on black squares and count only the four squares next to them, not diagonals – check that each one is in the right place.</li>
+<li><strong>A missing black square.</strong> One white square too many joins two runs and can make the board impossible. Count the black squares in each row.</li>
+<li><strong>Wrong grid size.</strong> Pick the size before drawing; changing it clears the board.</li>
+</ul>
+
+<h2>Practise without the solver</h2>
+<p>The quickest way to need a solver less is to play. <a href="/light-up-unlimited/">Light Up Unlimited</a> has endless grids with exactly one answer each, from Easy 7×7 to Expert 10×10, plus a daily puzzle. If you enjoy placing pieces so they never see each other, the <a href="/queens-solver/">Queens solver</a> handles one-queen-per-region boards.</p>
+
+<h2>FAQ</h2>
+""" + faq_html(lusofaqs) + """
+<p class="disclaimer">Unofficial tool. Not affiliated with Nikoli or any newspaper, magazine or puzzle app. Light Up (Akari) is a general puzzle type. The solver runs entirely in your browser; your puzzle is not sent anywhere.</p>
+"""
+    page("/light-up-solver/", "Light Up Solver – Free Akari Puzzle Answers",
+         "Free Light Up solver: draw the black squares and numbers of any Akari puzzle from 5×5 to 14×14, press Solve and see every bulb, with a uniqueness check.",
+         body, f'<script src="/assets/lightup-core.js?v={V}"></script>\n<script src="/assets/lightup-solver.js?v={V}"></script>',
+         [faq_schema(lusofaqs), {"@context": "https://schema.org", "@type": "WebApplication", "name": "Light Up Solver",
+          "url": DOMAIN + "/light-up-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}])
+
     # ---------- Home ----------
     launch = datetime.date(2026, 11, 21)
     today_n = (datetime.date.today() - launch).days + 1
@@ -3294,7 +3458,9 @@ def build():
   <a class="card" href="/kakuro-solver/"><strong>Kakuro Solver</strong><small>Draw your grid and clues to see the finished kakuro.</small></a>
   <a class="card" href="/hashi-unlimited/"><strong>Hashi Unlimited</strong><small>Bridges puzzle: join the numbered islands with straight bridges. Easy to Expert & a daily.</small></a>
   <a class="card" href="/hashi-solver/"><strong>Hashi Solver</strong><small>Place your islands and see every bridge drawn.</small></a>
-  <a class="card" href="/skyscrapers-unlimited/"><strong>Skyscrapers Unlimited <span class="tag">New</span></strong><small>Place buildings so each row and column has every height once and the edge clues show how many you see. 4×4 to 7×7 & a daily.</small></a>
+  <a class="card" href="/light-up-unlimited/"><strong>Light Up Unlimited <span class="tag">New</span></strong><small>Place bulbs so every white square is lit, no two bulbs see each other and every number fits. 7×7 to 10×10 & a daily.</small></a>
+  <a class="card" href="/light-up-solver/"><strong>Light Up Solver</strong><small>Draw your black squares and numbers to see every bulb.</small></a>
+  <a class="card" href="/skyscrapers-unlimited/"><strong>Skyscrapers Unlimited</strong><small>Place buildings so each row and column has every height once and the edge clues show how many you see. 4×4 to 7×7 & a daily.</small></a>
   <a class="card" href="/skyscrapers-solver/"><strong>Skyscrapers Solver</strong><small>Type your edge clues to see the finished city.</small></a>
   <a class="card" href="/futoshiki-unlimited/"><strong>Futoshiki Unlimited</strong><small>Fill the grid so no number repeats and every &lt; and &gt; sign is true. 4×4 to 7×7 & a daily.</small></a>
   <a class="card" href="/futoshiki-solver/"><strong>Futoshiki Solver</strong><small>Type your numbers and signs to see the finished grid.</small></a>
@@ -3312,7 +3478,7 @@ def build():
 <li><strong>Always solvable</strong> puzzles, with hints and undo.</li>
 <li><strong>Fast and private</strong> – everything runs in your browser.</li>
 </ul>
-<p>Right now you can play <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, the newest daily number-merge puzzle, <a href="/queens-unlimited/">Queens Unlimited</a>, the colour-region logic puzzle with one queen per row, column and region, <a href="/tango-unlimited/">Tango Unlimited</a>, the sun-and-moon balance grid, <a href="/zip-unlimited/">Zip Unlimited</a>, the one-line path puzzle, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, the 6×6 number grid, <a href="/patches-unlimited/">Patches Unlimited</a>, the rectangle-splitting puzzle, <a href="/pips-unlimited/">Pips Unlimited</a>, the domino logic puzzle, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, the equation-guessing maths game, <a href="/mathler-unlimited/">Mathler Unlimited</a>, the target-number maths puzzle, <a href="/digits-unlimited/">Digits Unlimited</a>, the reach-the-target numbers game, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, the cross-out-to-match-the-totals grid, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic fill-the-squares picture logic puzzle, <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, the KenKen-style maths grid, <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a>, sudoku with cage sums, <a href="/kakuro-unlimited/">Kakuro Unlimited</a>, the number crossword, <a href="/hashi-unlimited/">Hashi Unlimited</a>, the bridges puzzle, <a href="/futoshiki-unlimited/">Futoshiki Unlimited</a>, the greater-than/less-than grid, and <a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a>, the building-heights logic grid – each with its own solver. More puzzle styles are on the way.</p>
+<p>Right now you can play <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, the newest daily number-merge puzzle, <a href="/queens-unlimited/">Queens Unlimited</a>, the colour-region logic puzzle with one queen per row, column and region, <a href="/tango-unlimited/">Tango Unlimited</a>, the sun-and-moon balance grid, <a href="/zip-unlimited/">Zip Unlimited</a>, the one-line path puzzle, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, the 6×6 number grid, <a href="/patches-unlimited/">Patches Unlimited</a>, the rectangle-splitting puzzle, <a href="/pips-unlimited/">Pips Unlimited</a>, the domino logic puzzle, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, the equation-guessing maths game, <a href="/mathler-unlimited/">Mathler Unlimited</a>, the target-number maths puzzle, <a href="/digits-unlimited/">Digits Unlimited</a>, the reach-the-target numbers game, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, the cross-out-to-match-the-totals grid, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic fill-the-squares picture logic puzzle, <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, the KenKen-style maths grid, <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a>, sudoku with cage sums, <a href="/kakuro-unlimited/">Kakuro Unlimited</a>, the number crossword, <a href="/hashi-unlimited/">Hashi Unlimited</a>, the bridges puzzle, <a href="/futoshiki-unlimited/">Futoshiki Unlimited</a>, the greater-than/less-than grid, <a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a>, the building-heights logic grid, and <a href="/light-up-unlimited/">Light Up Unlimited</a>, the Akari-style bulb puzzle – each with its own solver. More puzzle styles are on the way.</p>
 <h2 id="archive">Daily puzzle archive</h2>
 <p>Missed a day? Every daily puzzle we have published stays here. Pick a number to replay it – the ones you have solved on this device are ticked. Only today's puzzle counts towards your streak.</p>
 <ul class="archive" data-archive>{archive_html}</ul>
@@ -3331,7 +3497,7 @@ def build():
     # ---------- About / Contact / Privacy / Terms ----------
     page("/about/", "About Unlimited Dailies", "About Unlimited Dailies: free unlimited practice versions of popular daily puzzle games.", f"""
 <h1>About Unlimited Dailies</h1>
-<p>Unlimited Dailies is a small independent website that makes free, unlimited practice versions of popular daily puzzle styles. Our games are <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, a number-merge logic puzzle with a <a href="/sumbreak-solver/">solver</a> and a <a href="/how-to-play-sumbreak/">strategy guide</a>, <a href="/queens-unlimited/">Queens Unlimited</a>, a colour-region queen-placement puzzle with its own <a href="/queens-solver/">Queens solver</a>, <a href="/tango-unlimited/">Tango Unlimited</a>, a sun-and-moon binary grid with a <a href="/tango-solver/">Tango solver</a>, <a href="/zip-unlimited/">Zip Unlimited</a>, a numbered path puzzle with a <a href="/zip-solver/">Zip solver</a>, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, a 6×6 sudoku with a <a href="/mini-sudoku-solver/">Mini Sudoku solver</a>, <a href="/patches-unlimited/">Patches Unlimited</a>, a rectangle-splitting puzzle with a <a href="/patches-solver/">Patches solver</a>, <a href="/pips-unlimited/">Pips Unlimited</a>, a domino logic puzzle with a <a href="/pips-solver/">Pips solver</a>, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, an equation-guessing maths game with a <a href="/nerdle-solver/">Nerdle solver</a>, <a href="/mathler-unlimited/">Mathler Unlimited</a>, a target-number maths puzzle with a <a href="/mathler-solver/">Mathler solver</a>, <a href="/digits-unlimited/">Digits Unlimited</a>, a reach-the-target numbers game with a <a href="/digits-solver/">Digits solver</a>, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, a sum-grid puzzle with a <a href="/sumplete-solver/">Sumplete solver</a>, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic picture logic puzzle with a <a href="/nonogram-solver/">nonogram solver</a>, <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, a KenKen-style maths grid with a <a href="/calcudoku-solver/">calcudoku solver</a>, <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a>, sudoku with cage sums, with a <a href="/killer-sudoku-solver/">killer sudoku solver</a>, <a href="/kakuro-unlimited/">Kakuro Unlimited</a>, the number crossword, with a <a href="/kakuro-solver/">kakuro solver</a>, <a href="/hashi-unlimited/">Hashi Unlimited</a>, the bridges puzzle, with a <a href="/hashi-solver/">hashi solver</a>, <a href="/futoshiki-unlimited/">Futoshiki Unlimited</a>, the inequality grid, with a <a href="/futoshiki-solver/">futoshiki solver</a>, and <a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a>, the building-heights puzzle, with a <a href="/skyscrapers-solver/">skyscrapers solver</a>.</p>
+<p>Unlimited Dailies is a small independent website that makes free, unlimited practice versions of popular daily puzzle styles. Our games are <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, a number-merge logic puzzle with a <a href="/sumbreak-solver/">solver</a> and a <a href="/how-to-play-sumbreak/">strategy guide</a>, <a href="/queens-unlimited/">Queens Unlimited</a>, a colour-region queen-placement puzzle with its own <a href="/queens-solver/">Queens solver</a>, <a href="/tango-unlimited/">Tango Unlimited</a>, a sun-and-moon binary grid with a <a href="/tango-solver/">Tango solver</a>, <a href="/zip-unlimited/">Zip Unlimited</a>, a numbered path puzzle with a <a href="/zip-solver/">Zip solver</a>, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, a 6×6 sudoku with a <a href="/mini-sudoku-solver/">Mini Sudoku solver</a>, <a href="/patches-unlimited/">Patches Unlimited</a>, a rectangle-splitting puzzle with a <a href="/patches-solver/">Patches solver</a>, <a href="/pips-unlimited/">Pips Unlimited</a>, a domino logic puzzle with a <a href="/pips-solver/">Pips solver</a>, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, an equation-guessing maths game with a <a href="/nerdle-solver/">Nerdle solver</a>, <a href="/mathler-unlimited/">Mathler Unlimited</a>, a target-number maths puzzle with a <a href="/mathler-solver/">Mathler solver</a>, <a href="/digits-unlimited/">Digits Unlimited</a>, a reach-the-target numbers game with a <a href="/digits-solver/">Digits solver</a>, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, a sum-grid puzzle with a <a href="/sumplete-solver/">Sumplete solver</a>, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic picture logic puzzle with a <a href="/nonogram-solver/">nonogram solver</a>, <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, a KenKen-style maths grid with a <a href="/calcudoku-solver/">calcudoku solver</a>, <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a>, sudoku with cage sums, with a <a href="/killer-sudoku-solver/">killer sudoku solver</a>, <a href="/kakuro-unlimited/">Kakuro Unlimited</a>, the number crossword, with a <a href="/kakuro-solver/">kakuro solver</a>, <a href="/hashi-unlimited/">Hashi Unlimited</a>, the bridges puzzle, with a <a href="/hashi-solver/">hashi solver</a>, <a href="/futoshiki-unlimited/">Futoshiki Unlimited</a>, the inequality grid, with a <a href="/futoshiki-solver/">futoshiki solver</a>, <a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a>, the building-heights puzzle, with a <a href="/skyscrapers-solver/">skyscrapers solver</a>, and <a href="/light-up-unlimited/">Light Up Unlimited</a>, the Akari-style bulb puzzle, with a <a href="/light-up-solver/">Light Up solver</a>.</p>
 <p>All puzzles are created by our own generator, and every board is checked to be solvable. The site is free to use and is supported by advertising.</p>
 <p>We are not affiliated with LinkedIn, Microsoft, The New York Times or any other game publisher. Game names are used only to describe the style of puzzle.</p>
 <p>Questions or ideas for the next game? <a href="/contact/">Contact us</a>.</p>
@@ -3388,6 +3554,7 @@ def build():
             ("/hashi-unlimited/", "1.0"), ("/hashi-solver/", "0.9"),
             ("/futoshiki-unlimited/", "1.0"), ("/futoshiki-solver/", "0.9"),
             ("/skyscrapers-unlimited/", "1.0"), ("/skyscrapers-solver/", "0.9"),
+            ("/light-up-unlimited/", "1.0"), ("/light-up-solver/", "0.9"),
             ("/about/", "0.3"), ("/contact/", "0.3"), ("/privacy-policy/", "0.2"), ("/terms/", "0.2")]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{DOMAIN}{u}</loc><lastmod>{TODAY}</lastmod><priority>{p}</priority></url>\n" for u, p in urls)

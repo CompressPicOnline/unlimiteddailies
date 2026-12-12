@@ -69,6 +69,9 @@ Daily check 2026-12-02 (data to 30 Nov): "sumbreak answer / sumbreak answers" (/
 - "todays mathler answer"/"mathler answer today" /mathler-solver/ pos ~8, 0–1 clicks → title changed 7 Dec, re-check after 12 Dec.
 - "sumbreak" how-to pos 15 (41 impr) – page already has "What is Sumbreak?"; no change.
 
+## 2026-12-12 daily check (data to 10 Dec)
+- No new query at pos 2–30 with ≥3 impressions on a page unchanged for 5+ days that is not already covered (sumbreak answer/solver/puzzles, nerdle answer finder, sumplete daily already worked in; mathler/nerdle solver titles from 7 Dec – CTR recheck 14 Dec). No keyword edits today.
+
 ## Cannibalization
 
 | Date | Query | Kept page | Refocused page | What changed |
