@@ -333,3 +333,15 @@ button.lcell.blk{cursor:pointer}
 .lcell.sel{box-shadow:inset 0 0 0 3px var(--brand)}
 .lcell:focus-visible{outline:3px solid var(--brand);outline-offset:-3px}
 .bulb{display:block;width:58%;height:58%;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff7cc,#f5b400 60%,#b97f00);box-shadow:0 0 6px #f5b400}
+.slgrid{width:100%;max-width:440px;margin:10px auto;background:var(--card);border:1px solid var(--line);border-radius:10px;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.slgrid svg{display:block;width:100%;height:auto}
+.slgrid:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.slcell{fill:transparent;cursor:pointer}
+.slcell.sel{fill:var(--brand);fill-opacity:.18}
+.slclue{font:700 6px system-ui,sans-serif;text-anchor:middle;dominant-baseline:central;fill:var(--ink);pointer-events:none}
+.slclue.ok{fill:var(--ok)}
+.slclue.bad{fill:#e5484d}
+.slline{stroke:var(--brand);stroke-width:1.5;stroke-linecap:round;pointer-events:none}
+.slx{stroke:#e5484d;stroke-width:.55;fill:none;pointer-events:none}
+.slhit{stroke:transparent;stroke-width:6;cursor:pointer}
+.sldot{fill:var(--ink);pointer-events:none}

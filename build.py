@@ -7,10 +7,10 @@ SITE = "Unlimited Dailies"
 EMAIL = "contact@unlimiteddailies.com"
 TODAY = datetime.date.today().isoformat()
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
-V = "23"  # bump to bust asset cache
+V = "24"  # bump to bust asset cache
 INDEXNOW_KEY = "3753766b9ea89f1d1682ceed22f858eb"  # IndexNow key file served at /<key>.txt
 
-NAV = [("/sumbreak-unlimited/", "Sumbreak"), ("/queens-unlimited/", "Queens"), ("/tango-unlimited/", "Tango"), ("/zip-unlimited/", "Zip"), ("/mini-sudoku-unlimited/", "Mini Sudoku"), ("/patches-unlimited/", "Patches"), ("/pips-unlimited/", "Pips"), ("/nerdle-unlimited/", "Nerdle"), ("/mathler-unlimited/", "Mathler"), ("/digits-unlimited/", "Digits"), ("/sumplete-unlimited/", "Sumplete"), ("/nonogram-unlimited/", "Nonogram"), ("/calcudoku-unlimited/", "Calcudoku"), ("/killer-sudoku-unlimited/", "Killer Sudoku"), ("/kakuro-unlimited/", "Kakuro"), ("/hashi-unlimited/", "Hashi"), ("/futoshiki-unlimited/", "Futoshiki"), ("/skyscrapers-unlimited/", "Skyscrapers"), ("/light-up-unlimited/", "Light Up")]
+NAV = [("/sumbreak-unlimited/", "Sumbreak"), ("/queens-unlimited/", "Queens"), ("/tango-unlimited/", "Tango"), ("/zip-unlimited/", "Zip"), ("/mini-sudoku-unlimited/", "Mini Sudoku"), ("/patches-unlimited/", "Patches"), ("/pips-unlimited/", "Pips"), ("/nerdle-unlimited/", "Nerdle"), ("/mathler-unlimited/", "Mathler"), ("/digits-unlimited/", "Digits"), ("/sumplete-unlimited/", "Sumplete"), ("/nonogram-unlimited/", "Nonogram"), ("/calcudoku-unlimited/", "Calcudoku"), ("/killer-sudoku-unlimited/", "Killer Sudoku"), ("/kakuro-unlimited/", "Kakuro"), ("/hashi-unlimited/", "Hashi"), ("/futoshiki-unlimited/", "Futoshiki"), ("/skyscrapers-unlimited/", "Skyscrapers"), ("/light-up-unlimited/", "Light Up"), ("/slitherlink-unlimited/", "Slitherlink")]
 
 def head(title, desc, path, extra_schema=None, noindex=False):
     url = DOMAIN + path
@@ -62,7 +62,7 @@ def head(title, desc, path, extra_schema=None, noindex=False):
 
 FOOT = f"""</div></main>
 <footer class="site"><div class="wrap">
-<p><a href="/">Home</a><a href="/sumbreak-unlimited/">Sumbreak Unlimited</a><a href="/sumbreak-solver/">Sumbreak Solver</a><a href="/how-to-play-sumbreak/">How to Play Sumbreak</a><a href="/queens-unlimited/">Queens Unlimited</a><a href="/queens-solver/">Queens Solver</a><a href="/tango-unlimited/">Tango Unlimited</a><a href="/tango-solver/">Tango Solver</a><a href="/zip-unlimited/">Zip Unlimited</a><a href="/zip-solver/">Zip Solver</a><a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a><a href="/mini-sudoku-solver/">Mini Sudoku Solver</a><a href="/patches-unlimited/">Patches Unlimited</a><a href="/patches-solver/">Patches Solver</a><a href="/pips-unlimited/">Pips Unlimited</a><a href="/pips-solver/">Pips Solver</a><a href="/nerdle-unlimited/">Nerdle Unlimited</a><a href="/nerdle-solver/">Nerdle Solver</a><a href="/mathler-unlimited/">Mathler Unlimited</a><a href="/mathler-solver/">Mathler Solver</a><a href="/digits-unlimited/">Digits Unlimited</a><a href="/digits-solver/">Digits Solver</a><a href="/sumplete-unlimited/">Sumplete Unlimited</a><a href="/sumplete-solver/">Sumplete Solver</a><a href="/nonogram-unlimited/">Nonogram Unlimited</a><a href="/nonogram-solver/">Nonogram Solver</a><a href="/calcudoku-unlimited/">Calcudoku Unlimited</a><a href="/calcudoku-solver/">Calcudoku Solver</a><a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a><a href="/killer-sudoku-solver/">Killer Sudoku Solver</a><a href="/kakuro-unlimited/">Kakuro Unlimited</a><a href="/kakuro-solver/">Kakuro Solver</a><a href="/hashi-unlimited/">Hashi Unlimited</a><a href="/hashi-solver/">Hashi Solver</a><a href="/futoshiki-unlimited/">Futoshiki Unlimited</a><a href="/futoshiki-solver/">Futoshiki Solver</a><a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a><a href="/skyscrapers-solver/">Skyscrapers Solver</a><a href="/light-up-unlimited/">Light Up Unlimited</a><a href="/light-up-solver/">Light Up Solver</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></p>
+<p><a href="/">Home</a><a href="/sumbreak-unlimited/">Sumbreak Unlimited</a><a href="/sumbreak-solver/">Sumbreak Solver</a><a href="/how-to-play-sumbreak/">How to Play Sumbreak</a><a href="/queens-unlimited/">Queens Unlimited</a><a href="/queens-solver/">Queens Solver</a><a href="/tango-unlimited/">Tango Unlimited</a><a href="/tango-solver/">Tango Solver</a><a href="/zip-unlimited/">Zip Unlimited</a><a href="/zip-solver/">Zip Solver</a><a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a><a href="/mini-sudoku-solver/">Mini Sudoku Solver</a><a href="/patches-unlimited/">Patches Unlimited</a><a href="/patches-solver/">Patches Solver</a><a href="/pips-unlimited/">Pips Unlimited</a><a href="/pips-solver/">Pips Solver</a><a href="/nerdle-unlimited/">Nerdle Unlimited</a><a href="/nerdle-solver/">Nerdle Solver</a><a href="/mathler-unlimited/">Mathler Unlimited</a><a href="/mathler-solver/">Mathler Solver</a><a href="/digits-unlimited/">Digits Unlimited</a><a href="/digits-solver/">Digits Solver</a><a href="/sumplete-unlimited/">Sumplete Unlimited</a><a href="/sumplete-solver/">Sumplete Solver</a><a href="/nonogram-unlimited/">Nonogram Unlimited</a><a href="/nonogram-solver/">Nonogram Solver</a><a href="/calcudoku-unlimited/">Calcudoku Unlimited</a><a href="/calcudoku-solver/">Calcudoku Solver</a><a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a><a href="/killer-sudoku-solver/">Killer Sudoku Solver</a><a href="/kakuro-unlimited/">Kakuro Unlimited</a><a href="/kakuro-solver/">Kakuro Solver</a><a href="/hashi-unlimited/">Hashi Unlimited</a><a href="/hashi-solver/">Hashi Solver</a><a href="/futoshiki-unlimited/">Futoshiki Unlimited</a><a href="/futoshiki-solver/">Futoshiki Solver</a><a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a><a href="/skyscrapers-solver/">Skyscrapers Solver</a><a href="/light-up-unlimited/">Light Up Unlimited</a><a href="/light-up-solver/">Light Up Solver</a><a href="/slitherlink-unlimited/">Slitherlink Unlimited</a><a href="/slitherlink-solver/">Slitherlink Solver</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></p>
 <p>© {datetime.date.today().year} {SITE}. Free, unofficial practice puzzles. Not affiliated with, endorsed by or connected to LinkedIn Corporation, Microsoft, The New York Times Company or the makers of Nerdle or Mathler. "Sumbreak", "Queens", "Tango", "Zip", "Mini Sudoku", "Patches", "Pips", "Nerdle", "Mathler" and "Digits" are used only to describe puzzle styles.</p>
 </div></footer>
 """
@@ -1922,7 +1922,7 @@ def build():
 <p class="disclaimer">Unofficial tool. Not affiliated with The New York Times Company. The solver runs entirely in your browser; your numbers are not sent anywhere.</p>
 """
     page("/digits-solver/", "Digits Solver – Today's Digits Answer, Step by Step",
-         "Free Digits solver: enter your six numbers and the target to get the shortest + − × ÷ solution, or the closest number when it cannot be made.",
+         "Free Digits solver: type your six numbers and the target, get the shortest + − × ÷ answer in a second (or the closest number). No sign-up.",
          body, f'<script src="/assets/digits-core.js?v={V}"></script>\n<script src="/assets/digits-solver.js?v={V}"></script>',
          [faq_schema(dsfaqs), {"@context": "https://schema.org", "@type": "WebApplication", "name": "Digits Solver",
           "url": DOMAIN + "/digits-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
@@ -3296,7 +3296,7 @@ def build():
     <a class="btn primary" data-next href="#" style="text-decoration:none;display:inline-block">Next puzzle</a>
     <button type="button" class="btn" data-share>Share result</button>
     <button type="button" class="btn" data-close>Close</button>
-    <p class="more-games">Try another game: <a href="/hashi-unlimited/">Hashi Unlimited</a> – the bridges puzzle – <a href="/nonogram-unlimited/">Nonogram Unlimited</a> or <a href="/queens-unlimited/">Queens Unlimited</a>.</p>
+    <p class="more-games">Try another game: <a href="/slitherlink-unlimited/">Slitherlink Unlimited</a> – the loop puzzle – <a href="/hashi-unlimited/">Hashi Unlimited</a> or <a href="/nonogram-unlimited/">Nonogram Unlimited</a>.</p>
   </div>
 </div>
 """
@@ -3411,6 +3411,169 @@ def build():
           "url": DOMAIN + "/light-up-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}])
 
+    # ---------- Slitherlink unlimited ----------
+    slfaqs = [
+        ("What is Slitherlink Unlimited?", "Slitherlink Unlimited is a free page where you can play as many Slitherlink puzzles as you like. Every grid is built by our own generator when you ask for it and checked by our solver, so you never run out and every puzzle has exactly one answer."),
+        ("How do you play Slitherlink?", "Join the dots with horizontal and vertical lines to make one closed loop. The loop never crosses or touches itself and has no loose ends. A number in a square tells you how many of that square's four sides are part of the loop; squares without a number can have any number of sides used."),
+        ("Is Slitherlink the same as Loop the Loop or Fences?", "Yes. The same puzzle is sold under several names, including Loop the Loop, Fences, Takegaki and Loopy. The rules are identical; our version uses those standard rules with grids made by our own code."),
+        ("Does every puzzle have exactly one answer?", "Yes. Before a grid is shown, our solver searches for every loop that fits the numbers and keeps the grid only if exactly one does. You can solve every puzzle by logic without guessing."),
+        ("What is the difference between the levels?", "Easy is a 5×5 grid with plenty of numbers, Medium 6×6, Hard 8×8 and Expert 10×10. On harder levels most numbers are removed – only the ones needed for a single answer stay – so you need longer chains of reasoning. The daily Slitherlink is a 7×7 grid that is the same for everyone each day."),
+        ("What are the × marks for?", "Tap a gap twice to put a small × on it. An × is your note that the loop does not pass there. Marking every side around a 0 with an × is the usual first move, and crosses make the forced lines much easier to see."),
+        ("Why do numbers turn green or red?", "A number turns green when exactly that many of its sides are lines, and red when it has too many lines or too many crosses to reach its count. The puzzle is solved when the lines form one closed loop and every number is green."),
+        ("Is there a Slitherlink solver?", "Yes. In the <a href=\"/slitherlink-solver/\">Slitherlink solver</a> you type the numbers of any puzzle from 4×4 to 12×12 and see the whole loop, with a check that the answer is unique."),
+        ("Is this connected to Nikoli or a puzzle app?", "No. Unlimited Dailies is an independent website and is not affiliated with Nikoli or with any newspaper, magazine or app that publishes Slitherlink puzzles. Every grid, the design and the text on this page are our own."),
+    ]
+    slgame_schema = {
+        "@context": "https://schema.org", "@type": ["VideoGame", "WebApplication"],
+        "name": "Slitherlink Unlimited", "url": DOMAIN + "/slitherlink-unlimited/",
+        "description": "Free unlimited Slitherlink puzzles: draw one closed loop through the dots so every number counts its lines. 5×5 to 10×10 grids and a daily puzzle.",
+        "applicationCategory": "GameApplication", "operatingSystem": "Any (web browser)",
+        "genre": ["Puzzle", "Logic puzzle"], "gamePlatform": "Web browser", "playMode": "SinglePlayer",
+        "isAccessibleForFree": True, "inLanguage": "en",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "publisher": {"@type": "Organization", "name": SITE, "url": DOMAIN}
+    }
+    slgame = """
+<div id="sgame" data-default="easy">
+  <div class="levels" role="group" aria-label="Choose difficulty">
+    <button type="button" data-level-btn="daily">Daily</button>
+    <button type="button" data-level-btn="easy">Easy</button>
+    <button type="button" data-level-btn="medium">Medium</button>
+    <button type="button" data-level-btn="hard">Hard</button>
+    <button type="button" data-level-btn="expert">Expert</button>
+  </div>
+  <div class="meta"><span data-puzzle-title>Loading…</span><span>⏱ <span data-timer>0:00</span></span></div>
+  <div class="slgrid"></div>
+  <p class="game-msg" aria-live="polite"></p>
+  <div class="ctrl">
+    <button type="button" data-action="undo">↶ Undo</button>
+    <button type="button" data-action="restart">Restart</button>
+    <button type="button" data-action="hint">💡 Hint</button>
+    <button type="button" data-action="new">New puzzle →</button>
+  </div>
+  <p class="stats" data-stats></p>
+</div>
+<div class="modal" id="win-modal" hidden role="dialog" aria-modal="true" aria-labelledby="win-title">
+  <div class="card">
+    <h2 id="win-title" style="margin-top:0">✅ Loop closed!</h2>
+    <p data-win-text></p>
+    <a class="btn primary" data-next href="#" style="text-decoration:none;display:inline-block">Next puzzle</a>
+    <button type="button" class="btn" data-share>Share result</button>
+    <button type="button" class="btn" data-close>Close</button>
+    <p class="more-games">Try another game: <a href="/light-up-unlimited/">Light Up Unlimited</a> – the bulb puzzle – <a href="/zip-unlimited/">Zip Unlimited</a> or <a href="/hashi-unlimited/">Hashi Unlimited</a>.</p>
+  </div>
+</div>
+"""
+    body = f"""
+<h1>Slitherlink Unlimited – Free Loop Puzzle Online</h1>
+<p class="lead">Join the dots into one closed loop so that every number shows how many of its sides the loop uses. Endless grids from 5×5 to 10×10, a daily puzzle, hints and undo – free, no sign-up.</p>
+{slgame}
+<div class="ad-slot"></div>
+<h2>How to play Slitherlink</h2>
+<ol>
+<li><strong>Draw one loop.</strong> Connect neighbouring dots with horizontal or vertical lines until they form a single closed loop. The loop may not branch, cross itself or touch itself at a dot, and there may be no second loop.</li>
+<li><strong>Numbers count sides.</strong> A number from 0 to 3 inside a square says exactly how many of that square's four sides belong to the loop. Squares without a number can have any number of sides used.</li>
+<li><strong>Tap to play.</strong> Tap the gap between two dots to draw a line, tap again to swap it for an × (your note that the loop does not go there), and a third time to clear it. On a computer, right-click puts an × straight away.</li>
+</ol>
+<p>Have a Slitherlink puzzle from a book or app that will not come out? Type its numbers into the <a href="/slitherlink-solver/">Slitherlink solver</a>.</p>
+
+<h2>Why play unlimited Slitherlink?</h2>
+<p>Slitherlink is one of the best-loved Japanese pencil puzzles, and it rewards a different kind of thinking from number-placing games such as sudoku. You are not filling squares; you are deciding which gaps a single fence runs through, and every line you draw has consequences at both of its ends. A small grid can be solved in a minute, while a 10×10 grid with few numbers can keep you busy over a long coffee. Puzzle books and apps usually give you one grid a day or ask for a subscription for more. Here every grid is generated on the spot and checked by our solver, so you can keep playing for as long as you like. Start on Easy, where many numbers are shown, move to Medium once you can finish without hints, and keep Hard and Expert for a longer session. Every grid has its own number in the address bar, so you can send a friend the same puzzle and compare times.</p>
+<ul>
+<li><strong>Four levels</strong>: Easy 5×5, Medium 6×6, Hard 8×8 and Expert 10×10, plus a daily 7×7.</li>
+<li><strong>Exactly one answer</strong> for every grid, checked by our solver before you see it.</li>
+<li><strong>A daily Slitherlink puzzle</strong> of our own, the same for everyone, with a streak and an archive.</li>
+<li><strong>Live checking</strong>: numbers turn green when they are satisfied and red when they can no longer be.</li>
+<li><strong>Undo, restart and hints</strong> – a hint removes your first wrong line or draws a correct one.</li>
+<li><strong>Fast on any phone</strong>: grids are built in the background, so the page never freezes.</li>
+</ul>
+
+<h2>Slitherlink strategy: six tips</h2>
+<h3>1. Cross out around every 0</h3>
+<p>A 0 means none of its four sides is used. Put an × on all of them first; they are the safest moves in the puzzle and often force lines next door.</p>
+<h3>2. Use the dot rule all the time</h3>
+<p>Every dot has either no line or exactly two lines. If a dot already has two lines, cross out its other gaps. If it has one line and only one open gap left, the loop must continue through that gap. If it has no line and only one open gap, that gap is an ×. Most of a Slitherlink is solved by applying this rule again and again.</p>
+<h3>3. Corners are powerful</h3>
+<p>A 3 in a corner of the grid always uses its two outside sides, because a line ending at the corner dot could not go anywhere else. A 1 in a corner is the opposite: both outside sides are ×. A 2 in a corner forces lines on the sides next to it along the edge.</p>
+<h3>4. Look for 3s next to 0s and 3s next to 3s</h3>
+<p>A 3 beside a 0 must use the three sides that do not touch the 0, so you can draw them immediately. Two 3s side by side always share their middle side and use the two outer sides parallel to it. Two 3s diagonally touching use the two outer corners away from each other.</p>
+<h3>5. Never close a loop too early</h3>
+<p>If one more line would join the two ends of the same path into a small loop while other lines are still elsewhere, that gap must be an ×. Checking this near the end of a puzzle often decides the last few lines.</p>
+<h3>6. Think inside and outside</h3>
+<p>The loop splits the grid into inside and outside squares. Two neighbouring squares are on different sides exactly when the line between them is drawn. When you get stuck on a hard grid, shading a few squares you know are outside – for example, squares cut off from the rest by crosses – can reveal the next line.</p>
+
+<h2>Worked example</h2>
+<p>Easy puzzle #1 is a 5×5 grid. Start with the 0s: there is one in row 2 and one just below it in row 3, plus four more on the right-hand side. Cross out every side around them. The top-right corner holds a 3, so its top and right sides are lines (tip 3). The bottom-left corner also has a 3; its left and bottom sides are lines for the same reason. Now look at the 1 in row 3, column 4: it sits between a 0 on its right and a 0 below it, so those two sides are already crossed and its single line must be its top or left side. Follow the dot rule from the ends of the lines you have, keep crossing out around the 0s, and the loop of 22 lines comes together without a single guess.</p>
+
+<h2>Daily Slitherlink archive</h2>
+<p>Past daily puzzles stay playable here. Archive puzzles count towards your stats; only today's puzzle extends your streak.</p>
+{game_archive(datetime.date(2026, 12, 13), "/slitherlink-unlimited/")}
+
+<h2>Frequently asked questions</h2>
+{faq_html(slfaqs)}
+<p class="disclaimer">Unlimited Dailies is an independent website. It is not affiliated with, sponsored by or endorsed by Nikoli or any newspaper, magazine or puzzle publisher. Slitherlink is a general puzzle type; every puzzle on this page is created by our own code.</p>
+"""
+    page("/slitherlink-unlimited/", "Slitherlink Unlimited – Free Loop Puzzle Online",
+         "Play Slitherlink free, unlimited: draw one loop through the dots so every number counts its sides. 5×5 to 10×10 grids, a daily puzzle, hints, no sign-up.",
+         body, f'<script src="/assets/slitherlink-core.js?v={V}"></script>\n<script src="/assets/slitherlink.js?v={V}"></script>', [slgame_schema, faq_schema(slfaqs)])
+
+    # ---------- Slitherlink solver ----------
+    slsofaqs = [
+        ("How do I enter my Slitherlink puzzle?", "Choose the grid size, tap a square and press its number 0–3 on the pad. Use ⌫ to clear a square. On a keyboard, click the grid once, then use the arrow keys, the digits 0–3 and Backspace. Then press Solve."),
+        ("Which puzzles can it solve?", "Any Slitherlink, Loop the Loop or Fences puzzle on a square grid with the standard rules – one closed loop, numbers count the sides used – from 4×4 to 12×12."),
+        ("What if it says there is no answer?", "Then no single loop fits the numbers you entered. Usually one number is wrong or in the wrong square. Compare each row with your puzzle, especially the 3s and 0s, which constrain the loop the most."),
+        ("What if my puzzle has more than one answer?", "Published Slitherlink puzzles have exactly one answer. If your numbers allow several loops, the solver shows one and tells you, which usually means a number is missing."),
+        ("Stuck on today's Slitherlink in an app? Can I use it for just a hint?", "Yes. Enter the numbers, solve it, and copy only one or two lines into your own grid, then carry on by yourself. The strategy tips on the <a href=\"/slitherlink-unlimited/\">Slitherlink Unlimited</a> page explain the logic behind each step."),
+        ("Is my puzzle sent anywhere?", "No. The solver runs entirely in your browser, in the background so the page stays responsive. Nothing you enter is uploaded or stored."),
+    ]
+    body = """
+<h1>Slitherlink Solver – See the Loop for Any Puzzle</h1>
+<p class="lead">Type the numbers of your Slitherlink puzzle, press Solve and see the whole loop drawn – with a check that it is the only answer.</p>
+<form id="ssolver" class="card" autocomplete="off">
+  <p><label>Grid size: <select name="size"><option value="4">4×4</option><option value="5" selected>5×5</option><option value="6">6×6</option><option value="7">7×7</option><option value="8">8×8</option><option value="10">10×10</option><option value="12">12×12</option></select></label></p>
+  <div class="slgrid" tabindex="0"></div>
+  <div class="kpad" role="group" aria-label="Clue number"></div>
+  <button class="btn primary" type="submit">Solve</button>
+  <button class="btn" type="button" data-example>Load example</button>
+  <button class="btn" type="button" data-clear>Clear</button>
+</form>
+<div id="ssolver-out" aria-live="polite"></div>
+<div class="ad-slot"></div>
+
+<h2>Stuck on a Slitherlink? Three steps to the answer</h2>
+<ol>
+<li><strong>Pick the size</strong> of your grid – the number of squares in one row, not the number of dots.</li>
+<li><strong>Type the numbers.</strong> Tap a square and press 0, 1, 2 or 3 on the pad. Leave squares without a number empty. On a keyboard, use the arrow keys and the digits.</li>
+<li><strong>Press Solve.</strong> The loop is drawn over your numbers, and the message tells you whether it is the only possible answer.</li>
+</ol>
+
+<h2>How the solver works</h2>
+<p>The solver treats every gap between two neighbouring dots as unknown and repeats a few rules until nothing changes: a number that already has enough lines crosses out its other sides, and a number with exactly as many open sides as it still needs fills them all; a dot with two lines loses its other gaps, a dot with one line and one open gap must continue through it; a 1 or a 3 at a corner that the loop cannot leave decides both of that corner's sides; and a gap that would close a small loop while other lines exist elsewhere is crossed out. It also tries each open gap both ways and keeps whichever choice does not lead straight to a contradiction. When the rules stop, it follows the loop from one of its open ends, tries a direction and steps back if it fails. A 12×12 grid usually takes well under a second. Finally it looks for a second loop, which is how it can tell you whether your puzzle is unique.</p>
+
+<h2>Worked example</h2>
+<p>Press <em>Load example</em> to fill a 5×5 puzzle of our own. The top row ends in two 0s, and there is another 0 in row 2 and one in the bottom row, so a whole block of sides is crossed out before you start. The 3 in the bottom-left corner uses its left and bottom sides. The 3 in row 4, column 2 touches it diagonally, and as with any two diagonal 3s, the far corners of the pair are lines: the left and bottom sides of the corner 3, and the top and right sides of the other. The 1 directly below that second 3 can use only one side, which settles how the two 3s are joined. Press Solve to check: the loop has 20 lines, and the solver confirms it is the only one.</p>
+
+<h2>Common mistakes when entering a puzzle</h2>
+<ul>
+<li><strong>Counting dots instead of squares.</strong> A 5×5 Slitherlink has 6 dots on each side. Choose the size by the number of squares.</li>
+<li><strong>A number one square off.</strong> Slitherlink is very sensitive – a single misplaced 3 can make the puzzle impossible. Check each row against your puzzle.</li>
+<li><strong>Changing the size after typing.</strong> Pick the size first; changing it clears the board.</li>
+</ul>
+
+<h2>Practise without the solver</h2>
+<p>The quickest way to need a solver less is to play. <a href="/slitherlink-unlimited/">Slitherlink Unlimited</a> has endless grids with exactly one answer each, from Easy 5×5 to Expert 10×10, plus a daily puzzle. If you like path puzzles, the <a href="/zip-solver/">Zip solver</a> draws numbered paths through every cell.</p>
+
+<h2>FAQ</h2>
+""" + faq_html(slsofaqs) + """
+<p class="disclaimer">Unofficial tool. Not affiliated with Nikoli or any newspaper, magazine or puzzle app. Slitherlink is a general puzzle type. The solver runs entirely in your browser; your puzzle is not sent anywhere.</p>
+"""
+    page("/slitherlink-solver/", "Slitherlink Solver – Free Loop Puzzle Answers",
+         "Free Slitherlink solver: type the numbers of any loop puzzle from 4×4 to 12×12, press Solve and see the whole loop drawn, with a check that it is unique.",
+         body, f'<script src="/assets/slitherlink-core.js?v={V}"></script>\n<script src="/assets/slitherlink-solver.js?v={V}"></script>',
+         [faq_schema(slsofaqs), {"@context": "https://schema.org", "@type": "WebApplication", "name": "Slitherlink Solver",
+          "url": DOMAIN + "/slitherlink-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}])
+
     # ---------- Home ----------
     launch = datetime.date(2026, 11, 21)
     today_n = (datetime.date.today() - launch).days + 1
@@ -3458,7 +3621,9 @@ def build():
   <a class="card" href="/kakuro-solver/"><strong>Kakuro Solver</strong><small>Draw your grid and clues to see the finished kakuro.</small></a>
   <a class="card" href="/hashi-unlimited/"><strong>Hashi Unlimited</strong><small>Bridges puzzle: join the numbered islands with straight bridges. Easy to Expert & a daily.</small></a>
   <a class="card" href="/hashi-solver/"><strong>Hashi Solver</strong><small>Place your islands and see every bridge drawn.</small></a>
-  <a class="card" href="/light-up-unlimited/"><strong>Light Up Unlimited <span class="tag">New</span></strong><small>Place bulbs so every white square is lit, no two bulbs see each other and every number fits. 7×7 to 10×10 & a daily.</small></a>
+  <a class="card" href="/slitherlink-unlimited/"><strong>Slitherlink Unlimited <span class="tag">New</span></strong><small>Join the dots into one closed loop so every number counts its sides. 5×5 to 10×10 & a daily.</small></a>
+  <a class="card" href="/slitherlink-solver/"><strong>Slitherlink Solver</strong><small>Type your numbers to see the whole loop drawn.</small></a>
+  <a class="card" href="/light-up-unlimited/"><strong>Light Up Unlimited</strong><small>Place bulbs so every white square is lit, no two bulbs see each other and every number fits. 7×7 to 10×10 & a daily.</small></a>
   <a class="card" href="/light-up-solver/"><strong>Light Up Solver</strong><small>Draw your black squares and numbers to see every bulb.</small></a>
   <a class="card" href="/skyscrapers-unlimited/"><strong>Skyscrapers Unlimited</strong><small>Place buildings so each row and column has every height once and the edge clues show how many you see. 4×4 to 7×7 & a daily.</small></a>
   <a class="card" href="/skyscrapers-solver/"><strong>Skyscrapers Solver</strong><small>Type your edge clues to see the finished city.</small></a>
@@ -3478,7 +3643,7 @@ def build():
 <li><strong>Always solvable</strong> puzzles, with hints and undo.</li>
 <li><strong>Fast and private</strong> – everything runs in your browser.</li>
 </ul>
-<p>Right now you can play <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, the newest daily number-merge puzzle, <a href="/queens-unlimited/">Queens Unlimited</a>, the colour-region logic puzzle with one queen per row, column and region, <a href="/tango-unlimited/">Tango Unlimited</a>, the sun-and-moon balance grid, <a href="/zip-unlimited/">Zip Unlimited</a>, the one-line path puzzle, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, the 6×6 number grid, <a href="/patches-unlimited/">Patches Unlimited</a>, the rectangle-splitting puzzle, <a href="/pips-unlimited/">Pips Unlimited</a>, the domino logic puzzle, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, the equation-guessing maths game, <a href="/mathler-unlimited/">Mathler Unlimited</a>, the target-number maths puzzle, <a href="/digits-unlimited/">Digits Unlimited</a>, the reach-the-target numbers game, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, the cross-out-to-match-the-totals grid, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic fill-the-squares picture logic puzzle, <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, the KenKen-style maths grid, <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a>, sudoku with cage sums, <a href="/kakuro-unlimited/">Kakuro Unlimited</a>, the number crossword, <a href="/hashi-unlimited/">Hashi Unlimited</a>, the bridges puzzle, <a href="/futoshiki-unlimited/">Futoshiki Unlimited</a>, the greater-than/less-than grid, <a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a>, the building-heights logic grid, and <a href="/light-up-unlimited/">Light Up Unlimited</a>, the Akari-style bulb puzzle – each with its own solver. More puzzle styles are on the way.</p>
+<p>Right now you can play <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, the newest daily number-merge puzzle, <a href="/queens-unlimited/">Queens Unlimited</a>, the colour-region logic puzzle with one queen per row, column and region, <a href="/tango-unlimited/">Tango Unlimited</a>, the sun-and-moon balance grid, <a href="/zip-unlimited/">Zip Unlimited</a>, the one-line path puzzle, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, the 6×6 number grid, <a href="/patches-unlimited/">Patches Unlimited</a>, the rectangle-splitting puzzle, <a href="/pips-unlimited/">Pips Unlimited</a>, the domino logic puzzle, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, the equation-guessing maths game, <a href="/mathler-unlimited/">Mathler Unlimited</a>, the target-number maths puzzle, <a href="/digits-unlimited/">Digits Unlimited</a>, the reach-the-target numbers game, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, the cross-out-to-match-the-totals grid, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic fill-the-squares picture logic puzzle, <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, the KenKen-style maths grid, <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a>, sudoku with cage sums, <a href="/kakuro-unlimited/">Kakuro Unlimited</a>, the number crossword, <a href="/hashi-unlimited/">Hashi Unlimited</a>, the bridges puzzle, <a href="/futoshiki-unlimited/">Futoshiki Unlimited</a>, the greater-than/less-than grid, <a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a>, the building-heights logic grid, <a href="/light-up-unlimited/">Light Up Unlimited</a>, the Akari-style bulb puzzle, and <a href="/slitherlink-unlimited/">Slitherlink Unlimited</a>, the draw-one-loop puzzle – each with its own solver. More puzzle styles are on the way.</p>
 <h2 id="archive">Daily puzzle archive</h2>
 <p>Missed a day? Every daily puzzle we have published stays here. Pick a number to replay it – the ones you have solved on this device are ticked. Only today's puzzle counts towards your streak.</p>
 <ul class="archive" data-archive>{archive_html}</ul>
@@ -3497,7 +3662,7 @@ def build():
     # ---------- About / Contact / Privacy / Terms ----------
     page("/about/", "About Unlimited Dailies", "About Unlimited Dailies: free unlimited practice versions of popular daily puzzle games.", f"""
 <h1>About Unlimited Dailies</h1>
-<p>Unlimited Dailies is a small independent website that makes free, unlimited practice versions of popular daily puzzle styles. Our games are <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, a number-merge logic puzzle with a <a href="/sumbreak-solver/">solver</a> and a <a href="/how-to-play-sumbreak/">strategy guide</a>, <a href="/queens-unlimited/">Queens Unlimited</a>, a colour-region queen-placement puzzle with its own <a href="/queens-solver/">Queens solver</a>, <a href="/tango-unlimited/">Tango Unlimited</a>, a sun-and-moon binary grid with a <a href="/tango-solver/">Tango solver</a>, <a href="/zip-unlimited/">Zip Unlimited</a>, a numbered path puzzle with a <a href="/zip-solver/">Zip solver</a>, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, a 6×6 sudoku with a <a href="/mini-sudoku-solver/">Mini Sudoku solver</a>, <a href="/patches-unlimited/">Patches Unlimited</a>, a rectangle-splitting puzzle with a <a href="/patches-solver/">Patches solver</a>, <a href="/pips-unlimited/">Pips Unlimited</a>, a domino logic puzzle with a <a href="/pips-solver/">Pips solver</a>, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, an equation-guessing maths game with a <a href="/nerdle-solver/">Nerdle solver</a>, <a href="/mathler-unlimited/">Mathler Unlimited</a>, a target-number maths puzzle with a <a href="/mathler-solver/">Mathler solver</a>, <a href="/digits-unlimited/">Digits Unlimited</a>, a reach-the-target numbers game with a <a href="/digits-solver/">Digits solver</a>, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, a sum-grid puzzle with a <a href="/sumplete-solver/">Sumplete solver</a>, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic picture logic puzzle with a <a href="/nonogram-solver/">nonogram solver</a>, <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, a KenKen-style maths grid with a <a href="/calcudoku-solver/">calcudoku solver</a>, <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a>, sudoku with cage sums, with a <a href="/killer-sudoku-solver/">killer sudoku solver</a>, <a href="/kakuro-unlimited/">Kakuro Unlimited</a>, the number crossword, with a <a href="/kakuro-solver/">kakuro solver</a>, <a href="/hashi-unlimited/">Hashi Unlimited</a>, the bridges puzzle, with a <a href="/hashi-solver/">hashi solver</a>, <a href="/futoshiki-unlimited/">Futoshiki Unlimited</a>, the inequality grid, with a <a href="/futoshiki-solver/">futoshiki solver</a>, <a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a>, the building-heights puzzle, with a <a href="/skyscrapers-solver/">skyscrapers solver</a>, and <a href="/light-up-unlimited/">Light Up Unlimited</a>, the Akari-style bulb puzzle, with a <a href="/light-up-solver/">Light Up solver</a>.</p>
+<p>Unlimited Dailies is a small independent website that makes free, unlimited practice versions of popular daily puzzle styles. Our games are <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, a number-merge logic puzzle with a <a href="/sumbreak-solver/">solver</a> and a <a href="/how-to-play-sumbreak/">strategy guide</a>, <a href="/queens-unlimited/">Queens Unlimited</a>, a colour-region queen-placement puzzle with its own <a href="/queens-solver/">Queens solver</a>, <a href="/tango-unlimited/">Tango Unlimited</a>, a sun-and-moon binary grid with a <a href="/tango-solver/">Tango solver</a>, <a href="/zip-unlimited/">Zip Unlimited</a>, a numbered path puzzle with a <a href="/zip-solver/">Zip solver</a>, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, a 6×6 sudoku with a <a href="/mini-sudoku-solver/">Mini Sudoku solver</a>, <a href="/patches-unlimited/">Patches Unlimited</a>, a rectangle-splitting puzzle with a <a href="/patches-solver/">Patches solver</a>, <a href="/pips-unlimited/">Pips Unlimited</a>, a domino logic puzzle with a <a href="/pips-solver/">Pips solver</a>, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, an equation-guessing maths game with a <a href="/nerdle-solver/">Nerdle solver</a>, <a href="/mathler-unlimited/">Mathler Unlimited</a>, a target-number maths puzzle with a <a href="/mathler-solver/">Mathler solver</a>, <a href="/digits-unlimited/">Digits Unlimited</a>, a reach-the-target numbers game with a <a href="/digits-solver/">Digits solver</a>, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, a sum-grid puzzle with a <a href="/sumplete-solver/">Sumplete solver</a>, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic picture logic puzzle with a <a href="/nonogram-solver/">nonogram solver</a>, <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, a KenKen-style maths grid with a <a href="/calcudoku-solver/">calcudoku solver</a>, <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a>, sudoku with cage sums, with a <a href="/killer-sudoku-solver/">killer sudoku solver</a>, <a href="/kakuro-unlimited/">Kakuro Unlimited</a>, the number crossword, with a <a href="/kakuro-solver/">kakuro solver</a>, <a href="/hashi-unlimited/">Hashi Unlimited</a>, the bridges puzzle, with a <a href="/hashi-solver/">hashi solver</a>, <a href="/futoshiki-unlimited/">Futoshiki Unlimited</a>, the inequality grid, with a <a href="/futoshiki-solver/">futoshiki solver</a>, <a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a>, the building-heights puzzle, with a <a href="/skyscrapers-solver/">skyscrapers solver</a>, <a href="/light-up-unlimited/">Light Up Unlimited</a>, the Akari-style bulb puzzle, with a <a href="/light-up-solver/">Light Up solver</a>, and <a href="/slitherlink-unlimited/">Slitherlink Unlimited</a>, the loop puzzle, with a <a href="/slitherlink-solver/">Slitherlink solver</a>.</p>
 <p>All puzzles are created by our own generator, and every board is checked to be solvable. The site is free to use and is supported by advertising.</p>
 <p>We are not affiliated with LinkedIn, Microsoft, The New York Times or any other game publisher. Game names are used only to describe the style of puzzle.</p>
 <p>Questions or ideas for the next game? <a href="/contact/">Contact us</a>.</p>
@@ -3555,6 +3720,7 @@ def build():
             ("/futoshiki-unlimited/", "1.0"), ("/futoshiki-solver/", "0.9"),
             ("/skyscrapers-unlimited/", "1.0"), ("/skyscrapers-solver/", "0.9"),
             ("/light-up-unlimited/", "1.0"), ("/light-up-solver/", "0.9"),
+            ("/slitherlink-unlimited/", "1.0"), ("/slitherlink-solver/", "0.9"),
             ("/about/", "0.3"), ("/contact/", "0.3"), ("/privacy-policy/", "0.2"), ("/terms/", "0.2")]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{DOMAIN}{u}</loc><lastmod>{TODAY}</lastmod><priority>{p}</priority></url>\n" for u, p in urls)

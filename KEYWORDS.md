@@ -82,3 +82,7 @@ Daily check 2026-12-02 (data to 30 Nov): "sumbreak answer / sumbreak answers" (/
 | 2026-12-07 | sumbreak (how-to 41 impr pos 15 vs unlimited 13 impr pos 16) | – | – | left alone: bare brand head term, each page targets its own phrase (how to play / unlimited) |
 
 Recheck all four on Monday 14 Dec.
+
+## 2026-12-13 daily check (data to 12 Dec)
+- "digits solver" /digits-solver/ pos 6, 4 impr, 0 clicks → meta description rewritten for CTR (answer in a second, no sign-up). Title kept.
+- "mathler answer today" /mathler-solver/ pos 9.8–13.7, 1 click in 71 impr – title from 7 Dec, recheck Monday 14 Dec as planned. No other new pos 2–30 query with ≥3 impressions.
