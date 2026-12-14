@@ -345,3 +345,15 @@ button.lcell.blk{cursor:pointer}
 .slx{stroke:#e5484d;stroke-width:.55;fill:none;pointer-events:none}
 .slhit{stroke:transparent;stroke-width:6;cursor:pointer}
 .sldot{fill:var(--ink);pointer-events:none}
+.tgrid{--fn:7;display:grid;gap:2px;width:100%;max-width:440px;margin:10px auto;box-sizing:border-box;user-select:none;-webkit-user-select:none}
+.tcell,.tclue{box-sizing:border-box;width:100%;aspect-ratio:1;min-width:0;margin:0;padding:0;border:0;border-radius:3px;display:flex;align-items:center;justify-content:center;font:800 calc(min(92vw,440px)/var(--fn)*.5)/1 system-ui,sans-serif}
+.tcell{background:var(--card);border:1px solid var(--line);color:var(--ink);cursor:pointer}
+.tcell.tree{background:#d9f2dc;cursor:default}
+.tcell.grass{background:#bfe8c4}
+.tcell.bad{background:#fca5a5}
+.tcell.sel{box-shadow:inset 0 0 0 3px var(--brand)}
+.tcell:focus-visible{outline:3px solid var(--brand);outline-offset:-3px}
+.tclue{color:var(--ink);font-size:calc(min(92vw,440px)/var(--fn)*.42)}
+.tclue.ok{color:var(--ok)}
+.tclue.bad{color:#e5484d}
+input.tclue{border:1px solid var(--line);background:var(--card);text-align:center;padding:0;-moz-appearance:textfield}

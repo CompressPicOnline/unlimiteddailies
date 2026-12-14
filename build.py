@@ -7,10 +7,10 @@ SITE = "Unlimited Dailies"
 EMAIL = "contact@unlimiteddailies.com"
 TODAY = datetime.date.today().isoformat()
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
-V = "24"  # bump to bust asset cache
+V = "25"  # bump to bust asset cache
 INDEXNOW_KEY = "3753766b9ea89f1d1682ceed22f858eb"  # IndexNow key file served at /<key>.txt
 
-NAV = [("/sumbreak-unlimited/", "Sumbreak"), ("/queens-unlimited/", "Queens"), ("/tango-unlimited/", "Tango"), ("/zip-unlimited/", "Zip"), ("/mini-sudoku-unlimited/", "Mini Sudoku"), ("/patches-unlimited/", "Patches"), ("/pips-unlimited/", "Pips"), ("/nerdle-unlimited/", "Nerdle"), ("/mathler-unlimited/", "Mathler"), ("/digits-unlimited/", "Digits"), ("/sumplete-unlimited/", "Sumplete"), ("/nonogram-unlimited/", "Nonogram"), ("/calcudoku-unlimited/", "Calcudoku"), ("/killer-sudoku-unlimited/", "Killer Sudoku"), ("/kakuro-unlimited/", "Kakuro"), ("/hashi-unlimited/", "Hashi"), ("/futoshiki-unlimited/", "Futoshiki"), ("/skyscrapers-unlimited/", "Skyscrapers"), ("/light-up-unlimited/", "Light Up"), ("/slitherlink-unlimited/", "Slitherlink")]
+NAV = [("/sumbreak-unlimited/", "Sumbreak"), ("/queens-unlimited/", "Queens"), ("/tango-unlimited/", "Tango"), ("/zip-unlimited/", "Zip"), ("/mini-sudoku-unlimited/", "Mini Sudoku"), ("/patches-unlimited/", "Patches"), ("/pips-unlimited/", "Pips"), ("/nerdle-unlimited/", "Nerdle"), ("/mathler-unlimited/", "Mathler"), ("/digits-unlimited/", "Digits"), ("/sumplete-unlimited/", "Sumplete"), ("/nonogram-unlimited/", "Nonogram"), ("/calcudoku-unlimited/", "Calcudoku"), ("/killer-sudoku-unlimited/", "Killer Sudoku"), ("/kakuro-unlimited/", "Kakuro"), ("/hashi-unlimited/", "Hashi"), ("/futoshiki-unlimited/", "Futoshiki"), ("/skyscrapers-unlimited/", "Skyscrapers"), ("/light-up-unlimited/", "Light Up"), ("/slitherlink-unlimited/", "Slitherlink"), ("/tents-unlimited/", "Tents")]
 
 def head(title, desc, path, extra_schema=None, noindex=False):
     url = DOMAIN + path
@@ -62,7 +62,7 @@ def head(title, desc, path, extra_schema=None, noindex=False):
 
 FOOT = f"""</div></main>
 <footer class="site"><div class="wrap">
-<p><a href="/">Home</a><a href="/sumbreak-unlimited/">Sumbreak Unlimited</a><a href="/sumbreak-solver/">Sumbreak Solver</a><a href="/how-to-play-sumbreak/">How to Play Sumbreak</a><a href="/queens-unlimited/">Queens Unlimited</a><a href="/queens-solver/">Queens Solver</a><a href="/tango-unlimited/">Tango Unlimited</a><a href="/tango-solver/">Tango Solver</a><a href="/zip-unlimited/">Zip Unlimited</a><a href="/zip-solver/">Zip Solver</a><a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a><a href="/mini-sudoku-solver/">Mini Sudoku Solver</a><a href="/patches-unlimited/">Patches Unlimited</a><a href="/patches-solver/">Patches Solver</a><a href="/pips-unlimited/">Pips Unlimited</a><a href="/pips-solver/">Pips Solver</a><a href="/nerdle-unlimited/">Nerdle Unlimited</a><a href="/nerdle-solver/">Nerdle Solver</a><a href="/mathler-unlimited/">Mathler Unlimited</a><a href="/mathler-solver/">Mathler Solver</a><a href="/digits-unlimited/">Digits Unlimited</a><a href="/digits-solver/">Digits Solver</a><a href="/sumplete-unlimited/">Sumplete Unlimited</a><a href="/sumplete-solver/">Sumplete Solver</a><a href="/nonogram-unlimited/">Nonogram Unlimited</a><a href="/nonogram-solver/">Nonogram Solver</a><a href="/calcudoku-unlimited/">Calcudoku Unlimited</a><a href="/calcudoku-solver/">Calcudoku Solver</a><a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a><a href="/killer-sudoku-solver/">Killer Sudoku Solver</a><a href="/kakuro-unlimited/">Kakuro Unlimited</a><a href="/kakuro-solver/">Kakuro Solver</a><a href="/hashi-unlimited/">Hashi Unlimited</a><a href="/hashi-solver/">Hashi Solver</a><a href="/futoshiki-unlimited/">Futoshiki Unlimited</a><a href="/futoshiki-solver/">Futoshiki Solver</a><a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a><a href="/skyscrapers-solver/">Skyscrapers Solver</a><a href="/light-up-unlimited/">Light Up Unlimited</a><a href="/light-up-solver/">Light Up Solver</a><a href="/slitherlink-unlimited/">Slitherlink Unlimited</a><a href="/slitherlink-solver/">Slitherlink Solver</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></p>
+<p><a href="/">Home</a><a href="/sumbreak-unlimited/">Sumbreak Unlimited</a><a href="/sumbreak-solver/">Sumbreak Solver</a><a href="/how-to-play-sumbreak/">How to Play Sumbreak</a><a href="/queens-unlimited/">Queens Unlimited</a><a href="/queens-solver/">Queens Solver</a><a href="/tango-unlimited/">Tango Unlimited</a><a href="/tango-solver/">Tango Solver</a><a href="/zip-unlimited/">Zip Unlimited</a><a href="/zip-solver/">Zip Solver</a><a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a><a href="/mini-sudoku-solver/">Mini Sudoku Solver</a><a href="/patches-unlimited/">Patches Unlimited</a><a href="/patches-solver/">Patches Solver</a><a href="/pips-unlimited/">Pips Unlimited</a><a href="/pips-solver/">Pips Solver</a><a href="/nerdle-unlimited/">Nerdle Unlimited</a><a href="/nerdle-solver/">Nerdle Solver</a><a href="/mathler-unlimited/">Mathler Unlimited</a><a href="/mathler-solver/">Mathler Solver</a><a href="/digits-unlimited/">Digits Unlimited</a><a href="/digits-solver/">Digits Solver</a><a href="/sumplete-unlimited/">Sumplete Unlimited</a><a href="/sumplete-solver/">Sumplete Solver</a><a href="/nonogram-unlimited/">Nonogram Unlimited</a><a href="/nonogram-solver/">Nonogram Solver</a><a href="/calcudoku-unlimited/">Calcudoku Unlimited</a><a href="/calcudoku-solver/">Calcudoku Solver</a><a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a><a href="/killer-sudoku-solver/">Killer Sudoku Solver</a><a href="/kakuro-unlimited/">Kakuro Unlimited</a><a href="/kakuro-solver/">Kakuro Solver</a><a href="/hashi-unlimited/">Hashi Unlimited</a><a href="/hashi-solver/">Hashi Solver</a><a href="/futoshiki-unlimited/">Futoshiki Unlimited</a><a href="/futoshiki-solver/">Futoshiki Solver</a><a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a><a href="/skyscrapers-solver/">Skyscrapers Solver</a><a href="/light-up-unlimited/">Light Up Unlimited</a><a href="/light-up-solver/">Light Up Solver</a><a href="/slitherlink-unlimited/">Slitherlink Unlimited</a><a href="/slitherlink-solver/">Slitherlink Solver</a><a href="/tents-unlimited/">Tents Unlimited</a><a href="/tents-solver/">Tents Solver</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></p>
 <p>© {datetime.date.today().year} {SITE}. Free, unofficial practice puzzles. Not affiliated with, endorsed by or connected to LinkedIn Corporation, Microsoft, The New York Times Company or the makers of Nerdle or Mathler. "Sumbreak", "Queens", "Tango", "Zip", "Mini Sudoku", "Patches", "Pips", "Nerdle", "Mathler" and "Digits" are used only to describe puzzle styles.</p>
 </div></footer>
 """
@@ -417,8 +417,8 @@ def build():
 {faq_html(faqs)}
 <p class="disclaimer">Unlimited Dailies is an independent website. It is not affiliated with, sponsored by or endorsed by LinkedIn Corporation or Microsoft. All puzzles on this page are generated by our own code.</p>
 """
-    page("/sumbreak-unlimited/", "Sumbreak Unlimited – Free Sumbreak Puzzles, No Daily Limit",
-         "Play Sumbreak unlimited for free: merge numbers until one tile is left. 3×3 to 6×6 boards, ×2 and +3 wildcards, daily puzzle, hints and undo. No login.",
+    page("/sumbreak-unlimited/", "Sumbreak Unlimited – Free, No Sign-Up, No Daily Limit",
+         "Play Sumbreak unlimited for free – no sign-up, no daily limit. Merge numbers until one tile is left on 3×3 to 6×6 boards, with wildcards, hints and undo.",
          body, GAME_JS, [game_schema, faq_schema(faqs)])
 
     # ---------- Solver ----------
@@ -3297,7 +3297,7 @@ def build():
     <a class="btn primary" data-next href="#" style="text-decoration:none;display:inline-block">Next puzzle</a>
     <button type="button" class="btn" data-share>Share result</button>
     <button type="button" class="btn" data-close>Close</button>
-    <p class="more-games">Try another game: <a href="/slitherlink-unlimited/">Slitherlink Unlimited</a> – the loop puzzle – <a href="/hashi-unlimited/">Hashi Unlimited</a> or <a href="/nonogram-unlimited/">Nonogram Unlimited</a>.</p>
+    <p class="more-games">Try another game: <a href="/slitherlink-unlimited/">Slitherlink Unlimited</a> – the loop puzzle – <a href="/hashi-unlimited/">Hashi Unlimited</a> or <a href="/tents-unlimited/">Tents Unlimited</a>.</p>
   </div>
 </div>
 """
@@ -3575,6 +3575,170 @@ def build():
           "url": DOMAIN + "/slitherlink-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}])
 
+    # ---------- Tents unlimited ----------
+    tefaqs = [
+        ("What is Tents Unlimited?", "Tents Unlimited is a free page where you can play as many Tents puzzles as you like. Every grid is built by our own generator the moment you ask for it and checked by our solver, so you never run out and every puzzle has exactly one answer."),
+        ("How do you play Tents?", "Put one tent next to every tree – directly above, below, left or right of it, never diagonally. Each tree gets its own tent. Tents may never touch each other, not even at a corner, and the numbers beside the grid tell you how many tents are in each row and column."),
+        ("Is this the same as Tents and Trees?", "Yes. The puzzle is known as Tents, Tents and Trees, or Trees and Tents, and some books call it Campsite. The rules are the same everywhere; our version uses those standard rules with grids made by our own code."),
+        ("Does every puzzle have exactly one answer?", "Yes. Before a grid is shown, our solver tries every possible way to place the tents and keeps the grid only if exactly one works. You can always reach the answer by logic, without guessing."),
+        ("What is the difference between the levels?", "Easy is a 6×6 grid with about 7 trees, Medium 8×8 with about 12, Hard 10×10 with about 19 and Expert 12×12 with about 27. Bigger grids need longer chains of reasoning. The daily Tents puzzle is an 8×8 grid that is the same for everyone each day."),
+        ("What is the grass for?", "Tap a square twice to mark it as grass. Grass means you have decided that no tent goes there. It is only a note for you, but marking grass around every tent and in every row that is already full makes the next step much easier to see."),
+        ("Why do squares or numbers turn red?", "A tent turns red when it touches another tent, even diagonally. A row or column number turns red when it has too many tents or not enough free squares left, and green when its count is exactly right."),
+        ("Is there a Tents solver?", "Yes. In the <a href=\"/tents-solver/\">Tents solver</a> you tap in the trees and type the row and column numbers of any puzzle from 5×5 to 15×15 and see where every tent goes, with a check that the answer is unique."),
+        ("Is this connected to a puzzle app or publisher?", "No. Unlimited Dailies is an independent website and is not affiliated with any app, newspaper, magazine or publisher of Tents or Tents and Trees puzzles. Every grid, the design and the text on this page are our own."),
+    ]
+    tegame_schema = {
+        "@context": "https://schema.org", "@type": ["VideoGame", "WebApplication"],
+        "name": "Tents Unlimited", "url": DOMAIN + "/tents-unlimited/",
+        "description": "Free unlimited Tents (tents and trees) puzzles: give every tree its own tent, keep tents apart and match the row and column counts. 6×6 to 12×12 and a daily puzzle.",
+        "applicationCategory": "GameApplication", "operatingSystem": "Any (web browser)",
+        "genre": ["Puzzle", "Logic puzzle"], "gamePlatform": "Web browser", "playMode": "SinglePlayer",
+        "isAccessibleForFree": True, "inLanguage": "en",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "publisher": {"@type": "Organization", "name": SITE, "url": DOMAIN}
+    }
+    tegame = """
+<div id="tgame" data-default="easy">
+  <div class="levels" role="group" aria-label="Choose difficulty">
+    <button type="button" data-level-btn="daily">Daily</button>
+    <button type="button" data-level-btn="easy">Easy</button>
+    <button type="button" data-level-btn="medium">Medium</button>
+    <button type="button" data-level-btn="hard">Hard</button>
+    <button type="button" data-level-btn="expert">Expert</button>
+  </div>
+  <div class="meta"><span data-puzzle-title>Loading…</span><span>⏱ <span data-timer>0:00</span></span></div>
+  <div class="tgrid" aria-label="Tents grid: tap a square to cycle tent, grass and empty"></div>
+  <p class="game-msg" aria-live="polite"></p>
+  <div class="ctrl">
+    <button type="button" data-action="undo">↶ Undo</button>
+    <button type="button" data-action="restart">Restart</button>
+    <button type="button" data-action="hint">💡 Hint</button>
+    <button type="button" data-action="new">New puzzle →</button>
+  </div>
+  <p class="stats" data-stats></p>
+</div>
+<div class="modal" id="win-modal" hidden role="dialog" aria-modal="true" aria-labelledby="win-title">
+  <div class="card">
+    <h2 id="win-title" style="margin-top:0">⛺ Campsite complete!</h2>
+    <p data-win-text></p>
+    <a class="btn primary" data-next href="#" style="text-decoration:none;display:inline-block">Next puzzle</a>
+    <button type="button" class="btn" data-share>Share result</button>
+    <button type="button" class="btn" data-close>Close</button>
+    <p class="more-games">Try another game: <a href="/light-up-unlimited/">Light Up Unlimited</a> – the bulb puzzle – <a href="/queens-unlimited/">Queens Unlimited</a> or <a href="/nonogram-unlimited/">Nonogram Unlimited</a>.</p>
+  </div>
+</div>
+"""
+    body = f"""
+<h1>Tents Unlimited – Free Tents and Trees Puzzle Online</h1>
+<p class="lead">Pitch one tent next to every tree, keep the tents from touching and match the numbers beside each row and column. Endless grids from 6×6 to 12×12, a daily puzzle, hints and undo – free, no sign-up.</p>
+{tegame}
+<div class="ad-slot"></div>
+<h2>How to play Tents</h2>
+<ol>
+<li><strong>One tent per tree.</strong> Every tree needs its own tent in a square directly above, below, left or right of it. A diagonal square does not count, and two trees can never share one tent.</li>
+<li><strong>Tents never touch.</strong> No two tents may be next to each other – not side by side and not corner to corner. Touching tents turn red.</li>
+<li><strong>Match the numbers.</strong> The number at the start of each row and on top of each column is exactly how many tents that line holds.</li>
+<li><strong>Tap to play.</strong> One tap pitches a tent, a second tap swaps it for grass (your note that no tent goes there), a third tap clears the square. On a computer, right-click marks grass straight away.</li>
+</ol>
+<p>Got a Tents puzzle from a book or app that will not come out? Enter it in the <a href="/tents-solver/">Tents solver</a>.</p>
+
+<h2>Why play unlimited Tents?</h2>
+<p>Tents is a calm, satisfying logic puzzle: the rules take ten seconds to learn, every move is a small deduction, and the finished grid looks like a tidy little campsite. It is a favourite of people who enjoy Queens or Light Up, because it mixes the same "keep the pieces apart" idea with simple counting. Most apps hand out a few free grids and then ask you to wait, watch videos or pay. Here every grid is generated on the spot and checked by our solver, so you can play as many as you like, on any phone or computer. Start on Easy to learn the patterns, move up once you finish without hints, and keep Hard and Expert for a longer break. Each grid has its own number in the address bar, so you can send a friend the very same puzzle and compare times.</p>
+<ul>
+<li><strong>Four levels</strong>: Easy 6×6, Medium 8×8, Hard 10×10 and Expert 12×12, plus a daily 8×8.</li>
+<li><strong>Exactly one answer</strong> for every grid, checked by our solver before you see it.</li>
+<li><strong>A daily Tents puzzle</strong> of our own, the same for everyone, with a streak and an archive.</li>
+<li><strong>Live checking</strong>: row and column numbers turn green when they are right and red when they cannot work, and touching tents are marked.</li>
+<li><strong>Undo, restart and hints</strong> – a hint removes your first wrong tent or pitches a correct one.</li>
+<li><strong>Fast on any phone</strong>: grids are built in the background, so the page never freezes.</li>
+</ul>
+
+<h2>Tents strategy: six tips</h2>
+<h3>1. Fill the zeros with grass</h3>
+<p>A row or column marked 0 holds no tents at all, so every empty square in it is grass. Do the same for every square that is not next to any tree – a tent there could never belong to a tree.</p>
+<h3>2. Count the free squares in each line</h3>
+<p>If a row needs three tents and has exactly three squares left where a tent could go, all three get tents. If it already has its three tents, everything else in it is grass.</p>
+<h3>3. Grass all round every tent</h3>
+<p>As soon as you pitch a tent, mark the eight squares around it as grass. This is the fastest way to open up the grid, because those squares often were a neighbour's only option.</p>
+<h3>4. Find trees with one free side</h3>
+<p>A tree squeezed against the edge, other trees or grass may have only one free neighbour left. Its tent must go there. Corners and clusters of trees are the best places to look.</p>
+<h3>5. Remember that tents are not shared</h3>
+<p>If two trees both have only the same single free square, the puzzle cannot work – so whenever a tent is already "taken" by a tree that has no other choice, the trees around it must find their tent somewhere else.</p>
+<h3>6. Two tents in a row of two squares cannot happen</h3>
+<p>When a row needs two tents and its only free squares sit side by side, only one of them can hold a tent. Look further along the row, or at the column numbers, to find the second.</p>
+
+<h2>Worked example</h2>
+<p>Easy puzzle #1 is a 6×6 grid with seven trees. Row 5 and column 5 both show a 0, so every empty square in them becomes grass. Now look at the tree in row 5, column 2: the square above it is another tree and the squares to its left and right are in the empty row 5, so its only free side is below – a tent goes in row 6, column 2. That tent turns its neighbours into grass and fills column 2, whose number is 1. Next, the tree in row 6, column 3 cannot use row 5, and the tent to its left already belongs to the tree that had no other choice, so its tent must go to its right, in row 6, column 4. Row 6 now has its two tents, so row 6, column 6 is grass, and the tree in row 5, column 6 has only one free side left: above it, in row 4. Every step is forced like this, and the rest of the grid falls the same way – no guessing needed.</p>
+
+<h2>Daily Tents archive</h2>
+<p>Past daily puzzles stay playable here. Archive puzzles count towards your stats; only today's puzzle extends your streak.</p>
+{game_archive(datetime.date(2026, 12, 14), "/tents-unlimited/")}
+
+<h2>Frequently asked questions</h2>
+{faq_html(tefaqs)}
+<p class="disclaimer">Unlimited Dailies is an independent website. It is not affiliated with, sponsored by or endorsed by any app, newspaper, magazine or puzzle publisher. Tents (also called Tents and Trees) is a general puzzle type; every puzzle on this page is created by our own code.</p>
+"""
+    page("/tents-unlimited/", "Tents Unlimited – Free Tents and Trees Puzzle Online",
+         "Play Tents free and unlimited: give every tree its own tent, keep tents apart and match the row and column counts. 6×6 to 12×12, a daily, no sign-up.",
+         body, f'<script src="/assets/tents-core.js?v={V}"></script>\n<script src="/assets/tents.js?v={V}"></script>', [tegame_schema, faq_schema(tefaqs)])
+
+    # ---------- Tents solver ----------
+    tesofaqs = [
+        ("How do I enter my Tents puzzle?", "Choose the grid size, tap every square that holds a tree, then type the number of tents for each row in the boxes on the left and for each column in the boxes on top. Press Solve."),
+        ("Which puzzles can it solve?", "Any Tents or Tents and Trees puzzle with the standard rules – one tent beside every tree, tents never touching, row and column counts – from 5×5 to 15×15, square grids only."),
+        ("What if it says the counts do not add up?", "Every tree has exactly one tent, so the row numbers and the column numbers must each add up to the number of trees. If they do not, a tree is missing or a number was typed wrong."),
+        ("What if it says there is no answer?", "Then no way of placing the tents fits the board you entered. Usually one tree is a square off or a count is wrong. Compare each row with your puzzle, especially near the edges."),
+        ("What if my puzzle has more than one answer?", "Published Tents puzzles have exactly one answer. If your board allows several, the solver shows one and tells you, which usually means a tree or a number is missing."),
+        ("Stuck on today's puzzle in an app? Can I use it for just a hint?", "Yes. Enter the board, solve it and copy only one tent into your own grid, then carry on by yourself. The tips on the <a href=\"/tents-unlimited/\">Tents Unlimited</a> page explain the logic behind each step."),
+        ("Is my puzzle sent anywhere?", "No. The solver runs entirely in your browser, in the background so the page stays responsive. Nothing you enter is uploaded or stored."),
+    ]
+    body = """
+<h1>Tents Solver – Place Every Tent in Any Tents and Trees Puzzle</h1>
+<p class="lead">Tap in the trees, type the row and column numbers, press Solve and see where every tent goes – with a check that the answer is the only one.</p>
+<form id="tsolver" class="card" autocomplete="off">
+  <p><label>Grid size: <select name="size"><option value="5">5×5</option><option value="6" selected>6×6</option><option value="7">7×7</option><option value="8">8×8</option><option value="9">9×9</option><option value="10">10×10</option><option value="12">12×12</option><option value="15">15×15</option></select></label></p>
+  <div class="tgrid" aria-label="Your Tents puzzle: tap squares to add trees, type the counts in the boxes"></div>
+  <button class="btn primary" type="submit">Solve</button>
+  <button class="btn" type="button" data-example>Load example</button>
+  <button class="btn" type="button" data-clear>Clear</button>
+</form>
+<div id="tsolver-out" aria-live="polite"></div>
+<div class="ad-slot"></div>
+
+<h2>Stuck on a Tents puzzle? Three steps to the answer</h2>
+<ol>
+<li><strong>Pick the size</strong> of your grid – the number of squares in one row.</li>
+<li><strong>Add the trees and numbers.</strong> Tap each square that has a tree (tap again to remove it). Type the tent count for every row in the boxes down the left and for every column in the boxes along the top.</li>
+<li><strong>Press Solve.</strong> The tents appear on the board, and the message tells you whether this is the only answer.</li>
+</ol>
+
+<h2>How the solver works</h2>
+<p>The solver first rules out every square that is not beside a tree. It then repeats a few simple rules until nothing changes: a row or column that already has its tents is filled with grass, and one whose free squares exactly match its number is filled with tents; every tent turns the eight squares around it into grass; and a tree with a single free side gets its tent there. When the rules stop, it tries a tent in the first open square, follows the consequences and steps back if they lead to a contradiction. At the end it checks that every tree can be paired with its own neighbouring tent. Even a 15×15 board usually takes a few milliseconds. Finally it looks for a second answer, which is how it can tell you whether your puzzle is unique.</p>
+
+<h2>Worked example</h2>
+<p>Press <em>Load example</em> to fill a 6×6 puzzle of our own with seven trees. Row 3 and column 5 both show 0, so they hold no tents. The tree in row 1, column 5 cannot use the square below it, which is in column 5, so its tent goes to its left or right – and since row 1 needs only one tent, the rest of row 1 is grass. The tree in row 3, column 1 cannot use row 3, so its tent is directly above or below it. The three trees stacked in column 3 near the bottom each need their own tent, and because tents may not touch, they have to spread out to the left and right of the trees. Press Solve to check: there are seven tents, and the solver confirms the answer is the only one.</p>
+
+<h2>Common mistakes when entering a puzzle</h2>
+<ul>
+<li><strong>Counts that do not add up.</strong> Row numbers and column numbers must each add up to the number of trees – the solver tells you if they do not.</li>
+<li><strong>A tree one square off.</strong> One misplaced tree can make a board impossible. Check each row from left to right.</li>
+<li><strong>Wrong grid size.</strong> Pick the size before entering anything; changing it clears the board.</li>
+</ul>
+
+<h2>Practise without the solver</h2>
+<p>The quickest way to need a solver less is to play. <a href="/tents-unlimited/">Tents Unlimited</a> has endless grids with exactly one answer each, from Easy 6×6 to Expert 12×12, plus a daily puzzle. If you like placing pieces that must keep their distance, try the <a href="/light-up-solver/">Light Up solver</a> too.</p>
+
+<h2>FAQ</h2>
+""" + faq_html(tesofaqs) + """
+<p class="disclaimer">Unofficial tool. Not affiliated with any app, newspaper, magazine or puzzle publisher. Tents (Tents and Trees) is a general puzzle type. The solver runs entirely in your browser; your puzzle is not sent anywhere.</p>
+"""
+    page("/tents-solver/", "Tents Solver – Free Tents and Trees Puzzle Answers",
+         "Free Tents solver: tap in the trees and type the row and column counts of any tents and trees puzzle up to 15×15, press Solve and see every tent placed.",
+         body, f'<script src="/assets/tents-core.js?v={V}"></script>\n<script src="/assets/tents-solver.js?v={V}"></script>',
+         [faq_schema(tesofaqs), {"@context": "https://schema.org", "@type": "WebApplication", "name": "Tents Solver",
+          "url": DOMAIN + "/tents-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}])
+
     # ---------- Home ----------
     launch = datetime.date(2026, 11, 21)
     today_n = (datetime.date.today() - launch).days + 1
@@ -3589,8 +3753,8 @@ def build():
         ("How does the daily streak work?", "Solve today's puzzle to add one day to your streak. Miss a day and the streak starts again from one. Your streak is stored only in this browser, so it does not follow you to another device."),
     ]
     body = f"""
-<h1>Unlimited Dailies – Play Your Favourite Daily Puzzles Without Limits</h1>
-<p class="lead">Love daily puzzle games but hate waiting until tomorrow? Play free, unlimited practice versions in your browser – no login, no download.</p>
+<h1>Unlimited Dailies – Free Daily Puzzle Games and Solvers</h1>
+<p class="lead">Love daily puzzle games but hate waiting until tomorrow? Play today's free puzzle below, then pick any game for endless practice boards in your browser – no login, no download.</p>
 <div class="grid-links">
   <a class="card" href="/sumbreak-unlimited/"><strong>Sumbreak Unlimited <span class="tag">New</span></strong><small>Merge numbers until one tile is left. 3×3 to 6×6 boards, wildcards & a daily puzzle.</small></a>
   <a class="card" href="/sumbreak-solver/"><strong>Sumbreak Solver</strong><small>Stuck on today's board? Enter it (wildcards too) and get the answer one hint at a time.</small></a>
@@ -3622,8 +3786,10 @@ def build():
   <a class="card" href="/kakuro-solver/"><strong>Kakuro Solver</strong><small>Draw your grid and clues to see the finished kakuro.</small></a>
   <a class="card" href="/hashi-unlimited/"><strong>Hashi Unlimited</strong><small>Bridges puzzle: join the numbered islands with straight bridges. Easy to Expert & a daily.</small></a>
   <a class="card" href="/hashi-solver/"><strong>Hashi Solver</strong><small>Place your islands and see every bridge drawn.</small></a>
-  <a class="card" href="/slitherlink-unlimited/"><strong>Slitherlink Unlimited <span class="tag">New</span></strong><small>Join the dots into one closed loop so every number counts its sides. 5×5 to 10×10 & a daily.</small></a>
+  <a class="card" href="/slitherlink-unlimited/"><strong>Slitherlink Unlimited</strong><small>Join the dots into one closed loop so every number counts its sides. 5×5 to 10×10 & a daily.</small></a>
   <a class="card" href="/slitherlink-solver/"><strong>Slitherlink Solver</strong><small>Type your numbers to see the whole loop drawn.</small></a>
+  <a class="card" href="/tents-unlimited/"><strong>Tents Unlimited <span class="tag">New</span></strong><small>Give every tree its own tent, keep tents apart and match the row and column counts. 6×6 to 12×12 & a daily.</small></a>
+  <a class="card" href="/tents-solver/"><strong>Tents Solver</strong><small>Tap in your trees and counts to see every tent.</small></a>
   <a class="card" href="/light-up-unlimited/"><strong>Light Up Unlimited</strong><small>Place bulbs so every white square is lit, no two bulbs see each other and every number fits. 7×7 to 10×10 & a daily.</small></a>
   <a class="card" href="/light-up-solver/"><strong>Light Up Solver</strong><small>Draw your black squares and numbers to see every bulb.</small></a>
   <a class="card" href="/skyscrapers-unlimited/"><strong>Skyscrapers Unlimited</strong><small>Place buildings so each row and column has every height once and the edge clues show how many you see. 4×4 to 7×7 & a daily.</small></a>
@@ -3644,7 +3810,7 @@ def build():
 <li><strong>Always solvable</strong> puzzles, with hints and undo.</li>
 <li><strong>Fast and private</strong> – everything runs in your browser.</li>
 </ul>
-<p>Right now you can play <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, the newest daily number-merge puzzle, <a href="/queens-unlimited/">Queens Unlimited</a>, the colour-region logic puzzle with one queen per row, column and region, <a href="/tango-unlimited/">Tango Unlimited</a>, the sun-and-moon balance grid, <a href="/zip-unlimited/">Zip Unlimited</a>, the one-line path puzzle, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, the 6×6 number grid, <a href="/patches-unlimited/">Patches Unlimited</a>, the rectangle-splitting puzzle, <a href="/pips-unlimited/">Pips Unlimited</a>, the domino logic puzzle, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, the equation-guessing maths game, <a href="/mathler-unlimited/">Mathler Unlimited</a>, the target-number maths puzzle, <a href="/digits-unlimited/">Digits Unlimited</a>, the reach-the-target numbers game, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, the cross-out-to-match-the-totals grid, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic fill-the-squares picture logic puzzle, <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, the KenKen-style maths grid, <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a>, sudoku with cage sums, <a href="/kakuro-unlimited/">Kakuro Unlimited</a>, the number crossword, <a href="/hashi-unlimited/">Hashi Unlimited</a>, the bridges puzzle, <a href="/futoshiki-unlimited/">Futoshiki Unlimited</a>, the greater-than/less-than grid, <a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a>, the building-heights logic grid, <a href="/light-up-unlimited/">Light Up Unlimited</a>, the Akari-style bulb puzzle, and <a href="/slitherlink-unlimited/">Slitherlink Unlimited</a>, the draw-one-loop puzzle – each with its own solver. More puzzle styles are on the way.</p>
+<p>Right now you can play <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, the newest daily number-merge puzzle, <a href="/queens-unlimited/">Queens Unlimited</a>, the colour-region logic puzzle with one queen per row, column and region, <a href="/tango-unlimited/">Tango Unlimited</a>, the sun-and-moon balance grid, <a href="/zip-unlimited/">Zip Unlimited</a>, the one-line path puzzle, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, the 6×6 number grid, <a href="/patches-unlimited/">Patches Unlimited</a>, the rectangle-splitting puzzle, <a href="/pips-unlimited/">Pips Unlimited</a>, the domino logic puzzle, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, the equation-guessing maths game, <a href="/mathler-unlimited/">Mathler Unlimited</a>, the target-number maths puzzle, <a href="/digits-unlimited/">Digits Unlimited</a>, the reach-the-target numbers game, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, the cross-out-to-match-the-totals grid, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic fill-the-squares picture logic puzzle, <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, the KenKen-style maths grid, <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a>, sudoku with cage sums, <a href="/kakuro-unlimited/">Kakuro Unlimited</a>, the number crossword, <a href="/hashi-unlimited/">Hashi Unlimited</a>, the bridges puzzle, <a href="/futoshiki-unlimited/">Futoshiki Unlimited</a>, the greater-than/less-than grid, <a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a>, the building-heights logic grid, <a href="/light-up-unlimited/">Light Up Unlimited</a>, the Akari-style bulb puzzle, <a href="/slitherlink-unlimited/">Slitherlink Unlimited</a>, the draw-one-loop puzzle, and <a href="/tents-unlimited/">Tents Unlimited</a>, the tents-and-trees campsite puzzle – each with its own solver. More puzzle styles are on the way.</p>
 <h2 id="archive">Daily puzzle archive</h2>
 <p>Missed a day? Every daily puzzle we have published stays here. Pick a number to replay it – the ones you have solved on this device are ticked. Only today's puzzle counts towards your streak.</p>
 <ul class="archive" data-archive>{archive_html}</ul>
@@ -3663,7 +3829,7 @@ def build():
     # ---------- About / Contact / Privacy / Terms ----------
     page("/about/", "About Unlimited Dailies", "About Unlimited Dailies: free unlimited practice versions of popular daily puzzle games.", f"""
 <h1>About Unlimited Dailies</h1>
-<p>Unlimited Dailies is a small independent website that makes free, unlimited practice versions of popular daily puzzle styles. Our games are <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, a number-merge logic puzzle with a <a href="/sumbreak-solver/">solver</a> and a <a href="/how-to-play-sumbreak/">strategy guide</a>, <a href="/queens-unlimited/">Queens Unlimited</a>, a colour-region queen-placement puzzle with its own <a href="/queens-solver/">Queens solver</a>, <a href="/tango-unlimited/">Tango Unlimited</a>, a sun-and-moon binary grid with a <a href="/tango-solver/">Tango solver</a>, <a href="/zip-unlimited/">Zip Unlimited</a>, a numbered path puzzle with a <a href="/zip-solver/">Zip solver</a>, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, a 6×6 sudoku with a <a href="/mini-sudoku-solver/">Mini Sudoku solver</a>, <a href="/patches-unlimited/">Patches Unlimited</a>, a rectangle-splitting puzzle with a <a href="/patches-solver/">Patches solver</a>, <a href="/pips-unlimited/">Pips Unlimited</a>, a domino logic puzzle with a <a href="/pips-solver/">Pips solver</a>, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, an equation-guessing maths game with a <a href="/nerdle-solver/">Nerdle solver</a>, <a href="/mathler-unlimited/">Mathler Unlimited</a>, a target-number maths puzzle with a <a href="/mathler-solver/">Mathler solver</a>, <a href="/digits-unlimited/">Digits Unlimited</a>, a reach-the-target numbers game with a <a href="/digits-solver/">Digits solver</a>, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, a sum-grid puzzle with a <a href="/sumplete-solver/">Sumplete solver</a>, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic picture logic puzzle with a <a href="/nonogram-solver/">nonogram solver</a>, <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, a KenKen-style maths grid with a <a href="/calcudoku-solver/">calcudoku solver</a>, <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a>, sudoku with cage sums, with a <a href="/killer-sudoku-solver/">killer sudoku solver</a>, <a href="/kakuro-unlimited/">Kakuro Unlimited</a>, the number crossword, with a <a href="/kakuro-solver/">kakuro solver</a>, <a href="/hashi-unlimited/">Hashi Unlimited</a>, the bridges puzzle, with a <a href="/hashi-solver/">hashi solver</a>, <a href="/futoshiki-unlimited/">Futoshiki Unlimited</a>, the inequality grid, with a <a href="/futoshiki-solver/">futoshiki solver</a>, <a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a>, the building-heights puzzle, with a <a href="/skyscrapers-solver/">skyscrapers solver</a>, <a href="/light-up-unlimited/">Light Up Unlimited</a>, the Akari-style bulb puzzle, with a <a href="/light-up-solver/">Light Up solver</a>, and <a href="/slitherlink-unlimited/">Slitherlink Unlimited</a>, the loop puzzle, with a <a href="/slitherlink-solver/">Slitherlink solver</a>.</p>
+<p>Unlimited Dailies is a small independent website that makes free, unlimited practice versions of popular daily puzzle styles. Our games are <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, a number-merge logic puzzle with a <a href="/sumbreak-solver/">solver</a> and a <a href="/how-to-play-sumbreak/">strategy guide</a>, <a href="/queens-unlimited/">Queens Unlimited</a>, a colour-region queen-placement puzzle with its own <a href="/queens-solver/">Queens solver</a>, <a href="/tango-unlimited/">Tango Unlimited</a>, a sun-and-moon binary grid with a <a href="/tango-solver/">Tango solver</a>, <a href="/zip-unlimited/">Zip Unlimited</a>, a numbered path puzzle with a <a href="/zip-solver/">Zip solver</a>, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, a 6×6 sudoku with a <a href="/mini-sudoku-solver/">Mini Sudoku solver</a>, <a href="/patches-unlimited/">Patches Unlimited</a>, a rectangle-splitting puzzle with a <a href="/patches-solver/">Patches solver</a>, <a href="/pips-unlimited/">Pips Unlimited</a>, a domino logic puzzle with a <a href="/pips-solver/">Pips solver</a>, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, an equation-guessing maths game with a <a href="/nerdle-solver/">Nerdle solver</a>, <a href="/mathler-unlimited/">Mathler Unlimited</a>, a target-number maths puzzle with a <a href="/mathler-solver/">Mathler solver</a>, <a href="/digits-unlimited/">Digits Unlimited</a>, a reach-the-target numbers game with a <a href="/digits-solver/">Digits solver</a>, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, a sum-grid puzzle with a <a href="/sumplete-solver/">Sumplete solver</a>, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic picture logic puzzle with a <a href="/nonogram-solver/">nonogram solver</a>, <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, a KenKen-style maths grid with a <a href="/calcudoku-solver/">calcudoku solver</a>, <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a>, sudoku with cage sums, with a <a href="/killer-sudoku-solver/">killer sudoku solver</a>, <a href="/kakuro-unlimited/">Kakuro Unlimited</a>, the number crossword, with a <a href="/kakuro-solver/">kakuro solver</a>, <a href="/hashi-unlimited/">Hashi Unlimited</a>, the bridges puzzle, with a <a href="/hashi-solver/">hashi solver</a>, <a href="/futoshiki-unlimited/">Futoshiki Unlimited</a>, the inequality grid, with a <a href="/futoshiki-solver/">futoshiki solver</a>, <a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a>, the building-heights puzzle, with a <a href="/skyscrapers-solver/">skyscrapers solver</a>, <a href="/light-up-unlimited/">Light Up Unlimited</a>, the Akari-style bulb puzzle, with a <a href="/light-up-solver/">Light Up solver</a>, <a href="/slitherlink-unlimited/">Slitherlink Unlimited</a>, the loop puzzle, with a <a href="/slitherlink-solver/">Slitherlink solver</a>, and <a href="/tents-unlimited/">Tents Unlimited</a>, the tents-and-trees puzzle, with a <a href="/tents-solver/">Tents solver</a>.</p>
 <p>All puzzles are created by our own generator, and every board is checked to be solvable. The site is free to use and is supported by advertising.</p>
 <p>We are not affiliated with LinkedIn, Microsoft, The New York Times or any other game publisher. Game names are used only to describe the style of puzzle.</p>
 <p>Questions or ideas for the next game? <a href="/contact/">Contact us</a>.</p>
@@ -3721,7 +3887,7 @@ def build():
             ("/futoshiki-unlimited/", "1.0"), ("/futoshiki-solver/", "0.9"),
             ("/skyscrapers-unlimited/", "1.0"), ("/skyscrapers-solver/", "0.9"),
             ("/light-up-unlimited/", "1.0"), ("/light-up-solver/", "0.9"),
-            ("/slitherlink-unlimited/", "1.0"), ("/slitherlink-solver/", "0.9"),
+            ("/slitherlink-unlimited/", "1.0"), ("/slitherlink-solver/", "0.9"), ("/tents-unlimited/", "1.0"), ("/tents-solver/", "0.9"),
             ("/about/", "0.3"), ("/contact/", "0.3"), ("/privacy-policy/", "0.2"), ("/terms/", "0.2")]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{DOMAIN}{u}</loc><lastmod>{TODAY}</lastmod><priority>{p}</priority></url>\n" for u, p in urls)

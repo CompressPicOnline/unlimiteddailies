@@ -82,6 +82,11 @@ Daily check 2026-12-02 (data to 30 Nov): "sumbreak answer / sumbreak answers" (/
 | 2026-12-07 | sumbreak (how-to 41 impr pos 15 vs unlimited 13 impr pos 16) | – | – | left alone: bare brand head term, each page targets its own phrase (how to play / unlimited) |
 
 Recheck all four on Monday 14 Dec.
+| 2026-12-14 | sumbreak unlimited – recheck (8–12 Dec: home 34 impr pos 9.1 vs unlimited 10 impr pos 9.3; home took over) | /sumbreak-unlimited/ | / | 2nd adjustment: home H1 "…Daily Puzzles Without Limits" → "Free Daily Puzzle Games and Solvers", lead no longer says "unlimited practice versions"; anchor links to /sumbreak-unlimited/ kept. /sumbreak-unlimited/ title/meta made clearer for CTR (free, no sign-up, no daily limit) |
+| 2026-12-14 | mathler unlimited – recheck (solver 4 impr pos 22.5 vs unlimited 1 impr pos 6) | /mathler-unlimited/ | /mathler-solver/ | no change: solver title/meta/H1 already free of "unlimited"; only one natural link to Mathler Unlimited remains. Recheck 21 Dec |
+| 2026-12-14 | sumbreak game / sumbreak (head term) | – | – | no new overlap in 8–12 Dec data; left alone |
+
+Recheck sumbreak unlimited + mathler unlimited on Monday 21 Dec.
 
 ## 2026-12-13 daily check (data to 12 Dec)
 - "digits solver" /digits-solver/ pos 6, 4 impr, 0 clicks → meta description rewritten for CTR (answer in a second, no sign-up). Title kept.
