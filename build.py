@@ -3912,7 +3912,7 @@ def build():
     dfaqs = [
         ("What is the difference between the daily puzzle and the practice boards?", "The daily puzzle on this page is one 4×4 board with one wildcard tile that everyone gets on the same day, with a streak and an archive. The <a href=\"/sumbreak-unlimited/\">Sumbreak Unlimited</a> page is for practice: you pick a board from 3×3 to 6×6 and get a fresh one every time, as often as you like."),
         ("When does the daily puzzle change?", "A new daily puzzle appears every day at midnight UTC. Everyone who visits on the same day gets the same 4×4 board with one wildcard tile, so you can compare times with friends."),
-        ("Is this the same puzzle as the official LinkedIn Sumbreak?", "No. Our daily board is created by our own generator, so it is a different puzzle from the one on LinkedIn. It is a free extra puzzle to warm up with or to play after you have finished the official one."),
+        ("Is the daily puzzle the same as the official LinkedIn one?", "No. Our daily board is created by our own generator, so it is a different puzzle from the one on LinkedIn. It is a free extra puzzle to warm up with or to play after you have finished the official one."),
         ("Can I play yesterday's daily puzzle?", "Yes. Use the daily puzzle archive above: every past daily is listed by number and date, and you can replay any of them as often as you like."),
         ("How does the daily streak work?", "Solve today's puzzle to add one day to your streak. Miss a day and the streak starts again from one. Your streak is stored only in this browser, so it does not follow you to another device."),
     ]
@@ -3980,15 +3980,15 @@ def build():
 <h2 id="archive">Daily puzzle archive</h2>
 <p>Missed a day? Every daily puzzle we have published stays here. Pick a number to replay it – the ones you have solved on this device are ticked. Only today's puzzle counts towards your streak.</p>
 <ul class="archive" data-archive>{archive_html}</ul>
-<h2>The Sumbreak game in a nutshell</h2>
-<p>Sumbreak is a number-merge logic puzzle: drag a number onto an identical neighbour and the two tiles become their sum, leaving an empty square behind. Keep merging until only one tile is left. Tiles never slide, so every merge is a decision – merge in the wrong direction and a number can end up with no partner at all. Newer boards add wildcard tiles (×2 and +N) that can merge with any number.</p>
-<p>The daily puzzle above is the same for everyone today and changes at midnight UTC. For more, play <a href="/sumbreak-unlimited/">unlimited Sumbreak boards</a> from an easy 3×3 to a 6×6 expert grid, learn the patterns in our <a href="/how-to-play-sumbreak/">rules and strategy guide</a>, or check a tricky position with the <a href="/sumbreak-solver/">step-by-step solver</a>.</p>
+<h2>About today's daily puzzle</h2>
+<p>The daily puzzle above is a 4×4 number-merge board made by our own generator. It is the same for everyone today and changes at midnight UTC, so you can compare times with friends and build a streak by coming back each day.</p>
+<p>Finished it and want more? Every game in the list above has endless practice boards and its own solver. If you liked the merging, the <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a> page has its full rules, board sizes and tips.</p>
 <h2>Daily puzzle FAQ</h2>
 {faq_html(dfaqs)}
 <p class="disclaimer">Unlimited Dailies is independent and not affiliated with LinkedIn, Microsoft, The New York Times or any other puzzle publisher.</p>
 """
-    page("/", "Play Sumbreak Game Free – Daily Puzzles | Unlimited Dailies",
-         "Play the Sumbreak game free: a new daily puzzle for everyone, an archive of past dailies, a step-by-step solver and strategy guides. No login needed.",
+    page("/", "Unlimited Dailies – Free Daily Puzzle Games & Solvers",
+         "Play a free daily puzzle, then endless boards of 22 puzzle styles like Queens, Tango, Zip and Nerdle, each with its own solver. No login, no download.",
          body, GAME_JS, [faq_schema(dfaqs), {"@context": "https://schema.org", "@type": "WebSite", "name": SITE, "url": DOMAIN + "/"},
                          {"@context": "https://schema.org", "@type": "Organization", "name": SITE, "url": DOMAIN + "/", "logo": DOMAIN + "/favicon.svg", "email": EMAIL}])
 
