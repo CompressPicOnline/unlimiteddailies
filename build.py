@@ -7,10 +7,10 @@ SITE = "Unlimited Dailies"
 EMAIL = "contact@unlimiteddailies.com"
 TODAY = datetime.date.today().isoformat()
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
-V = "25"  # bump to bust asset cache
+V = "26"  # bump to bust asset cache
 INDEXNOW_KEY = "3753766b9ea89f1d1682ceed22f858eb"  # IndexNow key file served at /<key>.txt
 
-NAV = [("/sumbreak-unlimited/", "Sumbreak"), ("/queens-unlimited/", "Queens"), ("/tango-unlimited/", "Tango"), ("/zip-unlimited/", "Zip"), ("/mini-sudoku-unlimited/", "Mini Sudoku"), ("/patches-unlimited/", "Patches"), ("/pips-unlimited/", "Pips"), ("/nerdle-unlimited/", "Nerdle"), ("/mathler-unlimited/", "Mathler"), ("/digits-unlimited/", "Digits"), ("/sumplete-unlimited/", "Sumplete"), ("/nonogram-unlimited/", "Nonogram"), ("/calcudoku-unlimited/", "Calcudoku"), ("/killer-sudoku-unlimited/", "Killer Sudoku"), ("/kakuro-unlimited/", "Kakuro"), ("/hashi-unlimited/", "Hashi"), ("/futoshiki-unlimited/", "Futoshiki"), ("/skyscrapers-unlimited/", "Skyscrapers"), ("/light-up-unlimited/", "Light Up"), ("/slitherlink-unlimited/", "Slitherlink"), ("/tents-unlimited/", "Tents")]
+NAV = [("/sumbreak-unlimited/", "Sumbreak"), ("/queens-unlimited/", "Queens"), ("/tango-unlimited/", "Tango"), ("/zip-unlimited/", "Zip"), ("/mini-sudoku-unlimited/", "Mini Sudoku"), ("/patches-unlimited/", "Patches"), ("/pips-unlimited/", "Pips"), ("/nerdle-unlimited/", "Nerdle"), ("/mathler-unlimited/", "Mathler"), ("/digits-unlimited/", "Digits"), ("/sumplete-unlimited/", "Sumplete"), ("/nonogram-unlimited/", "Nonogram"), ("/calcudoku-unlimited/", "Calcudoku"), ("/killer-sudoku-unlimited/", "Killer Sudoku"), ("/kakuro-unlimited/", "Kakuro"), ("/hashi-unlimited/", "Hashi"), ("/futoshiki-unlimited/", "Futoshiki"), ("/skyscrapers-unlimited/", "Skyscrapers"), ("/light-up-unlimited/", "Light Up"), ("/slitherlink-unlimited/", "Slitherlink"), ("/tents-unlimited/", "Tents"), ("/hitori-unlimited/", "Hitori")]
 
 def head(title, desc, path, extra_schema=None, noindex=False):
     url = DOMAIN + path
@@ -62,7 +62,7 @@ def head(title, desc, path, extra_schema=None, noindex=False):
 
 FOOT = f"""</div></main>
 <footer class="site"><div class="wrap">
-<p><a href="/">Home</a><a href="/sumbreak-unlimited/">Sumbreak Unlimited</a><a href="/sumbreak-solver/">Sumbreak Solver</a><a href="/how-to-play-sumbreak/">How to Play Sumbreak</a><a href="/queens-unlimited/">Queens Unlimited</a><a href="/queens-solver/">Queens Solver</a><a href="/tango-unlimited/">Tango Unlimited</a><a href="/tango-solver/">Tango Solver</a><a href="/zip-unlimited/">Zip Unlimited</a><a href="/zip-solver/">Zip Solver</a><a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a><a href="/mini-sudoku-solver/">Mini Sudoku Solver</a><a href="/patches-unlimited/">Patches Unlimited</a><a href="/patches-solver/">Patches Solver</a><a href="/pips-unlimited/">Pips Unlimited</a><a href="/pips-solver/">Pips Solver</a><a href="/nerdle-unlimited/">Nerdle Unlimited</a><a href="/nerdle-solver/">Nerdle Solver</a><a href="/mathler-unlimited/">Mathler Unlimited</a><a href="/mathler-solver/">Mathler Solver</a><a href="/digits-unlimited/">Digits Unlimited</a><a href="/digits-solver/">Digits Solver</a><a href="/sumplete-unlimited/">Sumplete Unlimited</a><a href="/sumplete-solver/">Sumplete Solver</a><a href="/nonogram-unlimited/">Nonogram Unlimited</a><a href="/nonogram-solver/">Nonogram Solver</a><a href="/calcudoku-unlimited/">Calcudoku Unlimited</a><a href="/calcudoku-solver/">Calcudoku Solver</a><a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a><a href="/killer-sudoku-solver/">Killer Sudoku Solver</a><a href="/kakuro-unlimited/">Kakuro Unlimited</a><a href="/kakuro-solver/">Kakuro Solver</a><a href="/hashi-unlimited/">Hashi Unlimited</a><a href="/hashi-solver/">Hashi Solver</a><a href="/futoshiki-unlimited/">Futoshiki Unlimited</a><a href="/futoshiki-solver/">Futoshiki Solver</a><a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a><a href="/skyscrapers-solver/">Skyscrapers Solver</a><a href="/light-up-unlimited/">Light Up Unlimited</a><a href="/light-up-solver/">Light Up Solver</a><a href="/slitherlink-unlimited/">Slitherlink Unlimited</a><a href="/slitherlink-solver/">Slitherlink Solver</a><a href="/tents-unlimited/">Tents Unlimited</a><a href="/tents-solver/">Tents Solver</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></p>
+<p><a href="/">Home</a><a href="/sumbreak-unlimited/">Sumbreak Unlimited</a><a href="/sumbreak-solver/">Sumbreak Solver</a><a href="/how-to-play-sumbreak/">How to Play Sumbreak</a><a href="/queens-unlimited/">Queens Unlimited</a><a href="/queens-solver/">Queens Solver</a><a href="/tango-unlimited/">Tango Unlimited</a><a href="/tango-solver/">Tango Solver</a><a href="/zip-unlimited/">Zip Unlimited</a><a href="/zip-solver/">Zip Solver</a><a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a><a href="/mini-sudoku-solver/">Mini Sudoku Solver</a><a href="/patches-unlimited/">Patches Unlimited</a><a href="/patches-solver/">Patches Solver</a><a href="/pips-unlimited/">Pips Unlimited</a><a href="/pips-solver/">Pips Solver</a><a href="/nerdle-unlimited/">Nerdle Unlimited</a><a href="/nerdle-solver/">Nerdle Solver</a><a href="/mathler-unlimited/">Mathler Unlimited</a><a href="/mathler-solver/">Mathler Solver</a><a href="/digits-unlimited/">Digits Unlimited</a><a href="/digits-solver/">Digits Solver</a><a href="/sumplete-unlimited/">Sumplete Unlimited</a><a href="/sumplete-solver/">Sumplete Solver</a><a href="/nonogram-unlimited/">Nonogram Unlimited</a><a href="/nonogram-solver/">Nonogram Solver</a><a href="/calcudoku-unlimited/">Calcudoku Unlimited</a><a href="/calcudoku-solver/">Calcudoku Solver</a><a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a><a href="/killer-sudoku-solver/">Killer Sudoku Solver</a><a href="/kakuro-unlimited/">Kakuro Unlimited</a><a href="/kakuro-solver/">Kakuro Solver</a><a href="/hashi-unlimited/">Hashi Unlimited</a><a href="/hashi-solver/">Hashi Solver</a><a href="/futoshiki-unlimited/">Futoshiki Unlimited</a><a href="/futoshiki-solver/">Futoshiki Solver</a><a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a><a href="/skyscrapers-solver/">Skyscrapers Solver</a><a href="/light-up-unlimited/">Light Up Unlimited</a><a href="/light-up-solver/">Light Up Solver</a><a href="/slitherlink-unlimited/">Slitherlink Unlimited</a><a href="/slitherlink-solver/">Slitherlink Solver</a><a href="/tents-unlimited/">Tents Unlimited</a><a href="/tents-solver/">Tents Solver</a><a href="/hitori-unlimited/">Hitori Unlimited</a><a href="/hitori-solver/">Hitori Solver</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></p>
 <p>© {datetime.date.today().year} {SITE}. Free, unofficial practice puzzles. Not affiliated with, endorsed by or connected to LinkedIn Corporation, Microsoft, The New York Times Company or the makers of Nerdle or Mathler. "Sumbreak", "Queens", "Tango", "Zip", "Mini Sudoku", "Patches", "Pips", "Nerdle", "Mathler" and "Digits" are used only to describe puzzle styles.</p>
 </div></footer>
 """
@@ -1577,6 +1577,7 @@ def build():
         ("Why does the solver say no equation fits?", "Usually one square has the wrong colour, or the guess was typed differently from the one in your game. Check each row; a single orange that should be grey is enough to rule everything out."),
         ("Which equations does the solver know?", "Every equation that follows the standard rules: digits and + − × ÷ on the left, one = sign, a single whole number on the right, no leading zeros, no minus sign in front of a number and only whole-number division. It builds that list itself in your browser; nothing is downloaded from another site."),
         ("Where does the = sign go in an 8-square Nerdle?", "Always in the 5th, 6th or 7th square, because the answer after it has one, two or three digits. Our solver counted every valid 8-square equation: 53,495 of 65,704 (about 81%) have = in the 7th square, 10,891 in the 6th and only 1,318 in the 5th. So if your first guess shows = in grey or orange, move it to one of the other two squares – the solver does this check for you."),
+        ("What is a good first guess in Nerdle?", "Pick an equation with eight different characters and a × sign, because a repeated digit tests nothing new. We scored over 400 opening equations against all 65,704 valid 8-square equations our solver knows. The best, 2×67=134, leaves on average about 306 equations after its colours; 4×92=368 and 7×52=364 leave about 315. The popular 12+35=47 leaves about 634, and 98−76=22, which repeats the 2, leaves about 1,150. After the first guess, the solver's best-next-guess button takes over."),
         ("Which lengths are supported?", "6, 7 and 8 squares – the short mini format, the 7-square format and the classic 8-square format."),
         ("Is my game sent anywhere?", "No. The solver runs completely in your browser. The guesses you type are not uploaded or stored."),
     ]
@@ -1620,8 +1621,8 @@ def build():
 """ + faq_html(nsfaqs) + """
 <p class="disclaimer">Unofficial tool. Not affiliated with Nerdle or its makers. The solver runs entirely in your browser; your guesses are not sent anywhere.</p>
 """
-    page("/nerdle-solver/", "Nerdle Answer Finder – Free Solver for Today's Nerdle",
-         "Stuck on today's Nerdle? Type your guesses and their colours and this free Nerdle answer finder shows every equation left and the best next guess.",
+    page("/nerdle-solver/", "Nerdle Solver – Enter Your Board, Get Today's Answer",
+         "Free Nerdle solver and answer finder: enter your guesses and colours, see every equation that still fits and the best next guess. Instant, no sign-up.",
          body, f'<script src="/assets/nerdle-core.js?v={V}"></script>\n<script src="/assets/nerdle-solver.js?v={V}"></script>',
          [faq_schema(nsfaqs), {"@context": "https://schema.org", "@type": "WebApplication", "name": "Nerdle Solver",
           "url": DOMAIN + "/nerdle-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
@@ -3739,6 +3740,169 @@ def build():
           "url": DOMAIN + "/tents-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}])
 
+    # ---------- Hitori unlimited ----------
+    hifaqs = [
+        ("What is Hitori Unlimited?", "Hitori Unlimited is a free page where you can play as many Hitori puzzles as you like. Every grid is made by our own generator when you ask for it and checked by our solver, so you never run out and every puzzle has exactly one answer."),
+        ("How do you play Hitori?", "Shade squares until no number appears twice in any row or column among the white squares. Shaded squares may never touch side by side (corners are fine), and all the white squares must stay joined together in one piece."),
+        ("What does Hitori mean?", "Hitori is Japanese for \"alone\" or \"one person\": when the puzzle is solved, every number stands alone in its row and column. The puzzle type is also called \"Hitori ni shite kure\" (leave me alone)."),
+        ("Does every puzzle have exactly one answer?", "Yes. Before a grid is shown, our solver searches every possible shading and keeps the grid only if exactly one works, so you can always finish by logic without guessing."),
+        ("What is the difference between the levels?", "Easy is a 5×5 grid, Medium 6×6, Hard 8×8 and Expert 9×9. Bigger grids have more repeats to clear and longer chains of reasoning. The daily Hitori puzzle is a 7×7 grid that is the same for everyone each day."),
+        ("What are the circles for?", "Tap a square twice to circle it. A circle is your note that the square must stay white. Circling every number you have proved safe makes the next shade much easier to spot, and two circled copies of the same number in one line turn red."),
+        ("Why do squares turn red?", "Two shaded squares that touch turn red, and so do two circled squares with the same number in one row or column. Both are against the rules, so the red tells you to undo something."),
+        ("Is there a Hitori solver?", "Yes. In the <a href=\"/hitori-solver/\">Hitori solver</a> you type the numbers of any Hitori grid from 4×4 to 12×12 and see which squares to shade, with a check that the answer is unique."),
+        ("Is this connected to a puzzle app or publisher?", "No. Unlimited Dailies is an independent website and is not affiliated with Nikoli or any app, newspaper or puzzle publisher. Every grid, the design and the text on this page are our own."),
+    ]
+    higame_schema = {
+        "@context": "https://schema.org", "@type": ["VideoGame", "WebApplication"],
+        "name": "Hitori Unlimited", "url": DOMAIN + "/hitori-unlimited/",
+        "description": "Free unlimited Hitori puzzles: shade squares so no number repeats in a row or column, shaded squares never touch and the white squares stay connected. 5×5 to 9×9 and a daily.",
+        "applicationCategory": "GameApplication", "operatingSystem": "Any (web browser)",
+        "genre": ["Puzzle", "Logic puzzle"], "gamePlatform": "Web browser", "playMode": "SinglePlayer",
+        "isAccessibleForFree": True, "inLanguage": "en",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "publisher": {"@type": "Organization", "name": SITE, "url": DOMAIN}
+    }
+    higame = """
+<div id="hgame" data-default="easy">
+  <div class="levels" role="group" aria-label="Choose difficulty">
+    <button type="button" data-level-btn="daily">Daily</button>
+    <button type="button" data-level-btn="easy">Easy</button>
+    <button type="button" data-level-btn="medium">Medium</button>
+    <button type="button" data-level-btn="hard">Hard</button>
+    <button type="button" data-level-btn="expert">Expert</button>
+  </div>
+  <div class="meta"><span data-puzzle-title>Loading…</span><span>⏱ <span data-timer>0:00</span></span></div>
+  <div class="tgrid" aria-label="Hitori grid: tap a square to cycle shaded, circled and open"></div>
+  <p class="game-msg" aria-live="polite"></p>
+  <div class="ctrl">
+    <button type="button" data-action="undo">↶ Undo</button>
+    <button type="button" data-action="restart">Restart</button>
+    <button type="button" data-action="hint">💡 Hint</button>
+    <button type="button" data-action="new">New puzzle →</button>
+  </div>
+  <p class="stats" data-stats></p>
+</div>
+<div class="modal" id="win-modal" hidden role="dialog" aria-modal="true" aria-labelledby="win-title">
+  <div class="card">
+    <h2 id="win-title" style="margin-top:0">⬛ Every number stands alone!</h2>
+    <p data-win-text></p>
+    <a class="btn primary" data-next href="#" style="text-decoration:none;display:inline-block">Next puzzle</a>
+    <button type="button" class="btn" data-share>Share result</button>
+    <button type="button" class="btn" data-close>Close</button>
+    <p class="more-games">Try another game: <a href="/sumplete-unlimited/">Sumplete Unlimited</a> – cross out numbers to hit the totals – <a href="/tents-unlimited/">Tents Unlimited</a> or <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>.</p>
+  </div>
+</div>
+"""
+    body = f"""
+<h1>Hitori Unlimited – Free Hitori Puzzle Online</h1>
+<p class="lead">Shade the repeated numbers until every row and column is unique – without letting shaded squares touch or cutting the white squares apart. Endless grids from 5×5 to 9×9, a daily puzzle, hints and undo – free, no sign-up.</p>
+{higame}
+<div class="ad-slot"></div>
+<h2>How to play Hitori</h2>
+<ol>
+<li><strong>No repeats.</strong> Among the white squares, no number may appear twice in the same row or the same column. Shade squares to get rid of the repeats.</li>
+<li><strong>Shaded squares never touch.</strong> Two shaded squares may not sit side by side or one above the other. Touching at a corner is allowed.</li>
+<li><strong>White squares stay connected.</strong> All white squares must form one connected area, so you can walk from any white square to any other through white squares, moving up, down, left or right.</li>
+<li><strong>Tap to play.</strong> One tap shades a square, a second tap circles it (your note that it stays white), a third tap clears it. On a computer, right-click circles a square straight away.</li>
+</ol>
+<p>Have a Hitori from a book or app that will not come out? Type it into the <a href="/hitori-solver/">Hitori solver</a>.</p>
+
+<h2>Why play unlimited Hitori?</h2>
+<p>Hitori is one of the quickest logic puzzles to learn and one of the most satisfying to finish: you start with a grid full of clashing numbers and end with a clean pattern where every number stands alone. It suits anyone who likes sudoku but wants something faster, or who enjoys the shading feel of nonograms and Light Up. Most Hitori apps give you a small free pack and then lock the rest. Here every grid is created on the spot and checked by our solver, so you can play as many as you like on any phone or computer. Start on Easy to learn the patterns, move up once you finish without hints, and save Expert for a longer break. Every grid has its own number in the address bar, so you can send a friend the same puzzle and compare times.</p>
+<ul>
+<li><strong>Four levels</strong>: Easy 5×5, Medium 6×6, Hard 8×8 and Expert 9×9, plus a daily 7×7.</li>
+<li><strong>Exactly one answer</strong> for every grid, checked by our solver before you see it.</li>
+<li><strong>A daily Hitori puzzle</strong> of our own, the same for everyone, with a streak and an archive.</li>
+<li><strong>Live checking</strong>: touching shaded squares and clashing circled numbers turn red.</li>
+<li><strong>Undo, restart and hints</strong> – a hint fixes your first wrong mark or shades a correct square.</li>
+<li><strong>Fast on any phone</strong>: grids are built in the background, so the page never freezes.</li>
+</ul>
+
+<h2>Hitori strategy: six patterns to look for</h2>
+<h3>1. The sandwich</h3>
+<p>When the same number sits on both sides of another square in a line, like 3 – 5 – 3, the square in the middle must stay white. If it were shaded, both outer squares would have to stay white (shaded squares cannot touch), and the two 3s would clash.</p>
+<h3>2. The pair next to each other</h3>
+<p>Two equal numbers side by side, like 4 – 4, mean exactly one of them is shaded. So any other 4 in that same row or column must be shaded, because the pair always keeps one 4 white.</p>
+<h3>3. Three in a row</h3>
+<p>Three equal numbers in a line, like 2 – 2 – 2, always resolve the same way: the middle one stays white and both ends are shaded. Shading the middle would leave the two ends white and clashing.</p>
+<h3>4. Circle around every shade</h3>
+<p>As soon as you shade a square, circle its neighbours above, below, left and right – none of them can be shaded. Then shade every other copy of a circled number in its row and column.</p>
+<h3>5. Do not cut the grid in two</h3>
+<p>A square whose shading would wall off part of the grid – for example the last white link between a corner and the rest – must stay white. Check this near edges and next to diagonal lines of shaded squares.</p>
+<h3>6. Numbers that appear once are safe</h3>
+<p>A number that has no copy in its row or column never needs to be shaded. Circle it straight away; it often becomes the link that keeps the white area connected.</p>
+
+<h2>Worked example</h2>
+<p>Easy puzzle #1 starts with the row 4 – 3 – 3 – 3 – 1 in row 2. That is three 3s in a row, so the middle one stays white and the 3s in columns 2 and 4 are shaded. Their neighbours become safe, including the 3 just above in row 1, column 2. Row 1 reads 3 – 3 – 2 – 1 – 3, so with that 3 safe, the other two 3s in row 1, at both ends, must be shaded. Column 4 now has a shaded 3 in row 2, which leaves the 3 in row 5, column 4 as the only one, so it stays white – and row 5, which reads 3 – 4 – 5 – 3 – 1, then needs its first 3 shaded. Each new shade circles its neighbours and forces the next step, and the grid finishes with eight shaded squares and every number standing alone.</p>
+
+<h2>Daily Hitori archive</h2>
+<p>Past daily puzzles stay playable here. Archive puzzles count towards your stats; only today's puzzle extends your streak.</p>
+{game_archive(datetime.date(2026, 12, 15), "/hitori-unlimited/")}
+
+<h2>Frequently asked questions</h2>
+{faq_html(hifaqs)}
+<p class="disclaimer">Unlimited Dailies is an independent website. It is not affiliated with, sponsored by or endorsed by Nikoli or any app, newspaper, magazine or puzzle publisher. Hitori is a general puzzle type; every puzzle on this page is created by our own code.</p>
+"""
+    page("/hitori-unlimited/", "Hitori Unlimited – Free Hitori Puzzle Online",
+         "Play Hitori free and unlimited: shade repeated numbers, keep shaded squares apart and the white squares connected. 5×5 to 9×9, a daily, no sign-up.",
+         body, f'<script src="/assets/hitori-core.js?v={V}"></script>\n<script src="/assets/hitori.js?v={V}"></script>', [higame_schema, faq_schema(hifaqs)])
+
+    # ---------- Hitori solver ----------
+    hisofaqs = [
+        ("How do I enter my Hitori puzzle?", "Choose the grid size, then type the numbers row by row – the cursor jumps to the next square after each number. Press Solve and the squares to shade turn dark."),
+        ("Which puzzles can it solve?", "Any Hitori with the standard rules – no repeated number among white squares in a row or column, shaded squares never side by side, white squares connected – from 4×4 to 12×12. Numbers up to 99 are accepted."),
+        ("What if it says there is no answer?", "Then no shading fits all three rules for the numbers you typed. Usually one number is mistyped. Compare each row with your puzzle from left to right."),
+        ("What if my puzzle has more than one answer?", "Published Hitori puzzles have exactly one answer. If your grid allows several, the solver shows one and tells you, which usually means a number was typed wrong."),
+        ("Can I use it for just one hint?", "Yes. Solve the grid, copy a single shaded square into your own puzzle and carry on by yourself. The patterns on the <a href=\"/hitori-unlimited/\">Hitori Unlimited</a> page explain why each square is shaded."),
+        ("Is my puzzle sent anywhere?", "No. The solver runs entirely in your browser, in the background so the page stays responsive. Nothing you type is uploaded or stored."),
+    ]
+    body = """
+<h1>Hitori Solver – Find Which Squares to Shade</h1>
+<p class="lead">Type the numbers of any Hitori grid, press Solve and see every square to shade – with a check that the answer is the only one.</p>
+<form id="hsolver" class="card" autocomplete="off">
+  <p><label>Grid size: <select name="size"><option value="4">4×4</option><option value="5" selected>5×5</option><option value="6">6×6</option><option value="7">7×7</option><option value="8">8×8</option><option value="9">9×9</option><option value="10">10×10</option><option value="12">12×12</option></select></label></p>
+  <div class="tgrid" aria-label="Your Hitori puzzle: type a number in every square"></div>
+  <button class="btn primary" type="submit">Solve</button>
+  <button class="btn" type="button" data-example>Load example</button>
+  <button class="btn" type="button" data-clear>Clear</button>
+</form>
+<div id="hsolver-out" aria-live="polite"></div>
+<div class="ad-slot"></div>
+
+<h2>Stuck on a Hitori? Three steps to the answer</h2>
+<ol>
+<li><strong>Pick the size</strong> of your grid – the number of squares in one row.</li>
+<li><strong>Type the numbers</strong> row by row. The cursor moves on by itself, so you can type a 9×9 grid in under a minute.</li>
+<li><strong>Press Solve.</strong> The squares to shade turn dark, and the message tells you whether this is the only answer.</li>
+</ol>
+
+<h2>How the solver works</h2>
+<p>The solver starts by marking every number that has no copy in its row or column as white, because it can never cause a repeat. It then applies two rules over and over: every neighbour of a shaded square must be white, and every copy of a white number in the same row or column must be shaded. After each round it checks that the squares that are not shaded can still join into one area; if a shade would cut the grid in two, that branch is dropped. When the rules stop, it tries shading the first undecided square, follows the consequences and steps back on a contradiction. A 12×12 grid usually takes a few milliseconds. Finally it keeps looking for a second answer, which is how it can tell you whether your puzzle is unique.</p>
+
+<h2>Worked example</h2>
+<p>Press <em>Load example</em> to fill a 5×5 grid of our own. Row 2 reads 5 – 4 – 3 – 3 – 1 and column 3 reads 5 – 3 – 3 – 1 – 4, so the 3 in row 2, column 3 belongs to two side-by-side pairs at once. Row 1 reads 4 – 2 – 5 – 2 – 1: the two 2s have the 5 between them, so the 5 stays white while one 2 is shaded. Column 5 reads 1 – 1 – 5 – 5 – 2, two separate pairs in one line, each needing exactly one shade. Press Solve to see how it all fits: seven squares are shaded, no two of them touch, every white number is now alone in its row and column, and the solver confirms that this is the only answer.</p>
+
+<h2>Common mistakes when entering a puzzle</h2>
+<ul>
+<li><strong>A mistyped number.</strong> One wrong digit can make a grid impossible or give it two answers. Check each row from left to right.</li>
+<li><strong>Empty squares.</strong> Every square of a Hitori holds a number – the solver asks you to fill any square you skipped.</li>
+<li><strong>Wrong grid size.</strong> Pick the size before typing; changing it clears the grid.</li>
+</ul>
+
+<h2>Practise without the solver</h2>
+<p>The quickest way to need a solver less is to play. <a href="/hitori-unlimited/">Hitori Unlimited</a> has endless grids with exactly one answer each, from Easy 5×5 to Expert 9×9, plus a daily puzzle. If you like shading puzzles, try the <a href="/nonogram-solver/">nonogram solver</a> too.</p>
+
+<h2>FAQ</h2>
+""" + faq_html(hisofaqs) + """
+<p class="disclaimer">Unofficial tool. Not affiliated with Nikoli or any app, newspaper, magazine or puzzle publisher. Hitori is a general puzzle type. The solver runs entirely in your browser; your puzzle is not sent anywhere.</p>
+"""
+    page("/hitori-solver/", "Hitori Solver – Free Hitori Puzzle Answers",
+         "Free Hitori solver: type the numbers of any Hitori grid up to 12×12, press Solve and see exactly which squares to shade, with a uniqueness check.",
+         body, f'<script src="/assets/hitori-core.js?v={V}"></script>\n<script src="/assets/hitori-solver.js?v={V}"></script>',
+         [faq_schema(hisofaqs), {"@context": "https://schema.org", "@type": "WebApplication", "name": "Hitori Solver",
+          "url": DOMAIN + "/hitori-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}])
+
     # ---------- Home ----------
     launch = datetime.date(2026, 11, 21)
     today_n = (datetime.date.today() - launch).days + 1
@@ -3788,7 +3952,9 @@ def build():
   <a class="card" href="/hashi-solver/"><strong>Hashi Solver</strong><small>Place your islands and see every bridge drawn.</small></a>
   <a class="card" href="/slitherlink-unlimited/"><strong>Slitherlink Unlimited</strong><small>Join the dots into one closed loop so every number counts its sides. 5×5 to 10×10 & a daily.</small></a>
   <a class="card" href="/slitherlink-solver/"><strong>Slitherlink Solver</strong><small>Type your numbers to see the whole loop drawn.</small></a>
-  <a class="card" href="/tents-unlimited/"><strong>Tents Unlimited <span class="tag">New</span></strong><small>Give every tree its own tent, keep tents apart and match the row and column counts. 6×6 to 12×12 & a daily.</small></a>
+  <a class="card" href="/hitori-unlimited/"><strong>Hitori Unlimited <span class="tag">New</span></strong><small>Shade the repeated numbers – shaded squares never touch, whites stay connected. 5×5 to 9×9 & a daily.</small></a>
+  <a class="card" href="/hitori-solver/"><strong>Hitori Solver</strong><small>Type your grid to see which squares to shade.</small></a>
+  <a class="card" href="/tents-unlimited/"><strong>Tents Unlimited</strong><small>Give every tree its own tent, keep tents apart and match the row and column counts. 6×6 to 12×12 & a daily.</small></a>
   <a class="card" href="/tents-solver/"><strong>Tents Solver</strong><small>Tap in your trees and counts to see every tent.</small></a>
   <a class="card" href="/light-up-unlimited/"><strong>Light Up Unlimited</strong><small>Place bulbs so every white square is lit, no two bulbs see each other and every number fits. 7×7 to 10×10 & a daily.</small></a>
   <a class="card" href="/light-up-solver/"><strong>Light Up Solver</strong><small>Draw your black squares and numbers to see every bulb.</small></a>
@@ -3810,7 +3976,7 @@ def build():
 <li><strong>Always solvable</strong> puzzles, with hints and undo.</li>
 <li><strong>Fast and private</strong> – everything runs in your browser.</li>
 </ul>
-<p>Right now you can play <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, the newest daily number-merge puzzle, <a href="/queens-unlimited/">Queens Unlimited</a>, the colour-region logic puzzle with one queen per row, column and region, <a href="/tango-unlimited/">Tango Unlimited</a>, the sun-and-moon balance grid, <a href="/zip-unlimited/">Zip Unlimited</a>, the one-line path puzzle, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, the 6×6 number grid, <a href="/patches-unlimited/">Patches Unlimited</a>, the rectangle-splitting puzzle, <a href="/pips-unlimited/">Pips Unlimited</a>, the domino logic puzzle, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, the equation-guessing maths game, <a href="/mathler-unlimited/">Mathler Unlimited</a>, the target-number maths puzzle, <a href="/digits-unlimited/">Digits Unlimited</a>, the reach-the-target numbers game, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, the cross-out-to-match-the-totals grid, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic fill-the-squares picture logic puzzle, <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, the KenKen-style maths grid, <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a>, sudoku with cage sums, <a href="/kakuro-unlimited/">Kakuro Unlimited</a>, the number crossword, <a href="/hashi-unlimited/">Hashi Unlimited</a>, the bridges puzzle, <a href="/futoshiki-unlimited/">Futoshiki Unlimited</a>, the greater-than/less-than grid, <a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a>, the building-heights logic grid, <a href="/light-up-unlimited/">Light Up Unlimited</a>, the Akari-style bulb puzzle, <a href="/slitherlink-unlimited/">Slitherlink Unlimited</a>, the draw-one-loop puzzle, and <a href="/tents-unlimited/">Tents Unlimited</a>, the tents-and-trees campsite puzzle – each with its own solver. More puzzle styles are on the way.</p>
+<p>Right now you can play <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, the newest daily number-merge puzzle, <a href="/queens-unlimited/">Queens Unlimited</a>, the colour-region logic puzzle with one queen per row, column and region, <a href="/tango-unlimited/">Tango Unlimited</a>, the sun-and-moon balance grid, <a href="/zip-unlimited/">Zip Unlimited</a>, the one-line path puzzle, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, the 6×6 number grid, <a href="/patches-unlimited/">Patches Unlimited</a>, the rectangle-splitting puzzle, <a href="/pips-unlimited/">Pips Unlimited</a>, the domino logic puzzle, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, the equation-guessing maths game, <a href="/mathler-unlimited/">Mathler Unlimited</a>, the target-number maths puzzle, <a href="/digits-unlimited/">Digits Unlimited</a>, the reach-the-target numbers game, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, the cross-out-to-match-the-totals grid, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic fill-the-squares picture logic puzzle, <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, the KenKen-style maths grid, <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a>, sudoku with cage sums, <a href="/kakuro-unlimited/">Kakuro Unlimited</a>, the number crossword, <a href="/hashi-unlimited/">Hashi Unlimited</a>, the bridges puzzle, <a href="/futoshiki-unlimited/">Futoshiki Unlimited</a>, the greater-than/less-than grid, <a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a>, the building-heights logic grid, <a href="/light-up-unlimited/">Light Up Unlimited</a>, the Akari-style bulb puzzle, <a href="/slitherlink-unlimited/">Slitherlink Unlimited</a>, the draw-one-loop puzzle, <a href="/tents-unlimited/">Tents Unlimited</a>, the tents-and-trees campsite puzzle, and <a href="/hitori-unlimited/">Hitori Unlimited</a>, the shade-the-repeats number grid – each with its own solver. More puzzle styles are on the way.</p>
 <h2 id="archive">Daily puzzle archive</h2>
 <p>Missed a day? Every daily puzzle we have published stays here. Pick a number to replay it – the ones you have solved on this device are ticked. Only today's puzzle counts towards your streak.</p>
 <ul class="archive" data-archive>{archive_html}</ul>
@@ -3829,7 +3995,7 @@ def build():
     # ---------- About / Contact / Privacy / Terms ----------
     page("/about/", "About Unlimited Dailies", "About Unlimited Dailies: free unlimited practice versions of popular daily puzzle games.", f"""
 <h1>About Unlimited Dailies</h1>
-<p>Unlimited Dailies is a small independent website that makes free, unlimited practice versions of popular daily puzzle styles. Our games are <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, a number-merge logic puzzle with a <a href="/sumbreak-solver/">solver</a> and a <a href="/how-to-play-sumbreak/">strategy guide</a>, <a href="/queens-unlimited/">Queens Unlimited</a>, a colour-region queen-placement puzzle with its own <a href="/queens-solver/">Queens solver</a>, <a href="/tango-unlimited/">Tango Unlimited</a>, a sun-and-moon binary grid with a <a href="/tango-solver/">Tango solver</a>, <a href="/zip-unlimited/">Zip Unlimited</a>, a numbered path puzzle with a <a href="/zip-solver/">Zip solver</a>, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, a 6×6 sudoku with a <a href="/mini-sudoku-solver/">Mini Sudoku solver</a>, <a href="/patches-unlimited/">Patches Unlimited</a>, a rectangle-splitting puzzle with a <a href="/patches-solver/">Patches solver</a>, <a href="/pips-unlimited/">Pips Unlimited</a>, a domino logic puzzle with a <a href="/pips-solver/">Pips solver</a>, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, an equation-guessing maths game with a <a href="/nerdle-solver/">Nerdle solver</a>, <a href="/mathler-unlimited/">Mathler Unlimited</a>, a target-number maths puzzle with a <a href="/mathler-solver/">Mathler solver</a>, <a href="/digits-unlimited/">Digits Unlimited</a>, a reach-the-target numbers game with a <a href="/digits-solver/">Digits solver</a>, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, a sum-grid puzzle with a <a href="/sumplete-solver/">Sumplete solver</a>, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic picture logic puzzle with a <a href="/nonogram-solver/">nonogram solver</a>, <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, a KenKen-style maths grid with a <a href="/calcudoku-solver/">calcudoku solver</a>, <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a>, sudoku with cage sums, with a <a href="/killer-sudoku-solver/">killer sudoku solver</a>, <a href="/kakuro-unlimited/">Kakuro Unlimited</a>, the number crossword, with a <a href="/kakuro-solver/">kakuro solver</a>, <a href="/hashi-unlimited/">Hashi Unlimited</a>, the bridges puzzle, with a <a href="/hashi-solver/">hashi solver</a>, <a href="/futoshiki-unlimited/">Futoshiki Unlimited</a>, the inequality grid, with a <a href="/futoshiki-solver/">futoshiki solver</a>, <a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a>, the building-heights puzzle, with a <a href="/skyscrapers-solver/">skyscrapers solver</a>, <a href="/light-up-unlimited/">Light Up Unlimited</a>, the Akari-style bulb puzzle, with a <a href="/light-up-solver/">Light Up solver</a>, <a href="/slitherlink-unlimited/">Slitherlink Unlimited</a>, the loop puzzle, with a <a href="/slitherlink-solver/">Slitherlink solver</a>, and <a href="/tents-unlimited/">Tents Unlimited</a>, the tents-and-trees puzzle, with a <a href="/tents-solver/">Tents solver</a>.</p>
+<p>Unlimited Dailies is a small independent website that makes free, unlimited practice versions of popular daily puzzle styles. Our games are <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, a number-merge logic puzzle with a <a href="/sumbreak-solver/">solver</a> and a <a href="/how-to-play-sumbreak/">strategy guide</a>, <a href="/queens-unlimited/">Queens Unlimited</a>, a colour-region queen-placement puzzle with its own <a href="/queens-solver/">Queens solver</a>, <a href="/tango-unlimited/">Tango Unlimited</a>, a sun-and-moon binary grid with a <a href="/tango-solver/">Tango solver</a>, <a href="/zip-unlimited/">Zip Unlimited</a>, a numbered path puzzle with a <a href="/zip-solver/">Zip solver</a>, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, a 6×6 sudoku with a <a href="/mini-sudoku-solver/">Mini Sudoku solver</a>, <a href="/patches-unlimited/">Patches Unlimited</a>, a rectangle-splitting puzzle with a <a href="/patches-solver/">Patches solver</a>, <a href="/pips-unlimited/">Pips Unlimited</a>, a domino logic puzzle with a <a href="/pips-solver/">Pips solver</a>, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, an equation-guessing maths game with a <a href="/nerdle-solver/">Nerdle solver</a>, <a href="/mathler-unlimited/">Mathler Unlimited</a>, a target-number maths puzzle with a <a href="/mathler-solver/">Mathler solver</a>, <a href="/digits-unlimited/">Digits Unlimited</a>, a reach-the-target numbers game with a <a href="/digits-solver/">Digits solver</a>, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, a sum-grid puzzle with a <a href="/sumplete-solver/">Sumplete solver</a>, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic picture logic puzzle with a <a href="/nonogram-solver/">nonogram solver</a>, <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, a KenKen-style maths grid with a <a href="/calcudoku-solver/">calcudoku solver</a>, <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a>, sudoku with cage sums, with a <a href="/killer-sudoku-solver/">killer sudoku solver</a>, <a href="/kakuro-unlimited/">Kakuro Unlimited</a>, the number crossword, with a <a href="/kakuro-solver/">kakuro solver</a>, <a href="/hashi-unlimited/">Hashi Unlimited</a>, the bridges puzzle, with a <a href="/hashi-solver/">hashi solver</a>, <a href="/futoshiki-unlimited/">Futoshiki Unlimited</a>, the inequality grid, with a <a href="/futoshiki-solver/">futoshiki solver</a>, <a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a>, the building-heights puzzle, with a <a href="/skyscrapers-solver/">skyscrapers solver</a>, <a href="/light-up-unlimited/">Light Up Unlimited</a>, the Akari-style bulb puzzle, with a <a href="/light-up-solver/">Light Up solver</a>, <a href="/slitherlink-unlimited/">Slitherlink Unlimited</a>, the loop puzzle, with a <a href="/slitherlink-solver/">Slitherlink solver</a>, <a href="/tents-unlimited/">Tents Unlimited</a>, the tents-and-trees puzzle, with a <a href="/tents-solver/">Tents solver</a>, and <a href="/hitori-unlimited/">Hitori Unlimited</a>, the shade-the-repeats puzzle, with a <a href="/hitori-solver/">Hitori solver</a>.</p>
 <p>All puzzles are created by our own generator, and every board is checked to be solvable. The site is free to use and is supported by advertising.</p>
 <p>We are not affiliated with LinkedIn, Microsoft, The New York Times or any other game publisher. Game names are used only to describe the style of puzzle.</p>
 <p>Questions or ideas for the next game? <a href="/contact/">Contact us</a>.</p>
@@ -3888,6 +4054,7 @@ def build():
             ("/skyscrapers-unlimited/", "1.0"), ("/skyscrapers-solver/", "0.9"),
             ("/light-up-unlimited/", "1.0"), ("/light-up-solver/", "0.9"),
             ("/slitherlink-unlimited/", "1.0"), ("/slitherlink-solver/", "0.9"), ("/tents-unlimited/", "1.0"), ("/tents-solver/", "0.9"),
+            ("/hitori-unlimited/", "1.0"), ("/hitori-solver/", "0.9"),
             ("/about/", "0.3"), ("/contact/", "0.3"), ("/privacy-policy/", "0.2"), ("/terms/", "0.2")]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{DOMAIN}{u}</loc><lastmod>{TODAY}</lastmod><priority>{p}</priority></url>\n" for u, p in urls)

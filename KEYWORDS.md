@@ -91,3 +91,6 @@ Recheck sumbreak unlimited + mathler unlimited on Monday 21 Dec.
 ## 2026-12-13 daily check (data to 12 Dec)
 - "digits solver" /digits-solver/ pos 6, 4 impr, 0 clicks → meta description rewritten for CTR (answer in a second, no sign-up). Title kept.
 - "mathler answer today" /mathler-solver/ pos 9.8–13.7, 1 click in 71 impr – title from 7 Dec, recheck Monday 14 Dec as planned. No other new pos 2–30 query with ≥3 impressions.
+
+## 2026-12-15 daily check (data to 13 Dec)
+- /nerdle-solver/ (Bing "nerdle solver" pos 8.5, "instant nerdle solver" 7; Google "nerdle solver" 27, "nerdle answer" www 10.6, 0 clicks): title → "Nerdle Solver – Enter Your Board, Get Today's Answer", meta mentions answer finder + instant + no sign-up; new FAQ "What is a good first guess in Nerdle?" (competitor gap). /nerdle-unlimited/ and /sumbreak-unlimited/ changed in the last 7 days – Bing CTR re-check from 18/21 Dec.

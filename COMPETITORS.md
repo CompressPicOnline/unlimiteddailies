@@ -287,3 +287,20 @@ Gap list 2026-12-11:
 - (a) They have, we lacked: answer for shorter "Mini"-style equations and when the daily changes → **closed today**: 2 new FAQ items + JSON-LD on /nerdle-unlimited/ (Easy 6 / Medium 7 squares; our daily changes at midnight UTC). Nerdle Unlimited title/meta rewritten for CTR (pos ~7, 45 impr, 0 clicks).
 - (b) We are better: a real playable unlimited game with levels, daily, archive, hints, share (nerdschalk is only a text guide with outdated tricks).
 - (c) Nobody does well: a free skyscrapers solver where you type edge clues with a uniqueness check → launched today with Skyscrapers Unlimited.
+
+## 2026-12-15 check (main run, Tuesday)
+
+Search Console (28 days to ~13 Dec): "sumbreak unlimited" /sumbreak-unlimited/ pos 11.0 (65 impr, 2 clicks; 11 Dec: 11.4) + home 11.4 (63 impr); "how to play sumbreak" 5.5; "nerdle unlimited" 7.0 www / 9.6 non-www (52 impr, 0 clicks); "nerdle solver" 26.7 (17 impr) / www 19.8; "nerdle answer" www 10.6 (57); "mathler answer today" 9.7 (77 impr, 1 click; was 8.5); "mathler solver" 9.3; "digits solver" 5.2; "tango solver" 7.8; "pips unlimited" 51.7 (49.1). Bing (to 11 Dec): "nerdle unlimited" 8.5, "nerdle solver" 8.5.
+
+| Keyword | Our pos today vs last | Non-official sites above us (WebSearch, not Google) | Likely reasons |
+|---|---|---|---|
+| nerdle solver | 26.7 (20–28) | wordauditor.com nerdle-solver (wordsolverx pages.dev mirror), kwojcicki.github.io blog, GitHub bots | all modes (Micro–Maxi), entropy "best equation", long strategy text incl. "good first guess" FAQ |
+| mathler answer today | 9.7 (8.5) | gfinityesports, tomsguide, mathler.com blog (official) | dated daily-answer articles (format we do NOT copy), news authority |
+| sumbreak unlimited | 11.0 (11.4) | engine returned no Sumbreak sites | EMD competitors, older pages |
+
+Fetched 15 Dec: **wordauditor.com/nerdle-solver** – title "Nerdle Solver - Solve Micro, Mini, Midi, Classic and Maxi"; H1 "Nerdle Solver"; ~1,300 words; H2s on census of characters, worked solve, purple duplicates, modes; 5 FAQs (how it works, purple meaning, good first guess, daily puzzle, black tiles); no visible JSON-LD; JS-only tool; openers 12+35=47 / 98-76=22 with no numbers behind them; mirror on pages.dev (duplicate host). **mathler.com/blog/how-to-solve-mathler** (official) – 5-step strategy guide ~1,500 words, 5 FAQs, no solver.
+
+Gap list 2026-12-15:
+- (a) They have, we lacked: a data-backed "good first guess" answer on the solver → **closed today**: new FAQ + JSON-LD on /nerdle-solver/ with our own scoring of 400+ openers against all 65,704 8-square equations (2×67=134 leaves ~306 on average vs 12+35=47 ~634). /nerdle-solver/ title now starts with "Nerdle Solver" (Bing pos 8.5, Google 27).
+- (b) We are better: real candidate list + count, step-by-step, uniqueness of our numbers, valid FAQ JSON-LD, no duplicate host.
+- (c) Nobody does well: free Hitori solver with a uniqueness check → launched today with Hitori Unlimited.
