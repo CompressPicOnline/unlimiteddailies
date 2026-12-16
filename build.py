@@ -7,7 +7,7 @@ SITE = "Unlimited Dailies"
 EMAIL = "contact@unlimiteddailies.com"
 TODAY = datetime.date.today().isoformat()
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
-V = "26"  # bump to bust asset cache
+V = "27"  # bump to bust asset cache
 INDEXNOW_KEY = "3753766b9ea89f1d1682ceed22f858eb"  # IndexNow key file served at /<key>.txt
 
 NAV = [("/sumbreak-unlimited/", "Sumbreak"), ("/queens-unlimited/", "Queens"), ("/tango-unlimited/", "Tango"), ("/zip-unlimited/", "Zip"), ("/mini-sudoku-unlimited/", "Mini Sudoku"), ("/patches-unlimited/", "Patches"), ("/pips-unlimited/", "Pips"), ("/nerdle-unlimited/", "Nerdle"), ("/mathler-unlimited/", "Mathler"), ("/digits-unlimited/", "Digits"), ("/sumplete-unlimited/", "Sumplete"), ("/nonogram-unlimited/", "Nonogram"), ("/calcudoku-unlimited/", "Calcudoku"), ("/killer-sudoku-unlimited/", "Killer Sudoku"), ("/kakuro-unlimited/", "Kakuro"), ("/hashi-unlimited/", "Hashi"), ("/futoshiki-unlimited/", "Futoshiki"), ("/skyscrapers-unlimited/", "Skyscrapers"), ("/light-up-unlimited/", "Light Up"), ("/slitherlink-unlimited/", "Slitherlink"), ("/tents-unlimited/", "Tents"), ("/hitori-unlimited/", "Hitori")]
@@ -836,8 +836,8 @@ def build():
 {faq_html(tsfaqs)}
 <p class="disclaimer">Unofficial tool. Not affiliated with LinkedIn. The solver runs entirely in your browser; your board is not sent anywhere.</p>
 """
-    page("/tango-solver/", "Tango Solver – Today's Tango Answer, Step by Step",
-         "Free Tango solver: enter your suns, moons and = / × signs and get the answer one square at a time, with the reason for each step. 4×4 to 10×10 boards.",
+    page("/tango-solver/", "Tango Solver – Free, Enter Your Board, Step by Step",
+         "Free Tango solver: enter your board's suns, moons and = / × signs and get today's answer square by square, with the reason for each step. No sign-up.",
          body, f'<script src="/assets/tango-core.js?v={V}"></script>\n<script src="/assets/tango-solver.js?v={V}"></script>',
          [faq_schema(tsfaqs), {"@context": "https://schema.org", "@type": "WebApplication", "name": "Tango Solver",
           "url": DOMAIN + "/tango-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
@@ -1583,7 +1583,7 @@ def build():
     ]
     body = """
 <h1>Nerdle Solver – Find Today's Nerdle Answer From Your Clues</h1>
-<p class="lead">Stuck on a Nerdle puzzle? Type the guesses you made, tap in their colours and see every equation that still fits – plus the smartest next guess.</p>
+<div class="stuck"><strong>Stuck on today's Nerdle?</strong> Enter your guesses and their colours below and get the answer to today's classic 8-square Nerdle in seconds. Free, no sign-up.</div>
 <form id="nsolver" class="card" autocomplete="off" style="--nl:8">
   <label>Length:
     <select name="len"><option value="6">6 squares (mini)</option><option value="7">7 squares</option><option value="8" selected>8 squares (classic)</option></select>
@@ -1718,12 +1718,14 @@ def build():
         ("What does \"best next guess\" mean?", "Of all the calculations that still fit, it is the one that splits the rest into the smallest groups whatever colours come back – usually leaving one or two possibilities."),
         ("Why does it say no answer fits?", "Usually a square has the wrong colour, the target was typed wrongly, or the guess differs from the one in your game. One wrong orange is enough to rule out everything."),
         ("Which calculations does the solver check?", "Every calculation of the chosen length that equals your target: digits and + − × ÷, no leading zeros, no minus sign in front of a number, whole-number division only and the usual order of operations. It builds the list in your browser."),
+        ("Can the solver give me today's Mathler answer?", "Yes, from your own game. We do not publish the official daily answer, but if you type today's target and the guesses you have already made with their colours, the solver usually narrows it down to one calculation after one or two guesses and shows it as the answer."),
+        ("Does it work for Easy Mathler?", "Yes. Choose 5 squares (easy) under Length, type the target and your guesses, and press Find the answer. Five-square targets have far fewer possible calculations, so one guess is often enough."),
         ("Which lengths are supported?", "5 and 6 squares. Six squares is the classic size; five is the short easy format."),
         ("Is my game sent anywhere?", "No. Everything runs in your browser and nothing you type is uploaded or stored."),
     ]
     body = """
 <h1>Mathler Solver – Get Today's Mathler Answer From Your Target and Clues</h1>
-<p class="lead">Stuck on a target-number maths puzzle? Enter the target, your guesses and their colours to see every calculation that still works – and the smartest next guess.</p>
+<div class="stuck"><strong>Stuck on today's Mathler?</strong> Enter your target and colour clues below and get the answer in seconds. Free, works for the 5-square Easy Mathler format too, no sign-up.</div>
 <form id="msolver" class="card" autocomplete="off" style="--nl:6">
   <label>Target: <input name="target" inputmode="numeric" maxlength="5" placeholder="e.g. 41" style="font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;width:6em;background:var(--card);color:var(--ink)"></label>
   <label>Length:
@@ -1762,8 +1764,8 @@ def build():
 """ + faq_html(msfaqs) + """
 <p class="disclaimer">Unofficial tool. Not affiliated with Mathler or its makers. The solver runs entirely in your browser; your guesses are not sent anywhere.</p>
 """
-    page("/mathler-solver/", "Mathler Answer Today? Free Mathler Solver From Your Clues",
-         "Stuck on today's Mathler? Enter the target and your guesses with their colours and the free solver lists every calculation left and the best next guess.",
+    page("/mathler-solver/", "Mathler Answer Today? Free Solver – Enter Your Clues",
+         "Stuck on today's Mathler? Enter the target and your colour clues and get the answer in seconds. Free, works for Easy Mathler too, no sign-up.",
          body, f'<script src="/assets/nerdle-core.js?v={V}"></script>\n<script src="/assets/mathler-core.js?v={V}"></script>\n<script src="/assets/mathler-solver.js?v={V}"></script>',
          [faq_schema(msfaqs), {"@context": "https://schema.org", "@type": "WebApplication", "name": "Mathler Solver",
           "url": DOMAIN + "/mathler-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
@@ -1923,8 +1925,8 @@ def build():
 """ + faq_html(dsfaqs) + """
 <p class="disclaimer">Unofficial tool. Not affiliated with The New York Times Company. The solver runs entirely in your browser; your numbers are not sent anywhere.</p>
 """
-    page("/digits-solver/", "Digits Solver – Today's Digits Answer, Step by Step",
-         "Free Digits solver: type your six numbers and the target, get the shortest + − × ÷ answer in a second (or the closest number). No sign-up.",
+    page("/digits-solver/", "Digits Solver – Free, Instant Answer, Step by Step",
+         "Free Digits solver: enter your six numbers and the target and get the shortest step-by-step answer instantly, or the closest number. No sign-up needed.",
          body, f'<script src="/assets/digits-core.js?v={V}"></script>\n<script src="/assets/digits-solver.js?v={V}"></script>',
          [faq_schema(dsfaqs), {"@context": "https://schema.org", "@type": "WebApplication", "name": "Digits Solver",
           "url": DOMAIN + "/digits-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",

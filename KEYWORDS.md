@@ -94,3 +94,10 @@ Recheck sumbreak unlimited + mathler unlimited on Monday 21 Dec.
 
 ## 2026-12-15 daily check (data to 13 Dec)
 - /nerdle-solver/ (Bing "nerdle solver" pos 8.5, "instant nerdle solver" 7; Google "nerdle solver" 27, "nerdle answer" www 10.6, 0 clicks): title → "Nerdle Solver – Enter Your Board, Get Today's Answer", meta mentions answer finder + instant + no sign-up; new FAQ "What is a good first guess in Nerdle?" (competitor gap). /nerdle-unlimited/ and /sumbreak-unlimited/ changed in the last 7 days – Bing CTR re-check from 18/21 Dec.
+
+## 2026-12-16 one-time CTR tasks 4C (data to 14 Dec) – DONE
+- /mathler-solver/ ("mathler answer today" 100 impr pos 9.6, 2 clicks; "mathler answer" 13 pos 9.3; "mathler solution today" 8 pos 8.3; "easy mathler answer today" pos 19.5): title → "Mathler Answer Today? Free Solver – Enter Your Clues", new meta, "Stuck on today's Mathler?" box above the solver, 2 new FAQs + JSON-LD (today's answer from your own clues; Easy Mathler 5 squares).
+- /nerdle-solver/ ("answer to todays nerdle" 14 impr pos ~27, "classic nerdle answer today" pos 11): title/meta changed 15 Dec (<7 days) → only added the top "Stuck on today's Nerdle?" box.
+- /digits-solver/ ("digits solver" 11 impr pos 4.9, 1 click): title → "Digits Solver – Free, Instant Answer, Step by Step" + meta.
+- /tango-solver/ ("tango solver" 4 impr pos 7.75, 1 click): title → "Tango Solver – Free, Enter Your Board, Step by Step" + meta.
+- Daily check: "akari puzzle solver" (light-up-solver pos 5, 3 impr) – page <5 days old, recheck later; "killer mathler" (pos 6.3) – variant we do not offer, ignore. Recheck CTR of all four pages from 23 Dec.

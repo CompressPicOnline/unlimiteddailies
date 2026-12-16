@@ -33,7 +33,8 @@
 | Parseword | Josh Wardle (indie) | 2026-03 | skipped | cryptic wordplay clues need hand-written clue content; not new; not reproducible as a generator |
 | Thinky Dailies | Thinky Games | 2026-11 | skipped | story-driven daily puzzles whose rules change every day; not reproducible as one generated mechanic |
 
-Last scan: 2026-12-15 12:45 PKT (main run) — no new viral daily game launched in the last 48h (new-daily-game, LinkedIn, NYT searches; newest LinkedIn game still Sumbreak 18 Nov). Added established game Hitori (Section 2B).
+Last scan: 2026-12-16 12:45 PKT (main run) — no new viral daily game launched in the last 48h (new-daily-game, LinkedIn, NYT searches; newest LinkedIn game still Sumbreak 18 Nov). No established game today (Section 2B is every 2 days; Hitori added 15 Dec) – one-time CTR tasks 4C done instead.
+Previous: 2026-12-15 12:45 PKT (main run) — no new viral daily game launched in the last 48h (new-daily-game, LinkedIn, NYT searches; newest LinkedIn game still Sumbreak 18 Nov). Added established game Hitori (Section 2B).
 Previous: 2026-12-14 12:45 PKT (main run) — no new viral daily game launched in the last 48h (new-daily-game, LinkedIn, NYT searches; newest LinkedIn game still Sumbreak 18 Nov). Added established game Tents (Section 2B).
 Previous: 2026-12-13 12:45 PKT (main run) — no new viral daily game launched in the last 48h (new-daily-game, LinkedIn, NYT searches; newest LinkedIn game still Sumbreak 18 Nov). Added established game Slitherlink (Section 2B).
 Previous: 2026-12-12 12:45 PKT (main run) — no new viral daily game launched in the last 48h (new-daily-game, LinkedIn, NYT searches; newest LinkedIn game still Sumbreak 18 Nov). Added established game Light Up (Akari, Section 2B).
