@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Builds the static pages of unlimiteddailies.com into ./site (deploy that folder)."""
 import json, os, shutil, datetime
+import printables
 
 DOMAIN = "https://unlimiteddailies.com"
 SITE = "Unlimited Dailies"
@@ -62,7 +63,7 @@ def head(title, desc, path, extra_schema=None, noindex=False):
 
 FOOT = f"""</div></main>
 <footer class="site"><div class="wrap">
-<p><a href="/">Home</a><a href="/sumbreak-unlimited/">Sumbreak Unlimited</a><a href="/sumbreak-solver/">Sumbreak Solver</a><a href="/how-to-play-sumbreak/">How to Play Sumbreak</a><a href="/queens-unlimited/">Queens Unlimited</a><a href="/queens-solver/">Queens Solver</a><a href="/tango-unlimited/">Tango Unlimited</a><a href="/tango-solver/">Tango Solver</a><a href="/zip-unlimited/">Zip Unlimited</a><a href="/zip-solver/">Zip Solver</a><a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a><a href="/mini-sudoku-solver/">Mini Sudoku Solver</a><a href="/patches-unlimited/">Patches Unlimited</a><a href="/patches-solver/">Patches Solver</a><a href="/pips-unlimited/">Pips Unlimited</a><a href="/pips-solver/">Pips Solver</a><a href="/nerdle-unlimited/">Nerdle Unlimited</a><a href="/nerdle-solver/">Nerdle Solver</a><a href="/mathler-unlimited/">Mathler Unlimited</a><a href="/mathler-solver/">Mathler Solver</a><a href="/digits-unlimited/">Digits Unlimited</a><a href="/digits-solver/">Digits Solver</a><a href="/sumplete-unlimited/">Sumplete Unlimited</a><a href="/sumplete-solver/">Sumplete Solver</a><a href="/nonogram-unlimited/">Nonogram Unlimited</a><a href="/nonogram-solver/">Nonogram Solver</a><a href="/calcudoku-unlimited/">Calcudoku Unlimited</a><a href="/calcudoku-solver/">Calcudoku Solver</a><a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a><a href="/killer-sudoku-solver/">Killer Sudoku Solver</a><a href="/kakuro-unlimited/">Kakuro Unlimited</a><a href="/kakuro-solver/">Kakuro Solver</a><a href="/hashi-unlimited/">Hashi Unlimited</a><a href="/hashi-solver/">Hashi Solver</a><a href="/futoshiki-unlimited/">Futoshiki Unlimited</a><a href="/futoshiki-solver/">Futoshiki Solver</a><a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a><a href="/skyscrapers-solver/">Skyscrapers Solver</a><a href="/light-up-unlimited/">Light Up Unlimited</a><a href="/light-up-solver/">Light Up Solver</a><a href="/slitherlink-unlimited/">Slitherlink Unlimited</a><a href="/slitherlink-solver/">Slitherlink Solver</a><a href="/tents-unlimited/">Tents Unlimited</a><a href="/tents-solver/">Tents Solver</a><a href="/hitori-unlimited/">Hitori Unlimited</a><a href="/hitori-solver/">Hitori Solver</a><a href="/nurikabe-unlimited/">Nurikabe Unlimited</a><a href="/nurikabe-solver/">Nurikabe Solver</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></p>
+<p><a href="/">Home</a><a href="/sumbreak-unlimited/">Sumbreak Unlimited</a><a href="/sumbreak-solver/">Sumbreak Solver</a><a href="/how-to-play-sumbreak/">How to Play Sumbreak</a><a href="/queens-unlimited/">Queens Unlimited</a><a href="/queens-solver/">Queens Solver</a><a href="/tango-unlimited/">Tango Unlimited</a><a href="/tango-solver/">Tango Solver</a><a href="/zip-unlimited/">Zip Unlimited</a><a href="/zip-solver/">Zip Solver</a><a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a><a href="/mini-sudoku-solver/">Mini Sudoku Solver</a><a href="/patches-unlimited/">Patches Unlimited</a><a href="/patches-solver/">Patches Solver</a><a href="/pips-unlimited/">Pips Unlimited</a><a href="/pips-solver/">Pips Solver</a><a href="/nerdle-unlimited/">Nerdle Unlimited</a><a href="/nerdle-solver/">Nerdle Solver</a><a href="/mathler-unlimited/">Mathler Unlimited</a><a href="/mathler-solver/">Mathler Solver</a><a href="/digits-unlimited/">Digits Unlimited</a><a href="/digits-solver/">Digits Solver</a><a href="/sumplete-unlimited/">Sumplete Unlimited</a><a href="/sumplete-solver/">Sumplete Solver</a><a href="/nonogram-unlimited/">Nonogram Unlimited</a><a href="/nonogram-solver/">Nonogram Solver</a><a href="/calcudoku-unlimited/">Calcudoku Unlimited</a><a href="/calcudoku-solver/">Calcudoku Solver</a><a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a><a href="/killer-sudoku-solver/">Killer Sudoku Solver</a><a href="/kakuro-unlimited/">Kakuro Unlimited</a><a href="/kakuro-solver/">Kakuro Solver</a><a href="/hashi-unlimited/">Hashi Unlimited</a><a href="/hashi-solver/">Hashi Solver</a><a href="/futoshiki-unlimited/">Futoshiki Unlimited</a><a href="/futoshiki-solver/">Futoshiki Solver</a><a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a><a href="/skyscrapers-solver/">Skyscrapers Solver</a><a href="/light-up-unlimited/">Light Up Unlimited</a><a href="/light-up-solver/">Light Up Solver</a><a href="/slitherlink-unlimited/">Slitherlink Unlimited</a><a href="/slitherlink-solver/">Slitherlink Solver</a><a href="/tents-unlimited/">Tents Unlimited</a><a href="/tents-solver/">Tents Solver</a><a href="/hitori-unlimited/">Hitori Unlimited</a><a href="/hitori-solver/">Hitori Solver</a><a href="/nurikabe-unlimited/">Nurikabe Unlimited</a><a href="/nurikabe-solver/">Nurikabe Solver</a><a href="/free-printable-puzzles/">Free Printable Puzzles</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></p>
 <p>© {datetime.date.today().year} {SITE}. Free, unofficial practice puzzles. Not affiliated with, endorsed by or connected to LinkedIn Corporation, Microsoft, The New York Times Company or the makers of Nerdle or Mathler. "Sumbreak", "Queens", "Tango", "Zip", "Mini Sudoku", "Patches", "Pips", "Nerdle", "Mathler" and "Digits" are used only to describe puzzle styles.</p>
 </div></footer>
 """
@@ -1029,7 +1030,7 @@ def build():
 <li><strong>Finish the grid.</strong> The puzzle is solved the moment the last square is filled correctly. Share your time, or go straight to the next board.</li>
 </ol>
 <p>Stuck on a board from somewhere else – maybe today's official one? Type it into the <a href="/mini-sudoku-solver/">Mini Sudoku solver</a> and reveal the answer one square at a time, with the reason for each step.</p>
-<p class="more-games"><strong>Prefer sudoku on paper?</strong> Our book <a href="https://www.amazon.com/dp/B0HW1Z4273" rel="nofollow noopener" target="_blank">Large Print Sudoku for Seniors</a> has 100 easy to medium 9×9 puzzles, one big puzzle per page, with full solutions – a nice gift for parents and grandparents.</p>
+<p class="more-games"><strong>Prefer sudoku on paper?</strong> Try our <a href="/free-printable-puzzles/">free printable large print puzzles</a>, or our book <a href="https://www.amazon.com/dp/B0HW1Z4273" rel="nofollow noopener" target="_blank">Large Print Sudoku for Seniors</a> has 100 easy to medium 9×9 puzzles, one big puzzle per page, with full solutions – a nice gift for parents and grandparents.</p>
 
 <h2>Why practise with unlimited mini sudoku?</h2>
 <p>A 6×6 sudoku looks small, but it uses exactly the same thinking as the full 9×9 puzzle: scanning a box for the one place a number fits, and spotting a square whose row and column already rule out every number but one. Because the board is small, you can do a full puzzle in a minute or two – perfect for a coffee break – and you get many more repetitions of those two skills than with a big sudoku. One puzzle a day is a nice habit; a dozen in a row is how you actually get fast. When 6×6 starts to feel easy, the Expert level gives you a classic 9×9 board with the same tools.</p>
@@ -4162,6 +4163,23 @@ def build():
          body, GAME_JS, [faq_schema(dfaqs), {"@context": "https://schema.org", "@type": "WebSite", "name": SITE, "url": DOMAIN + "/"},
                          {"@context": "https://schema.org", "@type": "Organization", "name": SITE, "url": DOMAIN + "/", "logo": DOMAIN + "/favicon.svg", "email": EMAIL}])
 
+    # ---------- Free printable puzzles ----------
+    pfaqs = [("Are these puzzles really free to print?", "Yes. Print them at home as many times as you like for personal use."),
+             ("Are the puzzles large print?", "Yes. Big bold numbers and letters on one puzzle per page, so they are easy on the eyes."),
+             ("Where are the answers?", "All answers are on the last page.")]
+    page("/free-printable-puzzles/", "Free Printable Large Print Puzzles – Sudoku, Word Search, Cryptogram",
+         "5 free printable large print puzzles: 2 sudoku, 2 word searches and a cryptogram, one big puzzle per page with answers. Print at home.",
+         printables.CSS + """
+<div class="pz-intro">
+<h1>Free Printable Large Print Puzzles</h1>
+<p>Five free puzzles with big, bold print: two sudoku, two word searches and one cryptogram. Each puzzle prints on its own page and the answers are at the end.</p>
+<p><button onclick="window.print()" class="btn">Print all puzzles</button></p>
+</div>
+""" + printables.body() + """
+<div class="noprint"><h2>Questions</h2>""" + faq_html(pfaqs) + """
+<p>Like puzzles on screen too? Try <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a> or <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a>.</p></div>
+""", schema=[faq_schema(pfaqs)])
+
     # ---------- About / Contact / Privacy / Terms ----------
     page("/about/", "About Unlimited Dailies", "About Unlimited Dailies: free unlimited practice versions of popular daily puzzle games.", f"""
 <h1>About Unlimited Dailies</h1>
@@ -4226,7 +4244,7 @@ def build():
             ("/slitherlink-unlimited/", "1.0"), ("/slitherlink-solver/", "0.9"), ("/tents-unlimited/", "1.0"), ("/tents-solver/", "0.9"),
             ("/hitori-unlimited/", "1.0"), ("/hitori-solver/", "0.9"),
             ("/nurikabe-unlimited/", "1.0"), ("/nurikabe-solver/", "0.9"),
-            ("/about/", "0.3"), ("/contact/", "0.3"), ("/privacy-policy/", "0.2"), ("/terms/", "0.2")]
+            ("/free-printable-puzzles/", "0.8"), ("/about/", "0.3"), ("/contact/", "0.3"), ("/privacy-policy/", "0.2"), ("/terms/", "0.2")]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{DOMAIN}{u}</loc><lastmod>{TODAY}</lastmod><priority>{p}</priority></url>\n" for u, p in urls)
     sm += "</urlset>\n"
