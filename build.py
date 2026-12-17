@@ -7,10 +7,10 @@ SITE = "Unlimited Dailies"
 EMAIL = "contact@unlimiteddailies.com"
 TODAY = datetime.date.today().isoformat()
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
-V = "27"  # bump to bust asset cache
+V = "28"  # bump to bust asset cache
 INDEXNOW_KEY = "3753766b9ea89f1d1682ceed22f858eb"  # IndexNow key file served at /<key>.txt
 
-NAV = [("/sumbreak-unlimited/", "Sumbreak"), ("/queens-unlimited/", "Queens"), ("/tango-unlimited/", "Tango"), ("/zip-unlimited/", "Zip"), ("/mini-sudoku-unlimited/", "Mini Sudoku"), ("/patches-unlimited/", "Patches"), ("/pips-unlimited/", "Pips"), ("/nerdle-unlimited/", "Nerdle"), ("/mathler-unlimited/", "Mathler"), ("/digits-unlimited/", "Digits"), ("/sumplete-unlimited/", "Sumplete"), ("/nonogram-unlimited/", "Nonogram"), ("/calcudoku-unlimited/", "Calcudoku"), ("/killer-sudoku-unlimited/", "Killer Sudoku"), ("/kakuro-unlimited/", "Kakuro"), ("/hashi-unlimited/", "Hashi"), ("/futoshiki-unlimited/", "Futoshiki"), ("/skyscrapers-unlimited/", "Skyscrapers"), ("/light-up-unlimited/", "Light Up"), ("/slitherlink-unlimited/", "Slitherlink"), ("/tents-unlimited/", "Tents"), ("/hitori-unlimited/", "Hitori")]
+NAV = [("/sumbreak-unlimited/", "Sumbreak"), ("/queens-unlimited/", "Queens"), ("/tango-unlimited/", "Tango"), ("/zip-unlimited/", "Zip"), ("/mini-sudoku-unlimited/", "Mini Sudoku"), ("/patches-unlimited/", "Patches"), ("/pips-unlimited/", "Pips"), ("/nerdle-unlimited/", "Nerdle"), ("/mathler-unlimited/", "Mathler"), ("/digits-unlimited/", "Digits"), ("/sumplete-unlimited/", "Sumplete"), ("/nonogram-unlimited/", "Nonogram"), ("/calcudoku-unlimited/", "Calcudoku"), ("/killer-sudoku-unlimited/", "Killer Sudoku"), ("/kakuro-unlimited/", "Kakuro"), ("/hashi-unlimited/", "Hashi"), ("/futoshiki-unlimited/", "Futoshiki"), ("/skyscrapers-unlimited/", "Skyscrapers"), ("/light-up-unlimited/", "Light Up"), ("/slitherlink-unlimited/", "Slitherlink"), ("/tents-unlimited/", "Tents"), ("/hitori-unlimited/", "Hitori"), ("/nurikabe-unlimited/", "Nurikabe")]
 
 def head(title, desc, path, extra_schema=None, noindex=False):
     url = DOMAIN + path
@@ -62,7 +62,7 @@ def head(title, desc, path, extra_schema=None, noindex=False):
 
 FOOT = f"""</div></main>
 <footer class="site"><div class="wrap">
-<p><a href="/">Home</a><a href="/sumbreak-unlimited/">Sumbreak Unlimited</a><a href="/sumbreak-solver/">Sumbreak Solver</a><a href="/how-to-play-sumbreak/">How to Play Sumbreak</a><a href="/queens-unlimited/">Queens Unlimited</a><a href="/queens-solver/">Queens Solver</a><a href="/tango-unlimited/">Tango Unlimited</a><a href="/tango-solver/">Tango Solver</a><a href="/zip-unlimited/">Zip Unlimited</a><a href="/zip-solver/">Zip Solver</a><a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a><a href="/mini-sudoku-solver/">Mini Sudoku Solver</a><a href="/patches-unlimited/">Patches Unlimited</a><a href="/patches-solver/">Patches Solver</a><a href="/pips-unlimited/">Pips Unlimited</a><a href="/pips-solver/">Pips Solver</a><a href="/nerdle-unlimited/">Nerdle Unlimited</a><a href="/nerdle-solver/">Nerdle Solver</a><a href="/mathler-unlimited/">Mathler Unlimited</a><a href="/mathler-solver/">Mathler Solver</a><a href="/digits-unlimited/">Digits Unlimited</a><a href="/digits-solver/">Digits Solver</a><a href="/sumplete-unlimited/">Sumplete Unlimited</a><a href="/sumplete-solver/">Sumplete Solver</a><a href="/nonogram-unlimited/">Nonogram Unlimited</a><a href="/nonogram-solver/">Nonogram Solver</a><a href="/calcudoku-unlimited/">Calcudoku Unlimited</a><a href="/calcudoku-solver/">Calcudoku Solver</a><a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a><a href="/killer-sudoku-solver/">Killer Sudoku Solver</a><a href="/kakuro-unlimited/">Kakuro Unlimited</a><a href="/kakuro-solver/">Kakuro Solver</a><a href="/hashi-unlimited/">Hashi Unlimited</a><a href="/hashi-solver/">Hashi Solver</a><a href="/futoshiki-unlimited/">Futoshiki Unlimited</a><a href="/futoshiki-solver/">Futoshiki Solver</a><a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a><a href="/skyscrapers-solver/">Skyscrapers Solver</a><a href="/light-up-unlimited/">Light Up Unlimited</a><a href="/light-up-solver/">Light Up Solver</a><a href="/slitherlink-unlimited/">Slitherlink Unlimited</a><a href="/slitherlink-solver/">Slitherlink Solver</a><a href="/tents-unlimited/">Tents Unlimited</a><a href="/tents-solver/">Tents Solver</a><a href="/hitori-unlimited/">Hitori Unlimited</a><a href="/hitori-solver/">Hitori Solver</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></p>
+<p><a href="/">Home</a><a href="/sumbreak-unlimited/">Sumbreak Unlimited</a><a href="/sumbreak-solver/">Sumbreak Solver</a><a href="/how-to-play-sumbreak/">How to Play Sumbreak</a><a href="/queens-unlimited/">Queens Unlimited</a><a href="/queens-solver/">Queens Solver</a><a href="/tango-unlimited/">Tango Unlimited</a><a href="/tango-solver/">Tango Solver</a><a href="/zip-unlimited/">Zip Unlimited</a><a href="/zip-solver/">Zip Solver</a><a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a><a href="/mini-sudoku-solver/">Mini Sudoku Solver</a><a href="/patches-unlimited/">Patches Unlimited</a><a href="/patches-solver/">Patches Solver</a><a href="/pips-unlimited/">Pips Unlimited</a><a href="/pips-solver/">Pips Solver</a><a href="/nerdle-unlimited/">Nerdle Unlimited</a><a href="/nerdle-solver/">Nerdle Solver</a><a href="/mathler-unlimited/">Mathler Unlimited</a><a href="/mathler-solver/">Mathler Solver</a><a href="/digits-unlimited/">Digits Unlimited</a><a href="/digits-solver/">Digits Solver</a><a href="/sumplete-unlimited/">Sumplete Unlimited</a><a href="/sumplete-solver/">Sumplete Solver</a><a href="/nonogram-unlimited/">Nonogram Unlimited</a><a href="/nonogram-solver/">Nonogram Solver</a><a href="/calcudoku-unlimited/">Calcudoku Unlimited</a><a href="/calcudoku-solver/">Calcudoku Solver</a><a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a><a href="/killer-sudoku-solver/">Killer Sudoku Solver</a><a href="/kakuro-unlimited/">Kakuro Unlimited</a><a href="/kakuro-solver/">Kakuro Solver</a><a href="/hashi-unlimited/">Hashi Unlimited</a><a href="/hashi-solver/">Hashi Solver</a><a href="/futoshiki-unlimited/">Futoshiki Unlimited</a><a href="/futoshiki-solver/">Futoshiki Solver</a><a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a><a href="/skyscrapers-solver/">Skyscrapers Solver</a><a href="/light-up-unlimited/">Light Up Unlimited</a><a href="/light-up-solver/">Light Up Solver</a><a href="/slitherlink-unlimited/">Slitherlink Unlimited</a><a href="/slitherlink-solver/">Slitherlink Solver</a><a href="/tents-unlimited/">Tents Unlimited</a><a href="/tents-solver/">Tents Solver</a><a href="/hitori-unlimited/">Hitori Unlimited</a><a href="/hitori-solver/">Hitori Solver</a><a href="/nurikabe-unlimited/">Nurikabe Unlimited</a><a href="/nurikabe-solver/">Nurikabe Solver</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></p>
 <p>© {datetime.date.today().year} {SITE}. Free, unofficial practice puzzles. Not affiliated with, endorsed by or connected to LinkedIn Corporation, Microsoft, The New York Times Company or the makers of Nerdle or Mathler. "Sumbreak", "Queens", "Tango", "Zip", "Mini Sudoku", "Patches", "Pips", "Nerdle", "Mathler" and "Digits" are used only to describe puzzle styles.</p>
 </div></footer>
 """
@@ -1445,8 +1445,8 @@ def build():
 {faq_html(dsfaqs)}
 <p class="disclaimer">Unofficial tool. Not affiliated with The New York Times Company. The solver runs entirely in your browser; your board is not sent anywhere.</p>
 """
-    page("/pips-solver/", "Pips Solver – Today's Pips Answer, Step by Step",
-         "Free Pips solver: tap in your board, regions and dominoes and reveal the answer one domino at a time. Handles sums, <, >, = and ≠ regions in your browser.",
+    page("/pips-solver/", "Pips Solver – Free, Enter Your Board, Get the Answer",
+         "Free Pips solver: tap in your board, regions and dominoes and get today's answer one domino at a time – sums, <, >, = and ≠. Instant, no sign-up.",
          body, f'<script src="/assets/pips-core.js?v={V}"></script>\n<script src="/assets/pips-solver.js?v={V}"></script>',
          [faq_schema(dsfaqs), {"@context": "https://schema.org", "@type": "WebApplication", "name": "Pips Solver",
           "url": DOMAIN + "/pips-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
@@ -2037,8 +2037,8 @@ def build():
 {faq_html(spfaqs)}
 <p class="disclaimer">Unlimited Dailies is an independent website. It is not affiliated with, sponsored by or endorsed by the makers of Sumplete. "Sumplete" is used only to describe the puzzle style. Every puzzle on this page is created by our own code.</p>
 """
-    page("/sumplete-unlimited/", "Sumplete Unlimited – Free Sumplete Game, Endless Grids",
-         "Play Sumplete unlimited for free: cross out numbers so every row and column hits its total. 4×4 to 7×7 grids, a daily puzzle, hints, no sign-up.",
+    page("/sumplete-unlimited/", "Sumplete Unlimited – Play Free, No Daily Limit",
+         "Sumplete unlimited, free and with no daily limit: cross out numbers so every row and column hits its total. 4×4 to 7×7, a daily grid, hints, no sign-up.",
          body, f'<script src="/assets/sumplete-core.js?v={V}"></script>\n<script src="/assets/sumplete.js?v={V}"></script>', [spgame_schema, faq_schema(spfaqs)])
 
     # ---------- Sumplete solver ----------
@@ -3905,6 +3905,172 @@ def build():
           "url": DOMAIN + "/hitori-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}])
 
+    # ---------- Nurikabe unlimited ----------
+    nufaqs = [
+        ("What is Nurikabe Unlimited?", "Nurikabe Unlimited is a free page where you can play as many Nurikabe puzzles as you like. Every grid is made by our own generator when you ask for it and checked by our solver, so you never run out and every puzzle has exactly one answer."),
+        ("How do you play Nurikabe?", "Shade squares to form the sea. Every number must end up in its own island of unshaded squares whose size equals the number, and each island holds exactly one number. All sea squares must join into one connected area, and the sea may never fill a 2×2 block."),
+        ("What does Nurikabe mean?", "Nurikabe is the name of a spirit from Japanese folklore, an invisible wall that blocks travellers on the road. In the puzzle you build walls of sea around each island, which is where the name comes from. In English the puzzle is also called Islands in the Stream or simply Islands."),
+        ("Does every puzzle have exactly one answer?", "Yes. Before a grid is shown, our solver searches for a second answer and the grid is only kept when there is none, so you can always finish by logic without guessing."),
+        ("What is the difference between the levels?", "Easy is a 5×5 grid, Medium 7×7, Hard 9×9 and Expert 10×10. Bigger grids have more islands and longer chains of reasoning. The daily Nurikabe puzzle is a 7×7 grid that is the same for everyone each day."),
+        ("What are the dots for?", "Tap a square twice to put a dot in it. A dot is your note that the square belongs to an island. Dotting the squares you have proved makes it much easier to see how much room each island still needs."),
+        ("Why do squares turn red?", "Four sea squares that form a 2×2 block turn red, and so does an island of numbers and dots that holds two numbers or more squares than its number. Both break the rules, so the red tells you to undo something."),
+        ("Is there a Nurikabe solver?", "Yes. In the <a href=\"/nurikabe-solver/\">Nurikabe solver</a> you type the numbers of any Nurikabe grid from 5×5 to 12×12 and see the whole sea and every island, with a check that the answer is unique."),
+        ("Is this connected to a puzzle app or publisher?", "No. Unlimited Dailies is an independent website and is not affiliated with Nikoli or any app, newspaper or puzzle publisher. Every grid, the design and the text on this page are our own."),
+    ]
+    nugame_schema = {
+        "@context": "https://schema.org", "@type": ["VideoGame", "WebApplication"],
+        "name": "Nurikabe Unlimited", "url": DOMAIN + "/nurikabe-unlimited/",
+        "description": "Free unlimited Nurikabe puzzles: shade the sea so every number sits in an island of its size, the sea stays connected and never forms a 2×2 block. 5×5 to 10×10 and a daily.",
+        "applicationCategory": "GameApplication", "operatingSystem": "Any (web browser)",
+        "genre": ["Puzzle", "Logic puzzle"], "gamePlatform": "Web browser", "playMode": "SinglePlayer",
+        "isAccessibleForFree": True, "inLanguage": "en",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "publisher": {"@type": "Organization", "name": SITE, "url": DOMAIN}
+    }
+    nugame = """
+<div id="ngame" data-default="easy">
+  <div class="levels" role="group" aria-label="Choose difficulty">
+    <button type="button" data-level-btn="daily">Daily</button>
+    <button type="button" data-level-btn="easy">Easy</button>
+    <button type="button" data-level-btn="medium">Medium</button>
+    <button type="button" data-level-btn="hard">Hard</button>
+    <button type="button" data-level-btn="expert">Expert</button>
+  </div>
+  <div class="meta"><span data-puzzle-title>Loading…</span><span>⏱ <span data-timer>0:00</span></span></div>
+  <div class="tgrid" aria-label="Nurikabe grid: tap a square to cycle sea, island dot and open"></div>
+  <p class="game-msg" aria-live="polite"></p>
+  <div class="ctrl">
+    <button type="button" data-action="undo">↶ Undo</button>
+    <button type="button" data-action="restart">Restart</button>
+    <button type="button" data-action="hint">💡 Hint</button>
+    <button type="button" data-action="new">New puzzle →</button>
+  </div>
+  <p class="stats" data-stats></p>
+</div>
+<div class="modal" id="win-modal" hidden role="dialog" aria-modal="true" aria-labelledby="win-title">
+  <div class="card">
+    <h2 id="win-title" style="margin-top:0">🏝️ Every island is mapped!</h2>
+    <p data-win-text></p>
+    <a class="btn primary" data-next href="#" style="text-decoration:none;display:inline-block">Next puzzle</a>
+    <button type="button" class="btn" data-share>Share result</button>
+    <button type="button" class="btn" data-close>Close</button>
+    <p class="more-games">Try another game: <a href="/hitori-unlimited/">Hitori Unlimited</a> – shade the repeated numbers – <a href="/light-up-unlimited/">Light Up Unlimited</a> or <a href="/nonogram-unlimited/">Nonogram Unlimited</a>.</p>
+  </div>
+</div>
+"""
+    body = f"""
+<h1>Nurikabe Unlimited – Free Nurikabe Puzzle Online</h1>
+<p class="lead">Shade the sea so every number sits in an island of exactly its size – one connected sea, no 2×2 pools. Endless grids from 5×5 to 10×10, a daily puzzle, hints and undo – free, no sign-up.</p>
+{nugame}
+<div class="ad-slot"></div>
+<h2>How to play Nurikabe</h2>
+<ol>
+<li><strong>Every number is an island.</strong> Each number must end up inside a group of unshaded squares (an island) with exactly that many squares, counting the number itself. Islands join only up, down, left and right.</li>
+<li><strong>One number per island.</strong> No island may hold two numbers, and every unshaded square must belong to a numbered island. So two islands may touch at a corner, but never along a side.</li>
+<li><strong>The sea is one piece.</strong> All shaded squares together form the sea, and you must be able to swim from any sea square to any other, moving up, down, left or right.</li>
+<li><strong>No pools.</strong> The sea may never fill a 2×2 block. Somewhere inside every 2×2 block there must be at least one island square.</li>
+<li><strong>Tap to play.</strong> One tap shades a square as sea, a second tap puts a dot in it (your note that it is island), a third tap clears it. On a computer, right-click dots a square straight away.</li>
+</ol>
+<p>Have a Nurikabe from a book or app that will not come out? Type it into the <a href="/nurikabe-solver/">Nurikabe solver</a>.</p>
+
+<h2>Why play unlimited Nurikabe?</h2>
+<p>Nurikabe looks simple – a few numbers in an empty grid – but it mixes counting, space and connection in a way few puzzles do. You are building two things at once: islands that must reach an exact size, and a single winding sea that has to touch everything without pooling. That makes it a favourite of people who already enjoy Hitori, Light Up or nonograms and want something that feels like drawing a map. Puzzle books and apps usually give you a fixed set of grids. Here each one is created on the spot and checked by our solver, so you can keep playing on any phone or computer. Start on Easy to learn the basic patterns, move up when you can finish without hints, and keep Expert for a longer break. Every grid has its own number in the address bar, so you can send a friend the same puzzle and compare times.</p>
+<ul>
+<li><strong>Four levels</strong>: Easy 5×5, Medium 7×7, Hard 9×9 and Expert 10×10, plus a daily 7×7.</li>
+<li><strong>Exactly one answer</strong> for every grid, checked by our solver before you see it.</li>
+<li><strong>A daily Nurikabe puzzle</strong> of our own, the same for everyone, with a streak and an archive.</li>
+<li><strong>Live checking</strong>: 2×2 pools and overfull islands turn red as soon as they appear.</li>
+<li><strong>Undo, restart and hints</strong> – a hint fixes your first wrong mark or shades a correct sea square.</li>
+<li><strong>Fast on any phone</strong>: grids are built in the background, so the page never freezes.</li>
+</ul>
+
+<h2>Nurikabe strategy: seven patterns to look for</h2>
+<h3>1. Ones are finished islands</h3>
+<p>A 1 is an island all by itself, so every square beside it is sea. Shade those first – they often give you a quarter of the sea on an easy grid.</p>
+<h3>2. Squares between two numbers</h3>
+<p>A square that touches two different numbered islands must be sea, because making it island would join two numbers into one island. Look for numbers two squares apart in a line or diagonally next to each other.</p>
+<h3>3. Squares no island can reach</h3>
+<p>Count how far each number can stretch. A 3 can reach at most two squares away from itself. Any square that no number can reach must be sea. On big grids this clears whole areas at once.</p>
+<h3>4. Close a finished island</h3>
+<p>As soon as an island has as many squares as its number, every open square around it is sea. Dot the island squares so you can see at a glance which islands are complete.</p>
+<h3>5. Break up every pool</h3>
+<p>When three squares of a 2×2 block are already sea, the fourth must be island. Then ask which number can reach that square – often only one can, and its shape is suddenly forced.</p>
+<h3>6. Keep the sea flowing</h3>
+<p>A sea area that is walled in by islands and the edge must have a way out. If only one open square leads out of it, that square is sea. This is the move most players miss in the corners.</p>
+<h3>7. An island with one way out</h3>
+<p>If an unfinished island has only one open square next to it, it has to grow into that square. Dot it and check the island again – one forced step often leads to the next.</p>
+
+<h2>Worked example</h2>
+<p>Easy puzzle #1 is a 5×5 grid with a 4 in the top-left corner, a 2 in the middle of row 3 and four 1s. The four 1s are finished islands, so the ten squares beside them are all sea at once. That already fences in the 2: of its four neighbours, the square below touches a 1 and is sea, so the 2 can only grow up, left or right, and the pool rule together with the need to keep the sea in one piece decides which. The 4 in the corner has to collect three more squares without touching the 2's island, and the only shape that leaves the sea connected is an L running across the top and down the left side. When every island is complete, 15 squares are sea, they form one connected path through the grid, and no 2×2 block is completely shaded.</p>
+
+<h2>Daily Nurikabe archive</h2>
+<p>Past daily puzzles stay playable here. Archive puzzles count towards your stats; only today's puzzle extends your streak.</p>
+{game_archive(datetime.date(2026, 12, 17), "/nurikabe-unlimited/")}
+
+<h2>Frequently asked questions</h2>
+{faq_html(nufaqs)}
+<p class="disclaimer">Unlimited Dailies is an independent website. It is not affiliated with, sponsored by or endorsed by Nikoli or any app, newspaper, magazine or puzzle publisher. Nurikabe is a general puzzle type; every puzzle on this page is created by our own code.</p>
+"""
+    page("/nurikabe-unlimited/", "Nurikabe Unlimited – Free Nurikabe Puzzle Online",
+         "Play Nurikabe free and unlimited: shade the sea so every number gets an island of its size, no 2×2 pools. 5×5 to 10×10, a daily, no sign-up.",
+         body, f'<script src="/assets/nurikabe-core.js?v={V}"></script>\n<script src="/assets/nurikabe.js?v={V}"></script>', [nugame_schema, faq_schema(nufaqs)])
+
+    # ---------- Nurikabe solver ----------
+    nusofaqs = [
+        ("How do I enter my Nurikabe puzzle?", "Choose the grid size, then type each number into its square and leave the other squares empty. Press Solve and the sea squares turn dark while the islands stay light."),
+        ("Which puzzles can it solve?", "Any Nurikabe with the standard rules – one number per island, island size equal to its number, one connected sea, no 2×2 block of sea – from 5×5 to 12×12. Numbers up to 99 are accepted."),
+        ("What if it says there is no answer?", "Then no layout fits all the rules for the numbers you typed. Usually a number is mistyped or sits in the wrong square. Compare each row with your puzzle from left to right."),
+        ("What if my puzzle has more than one answer?", "Published Nurikabe puzzles have exactly one answer. If your grid allows several, the solver shows one and tells you, which usually means a number is missing or in the wrong square."),
+        ("Can I use it for just one hint?", "Yes. Solve the grid, copy one island or a few sea squares into your own puzzle and carry on by yourself. The patterns on the <a href=\"/nurikabe-unlimited/\">Nurikabe Unlimited</a> page explain why each square is sea or island."),
+        ("Is my puzzle sent anywhere?", "No. The solver runs entirely in your browser, in the background so the page stays responsive. Nothing you type is uploaded or stored."),
+    ]
+    body = """
+<h1>Nurikabe Solver – See Every Island and the Sea</h1>
+<p class="lead">Type the numbers of any Nurikabe grid, press Solve and see the whole sea and every island – with a check that the answer is the only one.</p>
+<form id="nsolver" class="card" autocomplete="off">
+  <p><label>Grid size: <select name="size"><option value="5" selected>5×5</option><option value="6">6×6</option><option value="7">7×7</option><option value="8">8×8</option><option value="9">9×9</option><option value="10">10×10</option><option value="12">12×12</option></select></label></p>
+  <div class="tgrid" aria-label="Your Nurikabe puzzle: type each number in its square, leave the rest empty"></div>
+  <button class="btn primary" type="submit">Solve</button>
+  <button class="btn" type="button" data-example>Load example</button>
+  <button class="btn" type="button" data-clear>Clear</button>
+</form>
+<div id="nsolver-out" aria-live="polite"></div>
+<div class="ad-slot"></div>
+
+<h2>Stuck on a Nurikabe? Three steps to the answer</h2>
+<ol>
+<li><strong>Pick the size</strong> of your grid – the number of squares in one row.</li>
+<li><strong>Type the numbers</strong> into their squares. Leave every square without a number empty; tap or click a square to jump to it.</li>
+<li><strong>Press Solve.</strong> The sea turns dark, the islands stay light, and the message tells you whether this is the only answer.</li>
+</ol>
+
+<h2>How the solver works</h2>
+<p>The solver keeps three states for every square: sea, island or still unknown. It starts with the numbers as island squares and applies the rules over and over. A finished island is closed off with sea. A square that touches two different numbered islands becomes sea. For every number it measures how far its island could still grow, and any square that no island can reach becomes sea. Three sea squares in a 2×2 block force the fourth to be island, and an island with only one open neighbour must grow into it. After every round it checks that the sea can still join into one piece. When the rules stop, it tries the most promising unknown square both ways, follows the consequences and steps back on a contradiction. A 12×12 grid usually takes a few milliseconds. It then keeps looking for a second answer, which is how it can tell you whether your puzzle is unique.</p>
+
+<h2>Worked example</h2>
+<p>Press <em>Load example</em> to fill a 5×5 grid of our own with a 1 in the top row, two 4s in the first and last columns and a 3 in the bottom-left corner. The 1 is a finished island, so its three neighbours are sea. The 3 in the corner cannot go up, because the square above it touches the 4's island, so it has to run along the bottom row. The 4 in the bottom-right corner is boxed in from the left by the 3, so it climbs the right-hand side and turns inwards, while the other 4 forms a square block on the left. Press Solve to check: 12 squares are islands, the other 13 form one connected sea with no 2×2 pool, and the solver confirms that this is the only answer.</p>
+
+<h2>Common mistakes when entering a puzzle</h2>
+<ul>
+<li><strong>A number in the wrong square.</strong> Moving a number by one square changes the whole answer. Count rows and columns carefully.</li>
+<li><strong>Filling empty squares.</strong> Only the numbered squares get a value; leave every other square empty.</li>
+<li><strong>Wrong grid size.</strong> Pick the size before typing; changing it clears the grid.</li>
+</ul>
+
+<h2>Practise without the solver</h2>
+<p>The quickest way to need a solver less is to play. <a href="/nurikabe-unlimited/">Nurikabe Unlimited</a> has endless grids with exactly one answer each, from Easy 5×5 to Expert 10×10, plus a daily puzzle. If you like shading puzzles, try the <a href="/hitori-solver/">Hitori solver</a> too.</p>
+
+<h2>FAQ</h2>
+""" + faq_html(nusofaqs) + """
+<p class="disclaimer">Unofficial tool. Not affiliated with Nikoli or any app, newspaper, magazine or puzzle publisher. Nurikabe is a general puzzle type. The solver runs entirely in your browser; your puzzle is not sent anywhere.</p>
+"""
+    page("/nurikabe-solver/", "Nurikabe Solver – Free Nurikabe Puzzle Answers",
+         "Free Nurikabe solver: type the numbers of any grid up to 12×12, press Solve and see every island and the sea, with a check that the answer is unique.",
+         body, f'<script src="/assets/nurikabe-core.js?v={V}"></script>\n<script src="/assets/nurikabe-solver.js?v={V}"></script>',
+         [faq_schema(nusofaqs), {"@context": "https://schema.org", "@type": "WebApplication", "name": "Nurikabe Solver",
+          "url": DOMAIN + "/nurikabe-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}])
+
     # ---------- Home ----------
     launch = datetime.date(2026, 11, 21)
     today_n = (datetime.date.today() - launch).days + 1
@@ -3954,7 +4120,9 @@ def build():
   <a class="card" href="/hashi-solver/"><strong>Hashi Solver</strong><small>Place your islands and see every bridge drawn.</small></a>
   <a class="card" href="/slitherlink-unlimited/"><strong>Slitherlink Unlimited</strong><small>Join the dots into one closed loop so every number counts its sides. 5×5 to 10×10 & a daily.</small></a>
   <a class="card" href="/slitherlink-solver/"><strong>Slitherlink Solver</strong><small>Type your numbers to see the whole loop drawn.</small></a>
-  <a class="card" href="/hitori-unlimited/"><strong>Hitori Unlimited <span class="tag">New</span></strong><small>Shade the repeated numbers – shaded squares never touch, whites stay connected. 5×5 to 9×9 & a daily.</small></a>
+  <a class="card" href="/nurikabe-unlimited/"><strong>Nurikabe Unlimited <span class="tag">New</span></strong><small>Shade the sea so every number sits in an island of its size – one connected sea, no 2×2 pools. 5×5 to 10×10 & a daily.</small></a>
+  <a class="card" href="/nurikabe-solver/"><strong>Nurikabe Solver</strong><small>Type your numbers to see every island and the sea.</small></a>
+  <a class="card" href="/hitori-unlimited/"><strong>Hitori Unlimited</strong><small>Shade the repeated numbers – shaded squares never touch, whites stay connected. 5×5 to 9×9 & a daily.</small></a>
   <a class="card" href="/hitori-solver/"><strong>Hitori Solver</strong><small>Type your grid to see which squares to shade.</small></a>
   <a class="card" href="/tents-unlimited/"><strong>Tents Unlimited</strong><small>Give every tree its own tent, keep tents apart and match the row and column counts. 6×6 to 12×12 & a daily.</small></a>
   <a class="card" href="/tents-solver/"><strong>Tents Solver</strong><small>Tap in your trees and counts to see every tent.</small></a>
@@ -3978,7 +4146,7 @@ def build():
 <li><strong>Always solvable</strong> puzzles, with hints and undo.</li>
 <li><strong>Fast and private</strong> – everything runs in your browser.</li>
 </ul>
-<p>Right now you can play <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, the newest daily number-merge puzzle, <a href="/queens-unlimited/">Queens Unlimited</a>, the colour-region logic puzzle with one queen per row, column and region, <a href="/tango-unlimited/">Tango Unlimited</a>, the sun-and-moon balance grid, <a href="/zip-unlimited/">Zip Unlimited</a>, the one-line path puzzle, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, the 6×6 number grid, <a href="/patches-unlimited/">Patches Unlimited</a>, the rectangle-splitting puzzle, <a href="/pips-unlimited/">Pips Unlimited</a>, the domino logic puzzle, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, the equation-guessing maths game, <a href="/mathler-unlimited/">Mathler Unlimited</a>, the target-number maths puzzle, <a href="/digits-unlimited/">Digits Unlimited</a>, the reach-the-target numbers game, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, the cross-out-to-match-the-totals grid, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic fill-the-squares picture logic puzzle, <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, the KenKen-style maths grid, <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a>, sudoku with cage sums, <a href="/kakuro-unlimited/">Kakuro Unlimited</a>, the number crossword, <a href="/hashi-unlimited/">Hashi Unlimited</a>, the bridges puzzle, <a href="/futoshiki-unlimited/">Futoshiki Unlimited</a>, the greater-than/less-than grid, <a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a>, the building-heights logic grid, <a href="/light-up-unlimited/">Light Up Unlimited</a>, the Akari-style bulb puzzle, <a href="/slitherlink-unlimited/">Slitherlink Unlimited</a>, the draw-one-loop puzzle, <a href="/tents-unlimited/">Tents Unlimited</a>, the tents-and-trees campsite puzzle, and <a href="/hitori-unlimited/">Hitori Unlimited</a>, the shade-the-repeats number grid – each with its own solver. More puzzle styles are on the way.</p>
+<p>Right now you can play <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, the newest daily number-merge puzzle, <a href="/queens-unlimited/">Queens Unlimited</a>, the colour-region logic puzzle with one queen per row, column and region, <a href="/tango-unlimited/">Tango Unlimited</a>, the sun-and-moon balance grid, <a href="/zip-unlimited/">Zip Unlimited</a>, the one-line path puzzle, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, the 6×6 number grid, <a href="/patches-unlimited/">Patches Unlimited</a>, the rectangle-splitting puzzle, <a href="/pips-unlimited/">Pips Unlimited</a>, the domino logic puzzle, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, the equation-guessing maths game, <a href="/mathler-unlimited/">Mathler Unlimited</a>, the target-number maths puzzle, <a href="/digits-unlimited/">Digits Unlimited</a>, the reach-the-target numbers game, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, the cross-out-to-match-the-totals grid, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic fill-the-squares picture logic puzzle, <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, the KenKen-style maths grid, <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a>, sudoku with cage sums, <a href="/kakuro-unlimited/">Kakuro Unlimited</a>, the number crossword, <a href="/hashi-unlimited/">Hashi Unlimited</a>, the bridges puzzle, <a href="/futoshiki-unlimited/">Futoshiki Unlimited</a>, the greater-than/less-than grid, <a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a>, the building-heights logic grid, <a href="/light-up-unlimited/">Light Up Unlimited</a>, the Akari-style bulb puzzle, <a href="/slitherlink-unlimited/">Slitherlink Unlimited</a>, the draw-one-loop puzzle, <a href="/tents-unlimited/">Tents Unlimited</a>, the tents-and-trees campsite puzzle, <a href="/hitori-unlimited/">Hitori Unlimited</a>, the shade-the-repeats number grid, and <a href="/nurikabe-unlimited/">Nurikabe Unlimited</a>, the islands-and-sea shading puzzle – each with its own solver. More puzzle styles are on the way.</p>
 <h2 id="archive">Daily puzzle archive</h2>
 <p>Missed a day? Every daily puzzle we have published stays here. Pick a number to replay it – the ones you have solved on this device are ticked. Only today's puzzle counts towards your streak.</p>
 <ul class="archive" data-archive>{archive_html}</ul>
@@ -3997,7 +4165,7 @@ def build():
     # ---------- About / Contact / Privacy / Terms ----------
     page("/about/", "About Unlimited Dailies", "About Unlimited Dailies: free unlimited practice versions of popular daily puzzle games.", f"""
 <h1>About Unlimited Dailies</h1>
-<p>Unlimited Dailies is a small independent website that makes free, unlimited practice versions of popular daily puzzle styles. Our games are <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, a number-merge logic puzzle with a <a href="/sumbreak-solver/">solver</a> and a <a href="/how-to-play-sumbreak/">strategy guide</a>, <a href="/queens-unlimited/">Queens Unlimited</a>, a colour-region queen-placement puzzle with its own <a href="/queens-solver/">Queens solver</a>, <a href="/tango-unlimited/">Tango Unlimited</a>, a sun-and-moon binary grid with a <a href="/tango-solver/">Tango solver</a>, <a href="/zip-unlimited/">Zip Unlimited</a>, a numbered path puzzle with a <a href="/zip-solver/">Zip solver</a>, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, a 6×6 sudoku with a <a href="/mini-sudoku-solver/">Mini Sudoku solver</a>, <a href="/patches-unlimited/">Patches Unlimited</a>, a rectangle-splitting puzzle with a <a href="/patches-solver/">Patches solver</a>, <a href="/pips-unlimited/">Pips Unlimited</a>, a domino logic puzzle with a <a href="/pips-solver/">Pips solver</a>, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, an equation-guessing maths game with a <a href="/nerdle-solver/">Nerdle solver</a>, <a href="/mathler-unlimited/">Mathler Unlimited</a>, a target-number maths puzzle with a <a href="/mathler-solver/">Mathler solver</a>, <a href="/digits-unlimited/">Digits Unlimited</a>, a reach-the-target numbers game with a <a href="/digits-solver/">Digits solver</a>, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, a sum-grid puzzle with a <a href="/sumplete-solver/">Sumplete solver</a>, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic picture logic puzzle with a <a href="/nonogram-solver/">nonogram solver</a>, <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, a KenKen-style maths grid with a <a href="/calcudoku-solver/">calcudoku solver</a>, <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a>, sudoku with cage sums, with a <a href="/killer-sudoku-solver/">killer sudoku solver</a>, <a href="/kakuro-unlimited/">Kakuro Unlimited</a>, the number crossword, with a <a href="/kakuro-solver/">kakuro solver</a>, <a href="/hashi-unlimited/">Hashi Unlimited</a>, the bridges puzzle, with a <a href="/hashi-solver/">hashi solver</a>, <a href="/futoshiki-unlimited/">Futoshiki Unlimited</a>, the inequality grid, with a <a href="/futoshiki-solver/">futoshiki solver</a>, <a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a>, the building-heights puzzle, with a <a href="/skyscrapers-solver/">skyscrapers solver</a>, <a href="/light-up-unlimited/">Light Up Unlimited</a>, the Akari-style bulb puzzle, with a <a href="/light-up-solver/">Light Up solver</a>, <a href="/slitherlink-unlimited/">Slitherlink Unlimited</a>, the loop puzzle, with a <a href="/slitherlink-solver/">Slitherlink solver</a>, <a href="/tents-unlimited/">Tents Unlimited</a>, the tents-and-trees puzzle, with a <a href="/tents-solver/">Tents solver</a>, and <a href="/hitori-unlimited/">Hitori Unlimited</a>, the shade-the-repeats puzzle, with a <a href="/hitori-solver/">Hitori solver</a>.</p>
+<p>Unlimited Dailies is a small independent website that makes free, unlimited practice versions of popular daily puzzle styles. Our games are <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, a number-merge logic puzzle with a <a href="/sumbreak-solver/">solver</a> and a <a href="/how-to-play-sumbreak/">strategy guide</a>, <a href="/queens-unlimited/">Queens Unlimited</a>, a colour-region queen-placement puzzle with its own <a href="/queens-solver/">Queens solver</a>, <a href="/tango-unlimited/">Tango Unlimited</a>, a sun-and-moon binary grid with a <a href="/tango-solver/">Tango solver</a>, <a href="/zip-unlimited/">Zip Unlimited</a>, a numbered path puzzle with a <a href="/zip-solver/">Zip solver</a>, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, a 6×6 sudoku with a <a href="/mini-sudoku-solver/">Mini Sudoku solver</a>, <a href="/patches-unlimited/">Patches Unlimited</a>, a rectangle-splitting puzzle with a <a href="/patches-solver/">Patches solver</a>, <a href="/pips-unlimited/">Pips Unlimited</a>, a domino logic puzzle with a <a href="/pips-solver/">Pips solver</a>, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, an equation-guessing maths game with a <a href="/nerdle-solver/">Nerdle solver</a>, <a href="/mathler-unlimited/">Mathler Unlimited</a>, a target-number maths puzzle with a <a href="/mathler-solver/">Mathler solver</a>, <a href="/digits-unlimited/">Digits Unlimited</a>, a reach-the-target numbers game with a <a href="/digits-solver/">Digits solver</a>, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, a sum-grid puzzle with a <a href="/sumplete-solver/">Sumplete solver</a>, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic picture logic puzzle with a <a href="/nonogram-solver/">nonogram solver</a>, <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, a KenKen-style maths grid with a <a href="/calcudoku-solver/">calcudoku solver</a>, <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a>, sudoku with cage sums, with a <a href="/killer-sudoku-solver/">killer sudoku solver</a>, <a href="/kakuro-unlimited/">Kakuro Unlimited</a>, the number crossword, with a <a href="/kakuro-solver/">kakuro solver</a>, <a href="/hashi-unlimited/">Hashi Unlimited</a>, the bridges puzzle, with a <a href="/hashi-solver/">hashi solver</a>, <a href="/futoshiki-unlimited/">Futoshiki Unlimited</a>, the inequality grid, with a <a href="/futoshiki-solver/">futoshiki solver</a>, <a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a>, the building-heights puzzle, with a <a href="/skyscrapers-solver/">skyscrapers solver</a>, <a href="/light-up-unlimited/">Light Up Unlimited</a>, the Akari-style bulb puzzle, with a <a href="/light-up-solver/">Light Up solver</a>, <a href="/slitherlink-unlimited/">Slitherlink Unlimited</a>, the loop puzzle, with a <a href="/slitherlink-solver/">Slitherlink solver</a>, <a href="/tents-unlimited/">Tents Unlimited</a>, the tents-and-trees puzzle, with a <a href="/tents-solver/">Tents solver</a>, <a href="/hitori-unlimited/">Hitori Unlimited</a>, the shade-the-repeats puzzle, with a <a href="/hitori-solver/">Hitori solver</a>, and <a href="/nurikabe-unlimited/">Nurikabe Unlimited</a>, the islands-and-sea puzzle, with a <a href="/nurikabe-solver/">Nurikabe solver</a>.</p>
 <p>All puzzles are created by our own generator, and every board is checked to be solvable. The site is free to use and is supported by advertising.</p>
 <p>We are not affiliated with LinkedIn, Microsoft, The New York Times or any other game publisher. Game names are used only to describe the style of puzzle.</p>
 <p>Questions or ideas for the next game? <a href="/contact/">Contact us</a>.</p>
@@ -4057,6 +4225,7 @@ def build():
             ("/light-up-unlimited/", "1.0"), ("/light-up-solver/", "0.9"),
             ("/slitherlink-unlimited/", "1.0"), ("/slitherlink-solver/", "0.9"), ("/tents-unlimited/", "1.0"), ("/tents-solver/", "0.9"),
             ("/hitori-unlimited/", "1.0"), ("/hitori-solver/", "0.9"),
+            ("/nurikabe-unlimited/", "1.0"), ("/nurikabe-solver/", "0.9"),
             ("/about/", "0.3"), ("/contact/", "0.3"), ("/privacy-policy/", "0.2"), ("/terms/", "0.2")]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{DOMAIN}{u}</loc><lastmod>{TODAY}</lastmod><priority>{p}</priority></url>\n" for u, p in urls)
