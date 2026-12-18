@@ -107,3 +107,7 @@ Recheck sumbreak unlimited + mathler unlimited on Monday 21 Dec.
 - Worked in today (CTR, pos 1–10, 0 clicks): /sumplete-unlimited/ ("sumplete unlimited" 20 impr pos 7) → title "Sumplete Unlimited – Play Free, No Daily Limit" + meta; /pips-solver/ ("pips solver" 6 impr pos 8.2) → title "Pips Solver – Free, Enter Your Board, Get the Answer" + meta.
 - Skipped: "sumbreak big version" (pos 3.3, page changed 14 Dec), "nerdle unlimited" (pos 7–9, Bing CTR recheck from 18 Dec), "akari puzzle solver" (pos 5 – page title/H1 already say Akari). Ignore: "killer mathler", "holder of all the digits", "ten digits less than 3 and 2 combined", "ko-d", "pisp", typos.
 - Own page needed? No query with enough proven demand for a 4B guide this week.
+
+## 2026-12-18 (daily, Section 4)
+- "akari puzzle solver" /light-up-solver/ pos 14.2 (4 impr) → worked into the lead ("A free Akari puzzle solver …"). No other page targets it.
+- Masyu pages launched: /masyu-unlimited/ targets "masyu unlimited / masyu online / masyu game"; /masyu-solver/ targets "masyu solver / answer / help".

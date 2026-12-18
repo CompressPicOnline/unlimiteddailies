@@ -8,10 +8,10 @@ SITE = "Unlimited Dailies"
 EMAIL = "contact@unlimiteddailies.com"
 TODAY = datetime.date.today().isoformat()
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
-V = "28"  # bump to bust asset cache
+V = "29"  # bump to bust asset cache
 INDEXNOW_KEY = "3753766b9ea89f1d1682ceed22f858eb"  # IndexNow key file served at /<key>.txt
 
-NAV = [("/sumbreak-unlimited/", "Sumbreak"), ("/queens-unlimited/", "Queens"), ("/tango-unlimited/", "Tango"), ("/zip-unlimited/", "Zip"), ("/mini-sudoku-unlimited/", "Mini Sudoku"), ("/patches-unlimited/", "Patches"), ("/pips-unlimited/", "Pips"), ("/nerdle-unlimited/", "Nerdle"), ("/mathler-unlimited/", "Mathler"), ("/digits-unlimited/", "Digits"), ("/sumplete-unlimited/", "Sumplete"), ("/nonogram-unlimited/", "Nonogram"), ("/calcudoku-unlimited/", "Calcudoku"), ("/killer-sudoku-unlimited/", "Killer Sudoku"), ("/kakuro-unlimited/", "Kakuro"), ("/hashi-unlimited/", "Hashi"), ("/futoshiki-unlimited/", "Futoshiki"), ("/skyscrapers-unlimited/", "Skyscrapers"), ("/light-up-unlimited/", "Light Up"), ("/slitherlink-unlimited/", "Slitherlink"), ("/tents-unlimited/", "Tents"), ("/hitori-unlimited/", "Hitori"), ("/nurikabe-unlimited/", "Nurikabe")]
+NAV = [("/sumbreak-unlimited/", "Sumbreak"), ("/queens-unlimited/", "Queens"), ("/tango-unlimited/", "Tango"), ("/zip-unlimited/", "Zip"), ("/mini-sudoku-unlimited/", "Mini Sudoku"), ("/patches-unlimited/", "Patches"), ("/pips-unlimited/", "Pips"), ("/nerdle-unlimited/", "Nerdle"), ("/mathler-unlimited/", "Mathler"), ("/digits-unlimited/", "Digits"), ("/sumplete-unlimited/", "Sumplete"), ("/nonogram-unlimited/", "Nonogram"), ("/calcudoku-unlimited/", "Calcudoku"), ("/killer-sudoku-unlimited/", "Killer Sudoku"), ("/kakuro-unlimited/", "Kakuro"), ("/hashi-unlimited/", "Hashi"), ("/futoshiki-unlimited/", "Futoshiki"), ("/skyscrapers-unlimited/", "Skyscrapers"), ("/light-up-unlimited/", "Light Up"), ("/slitherlink-unlimited/", "Slitherlink"), ("/tents-unlimited/", "Tents"), ("/hitori-unlimited/", "Hitori"), ("/nurikabe-unlimited/", "Nurikabe"), ("/masyu-unlimited/", "Masyu")]
 
 def head(title, desc, path, extra_schema=None, noindex=False):
     url = DOMAIN + path
@@ -63,7 +63,7 @@ def head(title, desc, path, extra_schema=None, noindex=False):
 
 FOOT = f"""</div></main>
 <footer class="site"><div class="wrap">
-<p><a href="/">Home</a><a href="/sumbreak-unlimited/">Sumbreak Unlimited</a><a href="/sumbreak-solver/">Sumbreak Solver</a><a href="/how-to-play-sumbreak/">How to Play Sumbreak</a><a href="/queens-unlimited/">Queens Unlimited</a><a href="/queens-solver/">Queens Solver</a><a href="/tango-unlimited/">Tango Unlimited</a><a href="/tango-solver/">Tango Solver</a><a href="/zip-unlimited/">Zip Unlimited</a><a href="/zip-solver/">Zip Solver</a><a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a><a href="/mini-sudoku-solver/">Mini Sudoku Solver</a><a href="/patches-unlimited/">Patches Unlimited</a><a href="/patches-solver/">Patches Solver</a><a href="/pips-unlimited/">Pips Unlimited</a><a href="/pips-solver/">Pips Solver</a><a href="/nerdle-unlimited/">Nerdle Unlimited</a><a href="/nerdle-solver/">Nerdle Solver</a><a href="/mathler-unlimited/">Mathler Unlimited</a><a href="/mathler-solver/">Mathler Solver</a><a href="/digits-unlimited/">Digits Unlimited</a><a href="/digits-solver/">Digits Solver</a><a href="/sumplete-unlimited/">Sumplete Unlimited</a><a href="/sumplete-solver/">Sumplete Solver</a><a href="/nonogram-unlimited/">Nonogram Unlimited</a><a href="/nonogram-solver/">Nonogram Solver</a><a href="/calcudoku-unlimited/">Calcudoku Unlimited</a><a href="/calcudoku-solver/">Calcudoku Solver</a><a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a><a href="/killer-sudoku-solver/">Killer Sudoku Solver</a><a href="/kakuro-unlimited/">Kakuro Unlimited</a><a href="/kakuro-solver/">Kakuro Solver</a><a href="/hashi-unlimited/">Hashi Unlimited</a><a href="/hashi-solver/">Hashi Solver</a><a href="/futoshiki-unlimited/">Futoshiki Unlimited</a><a href="/futoshiki-solver/">Futoshiki Solver</a><a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a><a href="/skyscrapers-solver/">Skyscrapers Solver</a><a href="/light-up-unlimited/">Light Up Unlimited</a><a href="/light-up-solver/">Light Up Solver</a><a href="/slitherlink-unlimited/">Slitherlink Unlimited</a><a href="/slitherlink-solver/">Slitherlink Solver</a><a href="/tents-unlimited/">Tents Unlimited</a><a href="/tents-solver/">Tents Solver</a><a href="/hitori-unlimited/">Hitori Unlimited</a><a href="/hitori-solver/">Hitori Solver</a><a href="/nurikabe-unlimited/">Nurikabe Unlimited</a><a href="/nurikabe-solver/">Nurikabe Solver</a><a href="/free-printable-puzzles/">Free Printable Puzzles</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></p>
+<p><a href="/">Home</a><a href="/sumbreak-unlimited/">Sumbreak Unlimited</a><a href="/sumbreak-solver/">Sumbreak Solver</a><a href="/how-to-play-sumbreak/">How to Play Sumbreak</a><a href="/queens-unlimited/">Queens Unlimited</a><a href="/queens-solver/">Queens Solver</a><a href="/tango-unlimited/">Tango Unlimited</a><a href="/tango-solver/">Tango Solver</a><a href="/zip-unlimited/">Zip Unlimited</a><a href="/zip-solver/">Zip Solver</a><a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a><a href="/mini-sudoku-solver/">Mini Sudoku Solver</a><a href="/patches-unlimited/">Patches Unlimited</a><a href="/patches-solver/">Patches Solver</a><a href="/pips-unlimited/">Pips Unlimited</a><a href="/pips-solver/">Pips Solver</a><a href="/nerdle-unlimited/">Nerdle Unlimited</a><a href="/nerdle-solver/">Nerdle Solver</a><a href="/mathler-unlimited/">Mathler Unlimited</a><a href="/mathler-solver/">Mathler Solver</a><a href="/digits-unlimited/">Digits Unlimited</a><a href="/digits-solver/">Digits Solver</a><a href="/sumplete-unlimited/">Sumplete Unlimited</a><a href="/sumplete-solver/">Sumplete Solver</a><a href="/nonogram-unlimited/">Nonogram Unlimited</a><a href="/nonogram-solver/">Nonogram Solver</a><a href="/calcudoku-unlimited/">Calcudoku Unlimited</a><a href="/calcudoku-solver/">Calcudoku Solver</a><a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a><a href="/killer-sudoku-solver/">Killer Sudoku Solver</a><a href="/kakuro-unlimited/">Kakuro Unlimited</a><a href="/kakuro-solver/">Kakuro Solver</a><a href="/hashi-unlimited/">Hashi Unlimited</a><a href="/hashi-solver/">Hashi Solver</a><a href="/futoshiki-unlimited/">Futoshiki Unlimited</a><a href="/futoshiki-solver/">Futoshiki Solver</a><a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a><a href="/skyscrapers-solver/">Skyscrapers Solver</a><a href="/light-up-unlimited/">Light Up Unlimited</a><a href="/light-up-solver/">Light Up Solver</a><a href="/slitherlink-unlimited/">Slitherlink Unlimited</a><a href="/slitherlink-solver/">Slitherlink Solver</a><a href="/tents-unlimited/">Tents Unlimited</a><a href="/tents-solver/">Tents Solver</a><a href="/hitori-unlimited/">Hitori Unlimited</a><a href="/hitori-solver/">Hitori Solver</a><a href="/nurikabe-unlimited/">Nurikabe Unlimited</a><a href="/nurikabe-solver/">Nurikabe Solver</a><a href="/masyu-unlimited/">Masyu Unlimited</a><a href="/masyu-solver/">Masyu Solver</a><a href="/free-printable-puzzles/">Free Printable Puzzles</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></p>
 <p>© {datetime.date.today().year} {SITE}. Free, unofficial practice puzzles. Not affiliated with, endorsed by or connected to LinkedIn Corporation, Microsoft, The New York Times Company or the makers of Nerdle or Mathler. "Sumbreak", "Queens", "Tango", "Zip", "Mini Sudoku", "Patches", "Pips", "Nerdle", "Mathler" and "Digits" are used only to describe puzzle styles.</p>
 </div></footer>
 """
@@ -3370,7 +3370,7 @@ def build():
     ]
     body = """
 <h1>Light Up Solver – Find Every Bulb in Any Akari Puzzle</h1>
-<p class="lead">Draw the black squares and numbers of your Light Up puzzle, press Solve and see where every bulb goes – with a check that the answer is the only one.</p>
+<p class="lead">A free Akari puzzle solver: draw the black squares and numbers of your Light Up or Akari grid, press Solve and see where every bulb goes – with a check that the answer is the only one.</p>
 <form id="lsolver" class="card" autocomplete="off">
   <p><label>Grid size: <select name="size"><option value="5">5×5</option><option value="6">6×6</option><option value="7" selected>7×7</option><option value="8">8×8</option><option value="9">9×9</option><option value="10">10×10</option><option value="12">12×12</option><option value="14">14×14</option></select></label></p>
   <div class="lgrid" aria-label="Your Light Up puzzle: tap a square, then choose white, black or a number"></div>
@@ -3480,7 +3480,7 @@ def build():
 <li><strong>Numbers count sides.</strong> A number from 0 to 3 inside a square says exactly how many of that square's four sides belong to the loop. Squares without a number can have any number of sides used.</li>
 <li><strong>Tap to play.</strong> Tap the gap between two dots to draw a line, tap again to swap it for an × (your note that the loop does not go there), and a third time to clear it. On a computer, right-click puts an × straight away.</li>
 </ol>
-<p>Have a Slitherlink puzzle from a book or app that will not come out? Type its numbers into the <a href="/slitherlink-solver/">Slitherlink solver</a>.</p>
+<p>Have a Slitherlink puzzle from a book or app that will not come out? Type its numbers into the <a href="/slitherlink-solver/">Slitherlink solver</a>. Want a loop puzzle without numbers? Try <a href="/masyu-unlimited/">Masyu Unlimited</a>, where white and black pearls decide the path.</p>
 
 <h2>Why play unlimited Slitherlink?</h2>
 <p>Slitherlink is one of the best-loved Japanese pencil puzzles, and it rewards a different kind of thinking from number-placing games such as sudoku. You are not filling squares; you are deciding which gaps a single fence runs through, and every line you draw has consequences at both of its ends. A small grid can be solved in a minute, while a 10×10 grid with few numbers can keep you busy over a long coffee. Puzzle books and apps usually give you one grid a day or ask for a subscription for more. Here every grid is generated on the spot and checked by our solver, so you can keep playing for as long as you like. Start on Easy, where many numbers are shown, move to Medium once you can finish without hints, and keep Hard and Expert for a longer session. Every grid has its own number in the address bar, so you can send a friend the same puzzle and compare times.</p>
@@ -4072,6 +4072,173 @@ def build():
           "url": DOMAIN + "/nurikabe-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}])
 
+    # ---------- Masyu unlimited ----------
+    myfaqs = [
+        ("What is Masyu Unlimited?", "Masyu Unlimited is a free page where you can play as many Masyu puzzles as you like. Every grid is made by our own generator when you ask for it and checked by our solver, so you never run out and every puzzle has exactly one answer."),
+        ("How do you play Masyu?", "Draw one closed loop that runs through the centres of the squares, moving only up, down, left and right. The loop may not cross or touch itself and must pass through every pearl. On a white pearl it goes straight and turns in the square just before or just after it; on a black pearl it turns and then goes straight for at least one more square on both sides."),
+        ("Does the loop have to visit every square?", "No. The loop has to pass through every pearl, but empty squares can be left out. Part of the challenge is working out which empty squares the loop skips."),
+        ("What does Masyu mean?", "Masyu is often explained as a play on a Japanese phrase about evil influence, and the puzzle is also known in English as Pearl or the white-and-black pearl puzzle. The rules are a general puzzle type that many books and apps print."),
+        ("Does every puzzle have exactly one answer?", "Yes. Before a grid is shown, our solver searches for a second loop and the grid is only kept when there is none, so you can always finish by logic without guessing."),
+        ("What is the difference between the levels?", "Easy is a 6×6 grid with extra pearls, Medium 7×7, Hard 8×8 and Expert 10×10 with as few pearls as the grid needs. The daily Masyu puzzle is a 7×7 grid that is the same for everyone each day."),
+        ("How do I draw on a phone?", "Put your finger on a square and slide to the next square to draw a line between them. Starting a drag on an existing line erases instead. A short tap between two squares cycles that piece through line, × and clear, which is handy for marking places the loop cannot go."),
+        ("Is there a Masyu solver?", "Yes. In the <a href=\"/masyu-solver/\">Masyu solver</a> you tap in the white and black pearls of any grid from 5×5 to 10×10 and see the whole loop, with a check that the answer is unique."),
+        ("Is this connected to a puzzle app or publisher?", "No. Unlimited Dailies is an independent website and is not affiliated with Nikoli or any app, newspaper or puzzle publisher. Every grid, the design and the text on this page are our own."),
+    ]
+    mygame_schema = {
+        "@context": "https://schema.org", "@type": ["VideoGame", "WebApplication"],
+        "name": "Masyu Unlimited", "url": DOMAIN + "/masyu-unlimited/",
+        "description": "Free unlimited Masyu puzzles: draw one loop through every white and black pearl. 6×6 to 10×10 grids, a daily puzzle, hints and undo.",
+        "applicationCategory": "GameApplication", "operatingSystem": "Any (web browser)",
+        "genre": ["Puzzle", "Logic puzzle"], "gamePlatform": "Web browser", "playMode": "SinglePlayer",
+        "isAccessibleForFree": True, "inLanguage": "en",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "publisher": {"@type": "Organization", "name": SITE, "url": DOMAIN}
+    }
+    mygame = """
+<div id="mgame" data-default="easy">
+  <div class="levels" role="group" aria-label="Choose difficulty">
+    <button type="button" data-level-btn="daily">Daily</button>
+    <button type="button" data-level-btn="easy">Easy</button>
+    <button type="button" data-level-btn="medium">Medium</button>
+    <button type="button" data-level-btn="hard">Hard</button>
+    <button type="button" data-level-btn="expert">Expert</button>
+  </div>
+  <div class="meta"><span data-puzzle-title>Loading…</span><span>⏱ <span data-timer>0:00</span></span></div>
+  <div class="slgrid mygrid"></div>
+  <p class="game-msg" aria-live="polite"></p>
+  <div class="ctrl">
+    <button type="button" data-action="undo">↶ Undo</button>
+    <button type="button" data-action="restart">Restart</button>
+    <button type="button" data-action="hint">💡 Hint</button>
+    <button type="button" data-action="new">New puzzle →</button>
+  </div>
+  <p class="stats" data-stats></p>
+</div>
+<div class="modal" id="win-modal" hidden role="dialog" aria-modal="true" aria-labelledby="win-title">
+  <div class="card">
+    <h2 id="win-title" style="margin-top:0">⚪ Loop closed!</h2>
+    <p data-win-text></p>
+    <a class="btn primary" data-next href="#" style="text-decoration:none;display:inline-block">Next puzzle</a>
+    <button type="button" class="btn" data-share>Share result</button>
+    <button type="button" class="btn" data-close>Close</button>
+    <p class="more-games">Try another game: <a href="/slitherlink-unlimited/">Slitherlink Unlimited</a> – another loop puzzle – <a href="/zip-unlimited/">Zip Unlimited</a> or <a href="/nurikabe-unlimited/">Nurikabe Unlimited</a>.</p>
+  </div>
+</div>
+"""
+    body = f"""
+<h1>Masyu Unlimited – Free Masyu Puzzle Online</h1>
+<p class="lead">Draw one closed loop through every pearl: go straight through white pearls, turn on black ones. Endless grids from 6×6 to 10×10, a daily puzzle, hints and undo – free, no sign-up.</p>
+{mygame}
+<div class="ad-slot"></div>
+<h2>How to play Masyu</h2>
+<ol>
+<li><strong>Draw one loop.</strong> The line runs from the centre of one square to the centre of the next, only up, down, left or right. In the end it must be a single closed loop that never crosses, branches or touches itself.</li>
+<li><strong>Visit every pearl.</strong> The loop must pass through every white and black circle. Empty squares may be used or left out.</li>
+<li><strong>White pearls: straight, then a turn.</strong> The loop goes straight through a white pearl, and it must turn in at least one of the two squares right before or right after it.</li>
+<li><strong>Black pearls: turn, then straight.</strong> The loop makes a 90° turn on a black pearl, and on both sides it goes straight for at least one more square before it may turn again.</li>
+<li><strong>Drag or tap.</strong> Slide from square to square to draw; start on a line to erase. Tap between two squares to cycle that piece through line, × (no line) and clear.</li>
+</ol>
+<p>Have a Masyu from a book or app that will not come out? Tap its pearls into the <a href="/masyu-solver/">Masyu solver</a>.</p>
+
+<h2>Why play unlimited Masyu?</h2>
+<p>Masyu has the shortest rule list of almost any logic puzzle – two kinds of circles and one loop – yet the deductions run surprisingly deep. Every pearl tells you something about its neighbours, and the single-loop rule ties distant parts of the grid together, so a move in one corner can settle a question on the other side. If you enjoy <a href="/slitherlink-unlimited/">Slitherlink</a> or the path drawing of <a href="/zip-unlimited/">Zip</a>, Masyu feels familiar but asks you to think about straight runs and turns rather than numbers. Puzzle books and apps give you a fixed set of grids; here each one is created on the spot and proved unique by our solver, so you can keep playing on any phone or computer. Start on Easy, where extra pearls make the loop easier to see, and move up as the patterns become second nature. Every grid has its own number in the address bar, so you can send a friend the same puzzle and compare times.</p>
+<ul>
+<li><strong>Four levels</strong>: Easy 6×6, Medium 7×7, Hard 8×8 and Expert 10×10, plus a daily 7×7.</li>
+<li><strong>Exactly one answer</strong> for every grid, checked by our solver before you see it.</li>
+<li><strong>A daily Masyu puzzle</strong> of our own, the same for everyone, with a streak and an archive.</li>
+<li><strong>Live checking</strong>: a pearl gets a red ring as soon as the loop breaks its rule, and so does any square with a branch.</li>
+<li><strong>Undo, restart and hints</strong> – a hint removes your first wrong line or draws a correct new piece of the loop.</li>
+<li><strong>Fast on any phone</strong>: grids are built in the background, so the page never freezes.</li>
+</ul>
+
+<h2>Masyu strategy: patterns that solve most grids</h2>
+<h3>1. Pearls on the edge</h3>
+<p>A white pearl on the outer edge cannot run across the edge, so it must run along it. A black pearl next to the edge cannot send a leg towards the edge, because the leg needs two squares of room – it has to point away from it. These are the easiest first moves on any grid.</p>
+<h3>2. Black pearls need room</h3>
+<p>Each leg of a black pearl covers two squares in a straight line. If there is only one square between a black pearl and the edge, or another pearl that cannot be passed straight, that direction is closed, so the leg must go the other way. Once you know one leg of a black pearl, you know two lines at once.</p>
+<h3>3. Two black pearls side by side</h3>
+<p>Two black pearls next to each other can never be joined directly, because the line between them would be a leg of only one square for each. Both pearls therefore send their legs away from each other along that row or column.</p>
+<h3>4. Three white pearls in a row</h3>
+<p>When three or more white pearls sit in a straight line, the loop cannot run straight through all of them, because the middle one would have no turn next to it. So each of them is crossed the other way, giving you a set of parallel lines.</p>
+<h3>5. White pearls next to a turn</h3>
+<p>If the loop already runs straight through a white pearl and continues straight on one side, it has to turn on the other side. Look for long straight lines through white pearls – the end of the run is forced.</p>
+<h3>6. Avoid small loops</h3>
+<p>The answer is one loop, so never close a smaller ring while pearls remain outside it. When two loose ends sit side by side, joining them is usually wrong; mark the gap with × and the line is forced elsewhere.</p>
+<h3>7. Use the × marks</h3>
+<p>Every square the loop enters has exactly two lines. When a square already has two, cross out its other sides; when a corner square has one line and only one free way out, the loop must take it. Marking × early keeps big grids under control.</p>
+
+<h2>Worked example</h2>
+<p>Picture a 6×6 grid with a black pearl in the bottom-right corner. It has to turn, and there is only one way to turn in a corner: up and left. Each leg is two squares long, so four pieces of the loop are drawn at once – along the bottom row and up the right-hand side. Now suppose a white pearl sits on the left edge. It cannot run sideways off the board, so it runs up and down along the edge. A black pearl in the top row cannot go up, so it goes down two squares and then left or right two squares; the white pearls nearby decide which. With these opening moves the remaining gaps are small, and the rule against small loops joins the pieces into one closed line. The same chain – corners, edges, then black-pearl legs – opens almost every grid on this page.</p>
+
+<h2>Daily Masyu archive</h2>
+<p>Past daily puzzles stay playable here. Archive puzzles count towards your stats; only today's puzzle extends your streak.</p>
+{game_archive(datetime.date(2026, 12, 18), "/masyu-unlimited/")}
+
+<h2>Frequently asked questions</h2>
+{faq_html(myfaqs)}
+<p class="disclaimer">Unlimited Dailies is an independent website. It is not affiliated with, sponsored by or endorsed by Nikoli or any app, newspaper, magazine or puzzle publisher. Masyu is a general puzzle type; every puzzle on this page is created by our own code.</p>
+"""
+    page("/masyu-unlimited/", "Masyu Unlimited – Free Masyu Puzzle Online",
+         "Play Masyu free and unlimited: draw one loop through every white and black pearl. 6×6 to 10×10 grids, a daily puzzle, hints and undo, no sign-up.",
+         body, f'<script src="/assets/masyu-core.js?v={V}"></script>\n<script src="/assets/masyu.js?v={V}"></script>', [mygame_schema, faq_schema(myfaqs)])
+
+    # ---------- Masyu solver ----------
+    mysofaqs = [
+        ("How do I enter my Masyu puzzle?", "Choose the grid size, then tap each square that holds a pearl: one tap makes a white pearl, a second tap a black pearl, a third tap clears it. Press Solve and the loop is drawn."),
+        ("Which puzzles can it solve?", "Any Masyu with the standard rules – one closed loop through square centres, straight through white pearls with a turn next to them, a turn on black pearls with straight legs of two squares – from 5×5 to 10×10."),
+        ("What if it says there is no answer?", "Then no single loop fits all the pearls you entered. Usually a pearl has the wrong colour or sits one square off. Compare each row with your puzzle from left to right."),
+        ("What if my puzzle has more than one answer?", "Published Masyu puzzles have exactly one answer. If your grid allows several, the solver shows one and tells you, which usually means a pearl is missing."),
+        ("Stuck on today's Masyu in an app? Can I use it for just a hint?", "Yes. Enter the pearls and press Show one piece instead of Solve: each press reveals a single piece of the loop, so you can copy one or two of the loop into your own grid, then carry on by yourself. The strategy patterns on the <a href=\"/masyu-unlimited/\">Masyu Unlimited</a> page explain why each piece is forced."),
+        ("Is my puzzle sent anywhere?", "No. The solver runs entirely in your browser, in the background so the page stays responsive. Nothing you enter is uploaded or stored."),
+    ]
+    body = """
+<h1>Masyu Solver – Draw the Loop Through Every Pearl</h1>
+<p class="lead">Tap in the white and black pearls of any Masyu grid, press Solve and see the whole loop – with a check that the answer is the only one.</p>
+<form id="msolver" class="card" autocomplete="off">
+  <p><label>Grid size: <select name="size"><option value="5">5×5</option><option value="6" selected>6×6</option><option value="7">7×7</option><option value="8">8×8</option><option value="9">9×9</option><option value="10">10×10</option></select></label></p>
+  <div class="slgrid" aria-label="Your Masyu puzzle: tap a square once for a white pearl, twice for a black pearl, three times to clear"></div>
+  <button class="btn primary" type="submit">Solve</button>
+  <button class="btn" type="button" data-step>Show one piece</button>
+  <button class="btn" type="button" data-example>Load example</button>
+  <button class="btn" type="button" data-clear>Clear</button>
+</form>
+<div id="msolver-out" aria-live="polite"></div>
+<div class="ad-slot"></div>
+
+<h2>Stuck on a Masyu? Three steps to the answer</h2>
+<ol>
+<li><strong>Pick the size</strong> of your grid – the number of squares in one row.</li>
+<li><strong>Tap in the pearls.</strong> One tap gives a white pearl, two taps a black pearl, three taps clear the square.</li>
+<li><strong>Press Solve</strong> to see the whole loop in blue, or <strong>Show one piece</strong> to reveal the loop one line at a time, starting next to a pearl, so you can keep solving the rest yourself.</li>
+</ol>
+
+<h2>How the solver works</h2>
+<p>The solver treats every connection between two neighbouring squares as a piece that is either in the loop, out of it or still unknown. It applies the rules again and again: a square in the loop has exactly two pieces, a pearl must be visited, a black pearl takes one piece across and one up or down and extends each leg by a second piece, and a white pearl takes two pieces in a straight line with a turn waiting on one side. It also refuses any piece that would close a small ring while other pearls are still outside. When the rules stop giving new pieces, it tries the most constrained piece both ways and backs out of contradictions. Grids up to 10×10 usually solve in well under a second, and the solver keeps searching for a second loop so it can tell you whether your puzzle is unique.</p>
+
+<h2>Worked example</h2>
+<p>Press <em>Load example</em> to fill a 6×6 grid of our own with seven white pearls and four black ones. The black pearl in the bottom-right corner can only turn up and left, so the loop runs two squares along the bottom row and two squares up the right edge. That bottom leg passes straight into the black pearl two squares to the left, which then turns upwards. The black pearl in the top row cannot go up, so it drops two squares and runs two squares to the right, and the white pearl on the left edge has to run straight up and down. Press Solve to check: the finished loop visits all eleven pearls, skips a few empty squares, and the solver confirms that this is the only answer.</p>
+
+<h2>Common mistakes when entering a puzzle</h2>
+<ul>
+<li><strong>Wrong colour.</strong> A white pearl entered as black changes the whole answer. Tap again to switch.</li>
+<li><strong>A pearl one square off.</strong> Count rows and columns carefully, especially on 9×9 and 10×10 grids.</li>
+<li><strong>Wrong grid size.</strong> Pick the size before tapping; changing it clears the grid.</li>
+</ul>
+
+<h2>Practise without the solver</h2>
+<p>The quickest way to need a solver less is to play. <a href="/masyu-unlimited/">Masyu Unlimited</a> has endless grids with exactly one answer each, from Easy 6×6 to Expert 10×10, plus a daily puzzle. If you like loop puzzles, the <a href="/slitherlink-solver/">Slitherlink solver</a> draws loops from number clues.</p>
+
+<h2>FAQ</h2>
+""" + faq_html(mysofaqs) + """
+<p class="disclaimer">Unofficial tool. Not affiliated with Nikoli or any app, newspaper, magazine or puzzle publisher. Masyu is a general puzzle type. The solver runs entirely in your browser; your puzzle is not sent anywhere.</p>
+"""
+    page("/masyu-solver/", "Masyu Solver – Free, Tap In Pearls, Get the Loop",
+         "Free Masyu solver: tap in the white and black pearls of any grid up to 10×10, press Solve and see the whole loop, with a check that it is unique.",
+         body, f'<script src="/assets/masyu-core.js?v={V}"></script>\n<script src="/assets/masyu-solver.js?v={V}"></script>',
+         [faq_schema(mysofaqs), {"@context": "https://schema.org", "@type": "WebApplication", "name": "Masyu Solver",
+          "url": DOMAIN + "/masyu-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}])
+
     # ---------- Home ----------
     launch = datetime.date(2026, 11, 21)
     today_n = (datetime.date.today() - launch).days + 1
@@ -4121,7 +4288,9 @@ def build():
   <a class="card" href="/hashi-solver/"><strong>Hashi Solver</strong><small>Place your islands and see every bridge drawn.</small></a>
   <a class="card" href="/slitherlink-unlimited/"><strong>Slitherlink Unlimited</strong><small>Join the dots into one closed loop so every number counts its sides. 5×5 to 10×10 & a daily.</small></a>
   <a class="card" href="/slitherlink-solver/"><strong>Slitherlink Solver</strong><small>Type your numbers to see the whole loop drawn.</small></a>
-  <a class="card" href="/nurikabe-unlimited/"><strong>Nurikabe Unlimited <span class="tag">New</span></strong><small>Shade the sea so every number sits in an island of its size – one connected sea, no 2×2 pools. 5×5 to 10×10 & a daily.</small></a>
+  <a class="card" href="/masyu-unlimited/"><strong>Masyu Unlimited <span class="tag">New</span></strong><small>Draw one loop through every pearl – straight through white, turn on black. 6×6 to 10×10 & a daily.</small></a>
+  <a class="card" href="/masyu-solver/"><strong>Masyu Solver</strong><small>Tap in your pearls to see the whole loop drawn.</small></a>
+  <a class="card" href="/nurikabe-unlimited/"><strong>Nurikabe Unlimited</strong><small>Shade the sea so every number sits in an island of its size – one connected sea, no 2×2 pools. 5×5 to 10×10 & a daily.</small></a>
   <a class="card" href="/nurikabe-solver/"><strong>Nurikabe Solver</strong><small>Type your numbers to see every island and the sea.</small></a>
   <a class="card" href="/hitori-unlimited/"><strong>Hitori Unlimited</strong><small>Shade the repeated numbers – shaded squares never touch, whites stay connected. 5×5 to 9×9 & a daily.</small></a>
   <a class="card" href="/hitori-solver/"><strong>Hitori Solver</strong><small>Type your grid to see which squares to shade.</small></a>
@@ -4147,7 +4316,7 @@ def build():
 <li><strong>Always solvable</strong> puzzles, with hints and undo.</li>
 <li><strong>Fast and private</strong> – everything runs in your browser.</li>
 </ul>
-<p>Right now you can play <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, the newest daily number-merge puzzle, <a href="/queens-unlimited/">Queens Unlimited</a>, the colour-region logic puzzle with one queen per row, column and region, <a href="/tango-unlimited/">Tango Unlimited</a>, the sun-and-moon balance grid, <a href="/zip-unlimited/">Zip Unlimited</a>, the one-line path puzzle, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, the 6×6 number grid, <a href="/patches-unlimited/">Patches Unlimited</a>, the rectangle-splitting puzzle, <a href="/pips-unlimited/">Pips Unlimited</a>, the domino logic puzzle, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, the equation-guessing maths game, <a href="/mathler-unlimited/">Mathler Unlimited</a>, the target-number maths puzzle, <a href="/digits-unlimited/">Digits Unlimited</a>, the reach-the-target numbers game, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, the cross-out-to-match-the-totals grid, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic fill-the-squares picture logic puzzle, <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, the KenKen-style maths grid, <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a>, sudoku with cage sums, <a href="/kakuro-unlimited/">Kakuro Unlimited</a>, the number crossword, <a href="/hashi-unlimited/">Hashi Unlimited</a>, the bridges puzzle, <a href="/futoshiki-unlimited/">Futoshiki Unlimited</a>, the greater-than/less-than grid, <a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a>, the building-heights logic grid, <a href="/light-up-unlimited/">Light Up Unlimited</a>, the Akari-style bulb puzzle, <a href="/slitherlink-unlimited/">Slitherlink Unlimited</a>, the draw-one-loop puzzle, <a href="/tents-unlimited/">Tents Unlimited</a>, the tents-and-trees campsite puzzle, <a href="/hitori-unlimited/">Hitori Unlimited</a>, the shade-the-repeats number grid, and <a href="/nurikabe-unlimited/">Nurikabe Unlimited</a>, the islands-and-sea shading puzzle – each with its own solver. More puzzle styles are on the way.</p>
+<p>Right now you can play <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, the newest daily number-merge puzzle, <a href="/queens-unlimited/">Queens Unlimited</a>, the colour-region logic puzzle with one queen per row, column and region, <a href="/tango-unlimited/">Tango Unlimited</a>, the sun-and-moon balance grid, <a href="/zip-unlimited/">Zip Unlimited</a>, the one-line path puzzle, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, the 6×6 number grid, <a href="/patches-unlimited/">Patches Unlimited</a>, the rectangle-splitting puzzle, <a href="/pips-unlimited/">Pips Unlimited</a>, the domino logic puzzle, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, the equation-guessing maths game, <a href="/mathler-unlimited/">Mathler Unlimited</a>, the target-number maths puzzle, <a href="/digits-unlimited/">Digits Unlimited</a>, the reach-the-target numbers game, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, the cross-out-to-match-the-totals grid, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic fill-the-squares picture logic puzzle, <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, the KenKen-style maths grid, <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a>, sudoku with cage sums, <a href="/kakuro-unlimited/">Kakuro Unlimited</a>, the number crossword, <a href="/hashi-unlimited/">Hashi Unlimited</a>, the bridges puzzle, <a href="/futoshiki-unlimited/">Futoshiki Unlimited</a>, the greater-than/less-than grid, <a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a>, the building-heights logic grid, <a href="/light-up-unlimited/">Light Up Unlimited</a>, the Akari-style bulb puzzle, <a href="/slitherlink-unlimited/">Slitherlink Unlimited</a>, the draw-one-loop puzzle, <a href="/tents-unlimited/">Tents Unlimited</a>, the tents-and-trees campsite puzzle, <a href="/hitori-unlimited/">Hitori Unlimited</a>, the shade-the-repeats number grid, <a href="/nurikabe-unlimited/">Nurikabe Unlimited</a>, the islands-and-sea shading puzzle, and <a href="/masyu-unlimited/">Masyu Unlimited</a>, the pearl loop puzzle – each with its own solver. More puzzle styles are on the way.</p>
 <h2 id="archive">Daily puzzle archive</h2>
 <p>Missed a day? Every daily puzzle we have published stays here. Pick a number to replay it – the ones you have solved on this device are ticked. Only today's puzzle counts towards your streak.</p>
 <ul class="archive" data-archive>{archive_html}</ul>
@@ -4183,7 +4352,7 @@ def build():
     # ---------- About / Contact / Privacy / Terms ----------
     page("/about/", "About Unlimited Dailies", "About Unlimited Dailies: free unlimited practice versions of popular daily puzzle games.", f"""
 <h1>About Unlimited Dailies</h1>
-<p>Unlimited Dailies is a small independent website that makes free, unlimited practice versions of popular daily puzzle styles. Our games are <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, a number-merge logic puzzle with a <a href="/sumbreak-solver/">solver</a> and a <a href="/how-to-play-sumbreak/">strategy guide</a>, <a href="/queens-unlimited/">Queens Unlimited</a>, a colour-region queen-placement puzzle with its own <a href="/queens-solver/">Queens solver</a>, <a href="/tango-unlimited/">Tango Unlimited</a>, a sun-and-moon binary grid with a <a href="/tango-solver/">Tango solver</a>, <a href="/zip-unlimited/">Zip Unlimited</a>, a numbered path puzzle with a <a href="/zip-solver/">Zip solver</a>, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, a 6×6 sudoku with a <a href="/mini-sudoku-solver/">Mini Sudoku solver</a>, <a href="/patches-unlimited/">Patches Unlimited</a>, a rectangle-splitting puzzle with a <a href="/patches-solver/">Patches solver</a>, <a href="/pips-unlimited/">Pips Unlimited</a>, a domino logic puzzle with a <a href="/pips-solver/">Pips solver</a>, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, an equation-guessing maths game with a <a href="/nerdle-solver/">Nerdle solver</a>, <a href="/mathler-unlimited/">Mathler Unlimited</a>, a target-number maths puzzle with a <a href="/mathler-solver/">Mathler solver</a>, <a href="/digits-unlimited/">Digits Unlimited</a>, a reach-the-target numbers game with a <a href="/digits-solver/">Digits solver</a>, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, a sum-grid puzzle with a <a href="/sumplete-solver/">Sumplete solver</a>, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic picture logic puzzle with a <a href="/nonogram-solver/">nonogram solver</a>, <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, a KenKen-style maths grid with a <a href="/calcudoku-solver/">calcudoku solver</a>, <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a>, sudoku with cage sums, with a <a href="/killer-sudoku-solver/">killer sudoku solver</a>, <a href="/kakuro-unlimited/">Kakuro Unlimited</a>, the number crossword, with a <a href="/kakuro-solver/">kakuro solver</a>, <a href="/hashi-unlimited/">Hashi Unlimited</a>, the bridges puzzle, with a <a href="/hashi-solver/">hashi solver</a>, <a href="/futoshiki-unlimited/">Futoshiki Unlimited</a>, the inequality grid, with a <a href="/futoshiki-solver/">futoshiki solver</a>, <a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a>, the building-heights puzzle, with a <a href="/skyscrapers-solver/">skyscrapers solver</a>, <a href="/light-up-unlimited/">Light Up Unlimited</a>, the Akari-style bulb puzzle, with a <a href="/light-up-solver/">Light Up solver</a>, <a href="/slitherlink-unlimited/">Slitherlink Unlimited</a>, the loop puzzle, with a <a href="/slitherlink-solver/">Slitherlink solver</a>, <a href="/tents-unlimited/">Tents Unlimited</a>, the tents-and-trees puzzle, with a <a href="/tents-solver/">Tents solver</a>, <a href="/hitori-unlimited/">Hitori Unlimited</a>, the shade-the-repeats puzzle, with a <a href="/hitori-solver/">Hitori solver</a>, and <a href="/nurikabe-unlimited/">Nurikabe Unlimited</a>, the islands-and-sea puzzle, with a <a href="/nurikabe-solver/">Nurikabe solver</a>.</p>
+<p>Unlimited Dailies is a small independent website that makes free, unlimited practice versions of popular daily puzzle styles. Our games are <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, a number-merge logic puzzle with a <a href="/sumbreak-solver/">solver</a> and a <a href="/how-to-play-sumbreak/">strategy guide</a>, <a href="/queens-unlimited/">Queens Unlimited</a>, a colour-region queen-placement puzzle with its own <a href="/queens-solver/">Queens solver</a>, <a href="/tango-unlimited/">Tango Unlimited</a>, a sun-and-moon binary grid with a <a href="/tango-solver/">Tango solver</a>, <a href="/zip-unlimited/">Zip Unlimited</a>, a numbered path puzzle with a <a href="/zip-solver/">Zip solver</a>, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, a 6×6 sudoku with a <a href="/mini-sudoku-solver/">Mini Sudoku solver</a>, <a href="/patches-unlimited/">Patches Unlimited</a>, a rectangle-splitting puzzle with a <a href="/patches-solver/">Patches solver</a>, <a href="/pips-unlimited/">Pips Unlimited</a>, a domino logic puzzle with a <a href="/pips-solver/">Pips solver</a>, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, an equation-guessing maths game with a <a href="/nerdle-solver/">Nerdle solver</a>, <a href="/mathler-unlimited/">Mathler Unlimited</a>, a target-number maths puzzle with a <a href="/mathler-solver/">Mathler solver</a>, <a href="/digits-unlimited/">Digits Unlimited</a>, a reach-the-target numbers game with a <a href="/digits-solver/">Digits solver</a>, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, a sum-grid puzzle with a <a href="/sumplete-solver/">Sumplete solver</a>, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic picture logic puzzle with a <a href="/nonogram-solver/">nonogram solver</a>, <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, a KenKen-style maths grid with a <a href="/calcudoku-solver/">calcudoku solver</a>, <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a>, sudoku with cage sums, with a <a href="/killer-sudoku-solver/">killer sudoku solver</a>, <a href="/kakuro-unlimited/">Kakuro Unlimited</a>, the number crossword, with a <a href="/kakuro-solver/">kakuro solver</a>, <a href="/hashi-unlimited/">Hashi Unlimited</a>, the bridges puzzle, with a <a href="/hashi-solver/">hashi solver</a>, <a href="/futoshiki-unlimited/">Futoshiki Unlimited</a>, the inequality grid, with a <a href="/futoshiki-solver/">futoshiki solver</a>, <a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a>, the building-heights puzzle, with a <a href="/skyscrapers-solver/">skyscrapers solver</a>, <a href="/light-up-unlimited/">Light Up Unlimited</a>, the Akari-style bulb puzzle, with a <a href="/light-up-solver/">Light Up solver</a>, <a href="/slitherlink-unlimited/">Slitherlink Unlimited</a>, the loop puzzle, with a <a href="/slitherlink-solver/">Slitherlink solver</a>, <a href="/tents-unlimited/">Tents Unlimited</a>, the tents-and-trees puzzle, with a <a href="/tents-solver/">Tents solver</a>, <a href="/hitori-unlimited/">Hitori Unlimited</a>, the shade-the-repeats puzzle, with a <a href="/hitori-solver/">Hitori solver</a>, <a href="/nurikabe-unlimited/">Nurikabe Unlimited</a>, the islands-and-sea puzzle, with a <a href="/nurikabe-solver/">Nurikabe solver</a>, and <a href="/masyu-unlimited/">Masyu Unlimited</a>, the pearl loop puzzle, with a <a href="/masyu-solver/">Masyu solver</a>.</p>
 <p>All puzzles are created by our own generator, and every board is checked to be solvable. The site is free to use and is supported by advertising.</p>
 <p>We are not affiliated with LinkedIn, Microsoft, The New York Times or any other game publisher. Game names are used only to describe the style of puzzle.</p>
 <p>Questions or ideas for the next game? <a href="/contact/">Contact us</a>.</p>
@@ -4243,7 +4412,7 @@ def build():
             ("/light-up-unlimited/", "1.0"), ("/light-up-solver/", "0.9"),
             ("/slitherlink-unlimited/", "1.0"), ("/slitherlink-solver/", "0.9"), ("/tents-unlimited/", "1.0"), ("/tents-solver/", "0.9"),
             ("/hitori-unlimited/", "1.0"), ("/hitori-solver/", "0.9"),
-            ("/nurikabe-unlimited/", "1.0"), ("/nurikabe-solver/", "0.9"),
+            ("/nurikabe-unlimited/", "1.0"), ("/nurikabe-solver/", "0.9"), ("/masyu-unlimited/", "1.0"), ("/masyu-solver/", "0.9"),
             ("/free-printable-puzzles/", "0.8"), ("/about/", "0.3"), ("/contact/", "0.3"), ("/privacy-policy/", "0.2"), ("/terms/", "0.2")]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{DOMAIN}{u}</loc><lastmod>{TODAY}</lastmod><priority>{p}</priority></url>\n" for u, p in urls)

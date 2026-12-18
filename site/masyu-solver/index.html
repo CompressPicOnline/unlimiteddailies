@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+  function gtag(){dataLayer.push(arguments);}
+</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-52WF64FM"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Masyu Solver – Free, Tap In Pearls, Get the Loop</title>
+<meta name="description" content="Free Masyu solver: tap in the white and black pearls of any grid up to 10×10, press Solve and see the whole loop, with a check that it is unique.">
+<link rel="canonical" href="https://unlimiteddailies.com/masyu-solver/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Unlimited Dailies">
+<meta property="og:title" content="Masyu Solver – Free, Tap In Pearls, Get the Loop">
+<meta property="og:description" content="Free Masyu solver: tap in the white and black pearls of any grid up to 10×10, press Solve and see the whole loop, with a check that it is unique.">
+<meta property="og:url" content="https://unlimiteddailies.com/masyu-solver/">
+<meta property="og:image" content="https://unlimiteddailies.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2f6fed">
+<meta name="monetag" content="c643b64e9fb0e1e28f59dc44caa0c5cc">
+<meta name="msvalidate.01" content="DCD9377743936F2F6B4B5754198E0DD4">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css?v=29">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "name": "Masyu Solver breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Unlimited Dailies", "item": "https://unlimiteddailies.com/"}, {"@type": "ListItem", "position": 2, "name": "Masyu Solver", "item": "https://unlimiteddailies.com/masyu-solver/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I enter my Masyu puzzle?", "acceptedAnswer": {"@type": "Answer", "text": "Choose the grid size, then tap each square that holds a pearl: one tap makes a white pearl, a second tap a black pearl, a third tap clears it. Press Solve and the loop is drawn."}}, {"@type": "Question", "name": "Which puzzles can it solve?", "acceptedAnswer": {"@type": "Answer", "text": "Any Masyu with the standard rules – one closed loop through square centres, straight through white pearls with a turn next to them, a turn on black pearls with straight legs of two squares – from 5×5 to 10×10."}}, {"@type": "Question", "name": "What if it says there is no answer?", "acceptedAnswer": {"@type": "Answer", "text": "Then no single loop fits all the pearls you entered. Usually a pearl has the wrong colour or sits one square off. Compare each row with your puzzle from left to right."}}, {"@type": "Question", "name": "What if my puzzle has more than one answer?", "acceptedAnswer": {"@type": "Answer", "text": "Published Masyu puzzles have exactly one answer. If your grid allows several, the solver shows one and tells you, which usually means a pearl is missing."}}, {"@type": "Question", "name": "Stuck on today's Masyu in an app? Can I use it for just a hint?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Enter the pearls and press Show one piece instead of Solve: each press reveals a single piece of the loop, so you can copy one or two of the loop into your own grid, then carry on by yourself. The strategy patterns on the <a href=\"/masyu-unlimited/\">Masyu Unlimited</a> page explain why each piece is forced."}}, {"@type": "Question", "name": "Is my puzzle sent anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The solver runs entirely in your browser, in the background so the page stays responsive. Nothing you enter is uploaded or stored."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Masyu Solver", "url": "https://unlimiteddailies.com/masyu-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="logo" href="/"><span>∞</span> Unlimited Dailies</a>
+<nav class="top"><a href="/sumbreak-unlimited/">Sumbreak</a><a href="/queens-unlimited/">Queens</a><a href="/tango-unlimited/">Tango</a><a href="/zip-unlimited/">Zip</a><a href="/mini-sudoku-unlimited/">Mini Sudoku</a><a href="/patches-unlimited/">Patches</a><a href="/pips-unlimited/">Pips</a><a href="/nerdle-unlimited/">Nerdle</a><a href="/mathler-unlimited/">Mathler</a><a href="/digits-unlimited/">Digits</a><a href="/sumplete-unlimited/">Sumplete</a><a href="/nonogram-unlimited/">Nonogram</a><a href="/calcudoku-unlimited/">Calcudoku</a><a href="/killer-sudoku-unlimited/">Killer Sudoku</a><a href="/kakuro-unlimited/">Kakuro</a><a href="/hashi-unlimited/">Hashi</a><a href="/futoshiki-unlimited/">Futoshiki</a><a href="/skyscrapers-unlimited/">Skyscrapers</a><a href="/light-up-unlimited/">Light Up</a><a href="/slitherlink-unlimited/">Slitherlink</a><a href="/tents-unlimited/">Tents</a><a href="/hitori-unlimited/">Hitori</a><a href="/nurikabe-unlimited/">Nurikabe</a><a href="/masyu-unlimited/">Masyu</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>Masyu Solver – Draw the Loop Through Every Pearl</h1>
+<p class="lead">Tap in the white and black pearls of any Masyu grid, press Solve and see the whole loop – with a check that the answer is the only one.</p>
+<form id="msolver" class="card" autocomplete="off">
+  <p><label>Grid size: <select name="size"><option value="5">5×5</option><option value="6" selected>6×6</option><option value="7">7×7</option><option value="8">8×8</option><option value="9">9×9</option><option value="10">10×10</option></select></label></p>
+  <div class="slgrid" aria-label="Your Masyu puzzle: tap a square once for a white pearl, twice for a black pearl, three times to clear"></div>
+  <button class="btn primary" type="submit">Solve</button>
+  <button class="btn" type="button" data-step>Show one piece</button>
+  <button class="btn" type="button" data-example>Load example</button>
+  <button class="btn" type="button" data-clear>Clear</button>
+</form>
+<div id="msolver-out" aria-live="polite"></div>
+<div class="ad-slot"></div>
+
+<h2>Stuck on a Masyu? Three steps to the answer</h2>
+<ol>
+<li><strong>Pick the size</strong> of your grid – the number of squares in one row.</li>
+<li><strong>Tap in the pearls.</strong> One tap gives a white pearl, two taps a black pearl, three taps clear the square.</li>
+<li><strong>Press Solve</strong> to see the whole loop in blue, or <strong>Show one piece</strong> to reveal the loop one line at a time, starting next to a pearl, so you can keep solving the rest yourself.</li>
+</ol>
+
+<h2>How the solver works</h2>
+<p>The solver treats every connection between two neighbouring squares as a piece that is either in the loop, out of it or still unknown. It applies the rules again and again: a square in the loop has exactly two pieces, a pearl must be visited, a black pearl takes one piece across and one up or down and extends each leg by a second piece, and a white pearl takes two pieces in a straight line with a turn waiting on one side. It also refuses any piece that would close a small ring while other pearls are still outside. When the rules stop giving new pieces, it tries the most constrained piece both ways and backs out of contradictions. Grids up to 10×10 usually solve in well under a second, and the solver keeps searching for a second loop so it can tell you whether your puzzle is unique.</p>
+
+<h2>Worked example</h2>
+<p>Press <em>Load example</em> to fill a 6×6 grid of our own with seven white pearls and four black ones. The black pearl in the bottom-right corner can only turn up and left, so the loop runs two squares along the bottom row and two squares up the right edge. That bottom leg passes straight into the black pearl two squares to the left, which then turns upwards. The black pearl in the top row cannot go up, so it drops two squares and runs two squares to the right, and the white pearl on the left edge has to run straight up and down. Press Solve to check: the finished loop visits all eleven pearls, skips a few empty squares, and the solver confirms that this is the only answer.</p>
+
+<h2>Common mistakes when entering a puzzle</h2>
+<ul>
+<li><strong>Wrong colour.</strong> A white pearl entered as black changes the whole answer. Tap again to switch.</li>
+<li><strong>A pearl one square off.</strong> Count rows and columns carefully, especially on 9×9 and 10×10 grids.</li>
+<li><strong>Wrong grid size.</strong> Pick the size before tapping; changing it clears the grid.</li>
+</ul>
+
+<h2>Practise without the solver</h2>
+<p>The quickest way to need a solver less is to play. <a href="/masyu-unlimited/">Masyu Unlimited</a> has endless grids with exactly one answer each, from Easy 6×6 to Expert 10×10, plus a daily puzzle. If you like loop puzzles, the <a href="/slitherlink-solver/">Slitherlink solver</a> draws loops from number clues.</p>
+
+<h2>FAQ</h2>
+<div class="faq"><details><summary>How do I enter my Masyu puzzle?</summary><p>Choose the grid size, then tap each square that holds a pearl: one tap makes a white pearl, a second tap a black pearl, a third tap clears it. Press Solve and the loop is drawn.</p></details><details><summary>Which puzzles can it solve?</summary><p>Any Masyu with the standard rules – one closed loop through square centres, straight through white pearls with a turn next to them, a turn on black pearls with straight legs of two squares – from 5×5 to 10×10.</p></details><details><summary>What if it says there is no answer?</summary><p>Then no single loop fits all the pearls you entered. Usually a pearl has the wrong colour or sits one square off. Compare each row with your puzzle from left to right.</p></details><details><summary>What if my puzzle has more than one answer?</summary><p>Published Masyu puzzles have exactly one answer. If your grid allows several, the solver shows one and tells you, which usually means a pearl is missing.</p></details><details><summary>Stuck on today's Masyu in an app? Can I use it for just a hint?</summary><p>Yes. Enter the pearls and press Show one piece instead of Solve: each press reveals a single piece of the loop, so you can copy one or two of the loop into your own grid, then carry on by yourself. The strategy patterns on the <a href="/masyu-unlimited/">Masyu Unlimited</a> page explain why each piece is forced.</p></details><details><summary>Is my puzzle sent anywhere?</summary><p>No. The solver runs entirely in your browser, in the background so the page stays responsive. Nothing you enter is uploaded or stored.</p></details></div>
+<p class="disclaimer">Unofficial tool. Not affiliated with Nikoli or any app, newspaper, magazine or puzzle publisher. Masyu is a general puzzle type. The solver runs entirely in your browser; your puzzle is not sent anywhere.</p>
+</div></main>
+<footer class="site"><div class="wrap">
+<p><a href="/">Home</a><a href="/sumbreak-unlimited/">Sumbreak Unlimited</a><a href="/sumbreak-solver/">Sumbreak Solver</a><a href="/how-to-play-sumbreak/">How to Play Sumbreak</a><a href="/queens-unlimited/">Queens Unlimited</a><a href="/queens-solver/">Queens Solver</a><a href="/tango-unlimited/">Tango Unlimited</a><a href="/tango-solver/">Tango Solver</a><a href="/zip-unlimited/">Zip Unlimited</a><a href="/zip-solver/">Zip Solver</a><a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a><a href="/mini-sudoku-solver/">Mini Sudoku Solver</a><a href="/patches-unlimited/">Patches Unlimited</a><a href="/patches-solver/">Patches Solver</a><a href="/pips-unlimited/">Pips Unlimited</a><a href="/pips-solver/">Pips Solver</a><a href="/nerdle-unlimited/">Nerdle Unlimited</a><a href="/nerdle-solver/">Nerdle Solver</a><a href="/mathler-unlimited/">Mathler Unlimited</a><a href="/mathler-solver/">Mathler Solver</a><a href="/digits-unlimited/">Digits Unlimited</a><a href="/digits-solver/">Digits Solver</a><a href="/sumplete-unlimited/">Sumplete Unlimited</a><a href="/sumplete-solver/">Sumplete Solver</a><a href="/nonogram-unlimited/">Nonogram Unlimited</a><a href="/nonogram-solver/">Nonogram Solver</a><a href="/calcudoku-unlimited/">Calcudoku Unlimited</a><a href="/calcudoku-solver/">Calcudoku Solver</a><a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a><a href="/killer-sudoku-solver/">Killer Sudoku Solver</a><a href="/kakuro-unlimited/">Kakuro Unlimited</a><a href="/kakuro-solver/">Kakuro Solver</a><a href="/hashi-unlimited/">Hashi Unlimited</a><a href="/hashi-solver/">Hashi Solver</a><a href="/futoshiki-unlimited/">Futoshiki Unlimited</a><a href="/futoshiki-solver/">Futoshiki Solver</a><a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a><a href="/skyscrapers-solver/">Skyscrapers Solver</a><a href="/light-up-unlimited/">Light Up Unlimited</a><a href="/light-up-solver/">Light Up Solver</a><a href="/slitherlink-unlimited/">Slitherlink Unlimited</a><a href="/slitherlink-solver/">Slitherlink Solver</a><a href="/tents-unlimited/">Tents Unlimited</a><a href="/tents-solver/">Tents Solver</a><a href="/hitori-unlimited/">Hitori Unlimited</a><a href="/hitori-solver/">Hitori Solver</a><a href="/nurikabe-unlimited/">Nurikabe Unlimited</a><a href="/nurikabe-solver/">Nurikabe Solver</a><a href="/masyu-unlimited/">Masyu Unlimited</a><a href="/masyu-solver/">Masyu Solver</a><a href="/free-printable-puzzles/">Free Printable Puzzles</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></p>
+<p>© 2026 Unlimited Dailies. Free, unofficial practice puzzles. Not affiliated with, endorsed by or connected to LinkedIn Corporation, Microsoft, The New York Times Company or the makers of Nerdle or Mathler. "Sumbreak", "Queens", "Tango", "Zip", "Mini Sudoku", "Patches", "Pips", "Nerdle", "Mathler" and "Digits" are used only to describe puzzle styles.</p>
+</div></footer>
+<script src="/assets/masyu-core.js?v=29"></script>
+<script src="/assets/masyu-solver.js?v=29"></script><script>
+/* Monetag vignette: loaded a few seconds after the page opens so the first view is never blocked.
+   Vignette ads only appear when the visitor follows a link (e.g. "Next puzzle" after a win),
+   never in the middle of a game. */
+(function(){var load=function(){var s=document.createElement('script');s.dataset.zone='12312406';s.src='https://n6wxm.com/vignette.min.js';s.async=true;document.body.appendChild(s);};
+if(document.readyState==='complete')setTimeout(load,4000);else window.addEventListener('load',function(){setTimeout(load,4000);});})();
+</script>
+</body>
+</html>

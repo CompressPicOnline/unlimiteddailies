@@ -304,3 +304,20 @@ Gap list 2026-12-15:
 - (a) They have, we lacked: a data-backed "good first guess" answer on the solver → **closed today**: new FAQ + JSON-LD on /nerdle-solver/ with our own scoring of 400+ openers against all 65,704 8-square equations (2×67=134 leaves ~306 on average vs 12+35=47 ~634). /nerdle-solver/ title now starts with "Nerdle Solver" (Bing pos 8.5, Google 27).
 - (b) We are better: real candidate list + count, step-by-step, uniqueness of our numbers, valid FAQ JSON-LD, no duplicate host.
 - (c) Nobody does well: free Hitori solver with a uniqueness check → launched today with Hitori Unlimited.
+
+## 2026-12-18 check (main run, Friday)
+
+Search Console (28 days to 16 Dec): "mathler answer today" /mathler-solver/ pos 9.6 (103 impr, 2 clicks; 15 Dec 9.7); "sumbreak unlimited" /sumbreak-unlimited/ 10.6 (84 impr, 2 clicks; was 11.0) + home 11.3 (68, refocused 15 Dec); "nerdle answer" www 10.6 / 21.8; "nerdle unlimited" 7.0 www / 8.8; "sumplete unlimited" 7.3 (26 impr, 0 clicks); "digits solver" 4.9 (1 click); "how to play sumbreak" 5.5; "nerdle solver" 22.7 (26.7).
+
+| Keyword | Our pos today vs last | Non-official sites above us (WebSearch, not Google) | Likely reasons |
+|---|---|---|---|
+| sumplete unlimited | 7.3 (8.2) | hahagames.com/game/sumplete | big game-portal domain, "Play Online for Free" title; page itself thin |
+| sumbreak unlimited | 10.6 (11.0) | engine returned no Sumbreak sites | EMD competitors, older pages |
+| masyu online / masyu solver (new) | – (new page) | krazydad.com/masyu, puzzlemadness.co.uk, logic-puzzles-online (kinsta) masyu solver, App Store apps | old puzzle domains; solver site has Next-move button |
+
+Fetched 18 Dec: **hahagames.com/game/sumplete** – title "Sumplete ➗ Play Online for Free on HahaGames"; H1 "Sumplete"; H2 How to play / Controls / Features / Games like Sumplete; ~200–250 words own text; no FAQ, no levels count, no hints/undo/daily; www vs bare canonical. **logic-puzzles-online…/tools/masyu-solver/** – H1 "Masyu Solver Online"; H2 What is / How to use / Rules / Next move logic / Impossible or ambiguous / FAQ; ~700 words; 5 FAQs (next move, sizes, entering pearls, every cell used?, multiple solutions); 4×4–10×10; Solve/Check/Next move buttons.
+
+Gap list 2026-12-18:
+- (a) They have, we lacked: a "next move" style partial reveal on a Masyu solver → **closed today**: "Show one piece" button on /masyu-solver/ (reveals the loop one line at a time, starting next to a pearl) + step text + FAQ/JSON-LD updated. "Does the loop have to visit every square?" FAQ on /masyu-unlimited/.
+- (b) We are better: Sumplete – real levels, daily, archive, hints, undo, share, 600+ words + FAQ JSON-LD vs a thin portal page; Masyu – playable unlimited game + solver with uniqueness check on one site.
+- (c) Nobody does well: free unlimited Masyu in the browser with proven-unique grids and a daily → launched today.
