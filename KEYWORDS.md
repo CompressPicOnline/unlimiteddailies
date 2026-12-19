@@ -111,3 +111,15 @@ Recheck sumbreak unlimited + mathler unlimited on Monday 21 Dec.
 ## 2026-12-18 (daily, Section 4)
 - "akari puzzle solver" /light-up-solver/ pos 14.2 (4 impr) → worked into the lead ("A free Akari puzzle solver …"). No other page targets it.
 - Masyu pages launched: /masyu-unlimited/ targets "masyu unlimited / masyu online / masyu game"; /masyu-solver/ targets "masyu solver / answer / help".
+
+## Top pages push (Section 2T, 1-month challenge from 19 Dec 2026)
+28-day ranking (20 Nov–18 Dec, Search Console), page – impressions / pos / CTR:
+- /nerdle-solver/ 560 / 31.9 / 0.2% · /mathler-solver/ 497 / 10.6 / 1.8% · /sumbreak-unlimited/ 195 / 11.2 / 5.1% · /skyscrapers-unlimited/ 162 / 9.4 / 0% (mostly junk "<verb> skyscraper online" queries) · /sumbreak-solver/ 132 / 9.9 / 0% · /how-to-play-sumbreak/ 132 / 10.2 / 2.3% · /nerdle-unlimited/ 85 / 13.3 / 1.2% · /sumplete-unlimited/ 82 / 15.4 / 0% · /tango-solver/ 67 / 18.2 / 9% · /digits-solver/ 88 / 18.1 / 1.1%
+- 2026-12-19: /nerdle-solver/ (pos 31.9, CTR 0.2%; "nerdle answer today" 35 imp pos 35, "nerdle hint/clue today" ~90 imp pos 33–57) → new spoiler-free "Just a hint, please" button (= position, signs used, certain squares, computed over all remaining equations), hints section, 3 FAQs (today's answer → solver, hint without answer, colour meanings), stuck box mentions hints. Title kept (pos >15; changed 16 Dec).
+- 2026-12-19: /sumbreak-solver/ (pos 9.9, CTR 0%; "sumbreak answer" 6 imp pos 19, "todays sumbreak" 5 pos 16, "sumbreak solver" 6 pos 14) → CTR title "Today's Sumbreak Answer & Hints – Free Sumbreak Solver" + new meta, stuck box at top, "Sumbreak hints for today's board" section, hint FAQ.
+- Internal links 19 Dec: home "Popular puzzles" block (Nerdle solver, Mathler solver, Sumbreak Unlimited, Sumbreak solver, Skyscrapers Unlimited); Nerdle solver ← Mathler Unlimited, Digits solver; Sumbreak solver ← Sumplete Unlimited.
+- Skipped today: /mathler-solver/ (title + top box changed 16 Dec, wait for data); /sumbreak-unlimited/ (title/meta changed 14 Dec).
+
+## 2026-12-19 (daily, Section 4)
+- /mathler-unlimited/: "mathler" pos 23 (6 imp), "mathler unlimited" pos 7 → FAQ "How do you play the Mathler game?"
+- /pips-unlimited/: "pips game unlimited" pos 24 (4 imp) → FAQ "Can I play the Pips game unlimited times?"

@@ -4,9 +4,9 @@
   var N = window.NerdleCore, form = document.getElementById('nsolver');
   if (!N || !form) return;
   var out = document.getElementById('nsolver-out'), rowsEl = form.querySelector('.nsrows'), input = form.elements.guess;
-  var SHOW = { '*': '×', '/': '÷' }, guesses = [], worker = null, reqId = 0;
+  var SHOW = { '*': '×', '/': '÷', '-': '−' }, guesses = [], worker = null, reqId = 0, lastHint = null;
   try { worker = new Worker('/assets/nerdle-worker.js' + (document.currentScript ? document.currentScript.src.replace(/^[^?]*/, '') : '')); } catch (e) { worker = null; }
-  function show(s) { return s.replace(/[*\/]/g, function (c) { return SHOW[c]; }); }
+  function show(s) { return s.replace(/[*\/-]/g, function (c) { return SHOW[c]; }); }
   function len() { return +form.elements.len.value; }
   function norm(s) { return s.replace(/\s/g, '').replace(/[x×X]/g, '*').replace(/[÷:]/g, '/'); }
 
@@ -36,8 +36,9 @@
       var h = '<div class="card"><p><strong>' + d.count + '</strong> of ' + d.total + ' possible equations still fit.</p>';
       if (d.count === 1) h += '<p class="ok" style="font-size:1.4rem;font-weight:800">Answer: ' + show(d.best) + '</p>';
       else h += '<p>Best next guess: <strong style="font-size:1.2rem">' + show(d.best) + '</strong> <button type="button" class="btn" data-use="' + d.best + '">Use it</button></p>' +
+        '<p><button type="button" class="btn" data-hint>Just a hint, please</button></p><ol class="nshints"></ol>' +
         '<details><summary>Show the possible answers' + (d.count > 60 ? ' (first 60)' : '') + '</summary><p class="nslist">' + d.list.map(show).join(' · ') + '</p></details>';
-      out.innerHTML = h + '</div>';
+      out.innerHTML = h + '</div>'; lastHint = d.hint;
     };
     worker.postMessage({ id: id, len: len(), guesses: guesses });
   }
@@ -57,5 +58,19 @@
     var g = guesses[+b.getAttribute('data-r')], i = +b.getAttribute('data-i');
     g.fb[i] = (g.fb[i] + 1) % 3; draw();
   });
-  out.addEventListener('click', function (e) { var b = e.target.closest('[data-use]'); if (b) { add(b.getAttribute('data-use')); } });
+  function hintText(k) {
+    var h = lastHint, j = function (a) { return a.map(show).join(' and '); };
+    if (k === 0) return 'The = sign is in square ' + h.eq.join(' or ') + '.';
+    if (k === 1) return h.all.length ? 'The answer uses ' + j(h.all) + (h.any.length > h.all.length ? ' (and maybe another sign).' : '.') : 'The answer uses one or more of these signs: ' + h.any.map(show).join(', ') + '.';
+    if (k - 2 < h.fixed.length) return 'Square ' + h.fixed[k - 2][0] + ' is ' + show(h.fixed[k - 2][1]) + '.';
+    return 'No more safe hints – play the best next guess above, or open the list of possible answers.';
+  }
+  out.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-use]'); if (b) { add(b.getAttribute('data-use')); return; }
+    if (e.target.closest('[data-hint]') && lastHint) {
+      var ol = out.querySelector('.nshints'), k = ol.children.length, li = document.createElement('li');
+      li.textContent = hintText(k); ol.appendChild(li);
+      if (k - 2 >= lastHint.fixed.length) e.target.closest('[data-hint]').disabled = true;
+    }
+  });
 })();

@@ -8,7 +8,7 @@ SITE = "Unlimited Dailies"
 EMAIL = "contact@unlimiteddailies.com"
 TODAY = datetime.date.today().isoformat()
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
-V = "29"  # bump to bust asset cache
+V = "30"  # bump to bust asset cache
 INDEXNOW_KEY = "3753766b9ea89f1d1682ceed22f858eb"  # IndexNow key file served at /<key>.txt
 
 NAV = [("/sumbreak-unlimited/", "Sumbreak"), ("/queens-unlimited/", "Queens"), ("/tango-unlimited/", "Tango"), ("/zip-unlimited/", "Zip"), ("/mini-sudoku-unlimited/", "Mini Sudoku"), ("/patches-unlimited/", "Patches"), ("/pips-unlimited/", "Pips"), ("/nerdle-unlimited/", "Nerdle"), ("/mathler-unlimited/", "Mathler"), ("/digits-unlimited/", "Digits"), ("/sumplete-unlimited/", "Sumplete"), ("/nonogram-unlimited/", "Nonogram"), ("/calcudoku-unlimited/", "Calcudoku"), ("/killer-sudoku-unlimited/", "Killer Sudoku"), ("/kakuro-unlimited/", "Kakuro"), ("/hashi-unlimited/", "Hashi"), ("/futoshiki-unlimited/", "Futoshiki"), ("/skyscrapers-unlimited/", "Skyscrapers"), ("/light-up-unlimited/", "Light Up"), ("/slitherlink-unlimited/", "Slitherlink"), ("/tents-unlimited/", "Tents"), ("/hitori-unlimited/", "Hitori"), ("/nurikabe-unlimited/", "Nurikabe"), ("/masyu-unlimited/", "Masyu")]
@@ -429,13 +429,14 @@ def build():
         ("Why does the solver say there is no solution?", "Usually one number was typed in the wrong cell or a wildcard is missing. On boards without wildcards, all the numbers add up to a power of two such as 64, 128, 256 or 512 – a quick way to check your typing."),
         ("Does the solver handle the ×2 and +3 wildcard tiles?", "Yes. Type a wildcard as x2, ×2 or +3 (or use the wildcard buttons under the grid). The solver knows that a wildcard can merge with any neighbouring number and that two wildcards cannot merge with each other."),
         ("What board sizes are supported?", "Every size from 3×3 up to 6×6, including rectangular boards such as 4×5 and 5×6. Leave empty or dead spots blank."),
-        ("Can I see just one hint instead of the whole answer?", "Yes. After you press Solve, only the first merge is shown. Press Show next step to reveal one more merge at a time, or Show all steps for the full answer."),
+        ("Can I get a Sumbreak hint for today without seeing the whole answer?", "Yes. After you press Solve, only the first merge is shown. Press Show next step to reveal one more merge at a time, or Show all steps for the full answer."),
         ("Does the solver work for unlimited puzzles too?", "Yes. It works for any board that follows the merge rules: identical numbers that touch up, down, left or right combine into their sum, and wildcards change any number they touch."),
+        ("Is there a Sumbreak hint that works on every board?", "Yes: count the smallest number. If there is an odd number of 1s (or of whatever the smallest tile is) and no wildcard, the board cannot be finished, so check your earlier merges. Also look for a small number that touches nothing it can merge with – that tile has to move first or it will be stranded."),
         ("Is using the solver cheating?", "That is up to you. Many players only reveal the first step or two, then finish the puzzle themselves. If you want practice instead, play our unlimited boards."),
     ]
     body = f"""
 <h1>Sumbreak Solver – Today's Sumbreak Answer, Step by Step</h1>
-<p class="lead">Stuck on the daily Sumbreak puzzle? Type the board below – wildcards included – and get every merge in the right order, one hint at a time if you prefer.</p>
+<div class="stuck"><strong>Stuck on today's Sumbreak?</strong> Type your board below and get the answer in seconds – a single hint first, or every merge in the right order. Free, wildcards included, no sign-up.</div>
 <form id="solver" class="card" autocomplete="off">
   <label>Board size:
     <select name="size"><option>3x3</option><option>3x4</option><option>4x3</option><option>4x4</option><option>4x5</option><option>5x4</option><option>5x5</option><option>5x6</option><option>6x5</option><option>6x6</option></select>
@@ -456,6 +457,16 @@ def build():
 <li><strong>Copy the tiles</strong> row by row. Numbers go in as they are; wildcard tiles go in as x2 or +3 – the buttons under the grid make this quick on a phone. If you have already made some merges, just enter what is left and leave the empty squares blank.</li>
 <li><strong>Press Solve</strong> and reveal one step at a time, or the whole answer at once. Each step shows a small picture of the board with the two tiles to merge highlighted.</li>
 </ol>
+
+<h2>Sumbreak hints for today's board – before you use the solver</h2>
+<p>If you would rather crack today's puzzle yourself, try these checks first. They work on every board, official or unlimited:</p>
+<ul>
+<li><strong>Add up the board.</strong> Without wildcards the total is always a power of two – 64, 128, 256 or 512 – and that is the number your last tile will show.</li>
+<li><strong>Find the loneliest small tile.</strong> A 2 whose only neighbours are bigger numbers and dead spots must be helped first: something has to become a 2 next to it, or a wildcard has to reach it.</li>
+<li><strong>Count pairs.</strong> Each value needs a partner. Three 4s mean one of them must wait until another 4 is made from two 2s.</li>
+<li><strong>Do not split the board.</strong> Every merge leaves a dead spot. Avoid merges that cut a group of tiles off from the rest.</li>
+</ul>
+<p>Still stuck? Enter the board above and press <em>Solve</em>. Only the first merge is shown, so you can take one hint and carry on by yourself.</p>
 
 <h2>How the Sumbreak solver works</h2>
 <p>The solver tries merges the same way you would, but much faster. It starts with the smallest numbers, because those are the tiles most likely to get stranded, and skips any position that cannot be finished – for example when a dead spot splits the board in two, or when an odd number of the smallest tile is left. As soon as it finds an order of merges that ends in one tile, it shows you the full path.</p>
@@ -479,8 +490,8 @@ def build():
 {faq_html(sfaqs)}
 <p class="disclaimer">Unofficial tool. Not affiliated with LinkedIn. The solver runs entirely in your browser; the numbers you type are not sent anywhere.</p>
 """
-    page("/sumbreak-solver/", "Sumbreak Solver – Today's Answer, Free & Step by Step",
-         "Stuck on today's Sumbreak? Type your board (×2 and +3 wildcards too) and get the answer free, one merge at a time or all at once. 3×3 to 6×6, no sign-up.",
+    page("/sumbreak-solver/", "Today's Sumbreak Answer & Hints – Free Sumbreak Solver",
+         "Stuck on today's Sumbreak? Type your board and get the solution in seconds – one hint at a time or every merge at once. Wildcards and 3×3 to 6×6 boards.",
          body, f'<script src="/assets/core.js?v={V}"></script>\n<script src="/assets/solver.js?v={V}"></script>',
          [faq_schema(sfaqs), {"@context": "https://schema.org", "@type": "WebApplication", "name": "Sumbreak Solver",
           "url": DOMAIN + "/sumbreak-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
@@ -1295,6 +1306,7 @@ def build():
     # ---------- Pips unlimited ----------
     dfaqs_p = [
         ("What is Pips Unlimited?", "Pips Unlimited is a free practice version of the Pips domino logic puzzle. Place every domino from the tray on the board so that each coloured region meets its condition – a total, a less-than or more-than limit, all equal or all different. Our own generator builds every board, so you can play as many as you like instead of one a day."),
+        ("Can I play the Pips game unlimited times?", "Yes. The official Pips gives you one set of puzzles a day, but here every New game button deals a fresh domino board, from Easy with 5 dominoes up to Expert with 12. There is no daily limit, no account and no app to install, and each board still has exactly one answer."),
         ("Is this the official New York Times Pips game?", "No. Unlimited Dailies is an independent website and is not connected to The New York Times. We only use the general rules of this domino-placement puzzle style; every board, colour and drawing on this page is our own, and nothing is copied from the official puzzle."),
         ("What do the region labels mean?", "A plain number means the pips in that region must add up to exactly that number. A label like <5 means the total must be less than 5, and >8 means more than 8. = means every square in the region shows the same number of pips, and ≠ means every square shows a different number. Grey squares without a label are free: any pips can go there."),
         ("How do I place and turn a domino?", "Tap a domino in the tray to pick it up, then tap the square where its left (or top) half should go – the other half goes to the right of it. Tap the picked domino again, or press R, to turn it: it cycles through across, down, flipped across and flipped down. Tap a domino on the board to take it back."),
@@ -1579,12 +1591,15 @@ def build():
         ("Which equations does the solver know?", "Every equation that follows the standard rules: digits and + − × ÷ on the left, one = sign, a single whole number on the right, no leading zeros, no minus sign in front of a number and only whole-number division. It builds that list itself in your browser; nothing is downloaded from another site."),
         ("Where does the = sign go in an 8-square Nerdle?", "Always in the 5th, 6th or 7th square, because the answer after it has one, two or three digits. Our solver counted every valid 8-square equation: 53,495 of 65,704 (about 81%) have = in the 7th square, 10,891 in the 6th and only 1,318 in the 5th. So if your first guess shows = in grey or orange, move it to one of the other two squares – the solver does this check for you."),
         ("What is a good first guess in Nerdle?", "Pick an equation with eight different characters and a × sign, because a repeated digit tests nothing new. We scored over 400 opening equations against all 65,704 valid 8-square equations our solver knows. The best, 2×67=134, leaves on average about 306 equations after its colours; 4×92=368 and 7×52=364 leave about 315. The popular 12+35=47 leaves about 634, and 98−76=22, which repeats the 2, leaves about 1,150. After the first guess, the solver's best-next-guess button takes over."),
+        ("What is today's Nerdle answer?", "We do not publish the official answer – it changes every day and it is the publisher's puzzle. Instead, type the guesses you have already made and their colours into the solver above. It works out the answer from your own clues, usually in two or three guesses, and it can give you hints first if you would rather not see the whole answer."),
+        ("Can I get a Nerdle hint for today without the answer?", "Yes. Enter your guesses, press Find the answer and then Just a hint, please. Each press reveals one more clue: first where the = sign is, then which signs the equation uses, then one square that is certain. You can stop as soon as you see the solution yourself."),
+        ("What do the colours mean in Nerdle?", "Green means the character is in the right square. The second colour – purple in the original game, orange in our solver – means the character is in the equation but in another square. Black or grey means it is not in the equation at all (or not again, for a repeated character). Use our orange wherever your game shows the 'right character, wrong square' colour."),
         ("Which lengths are supported?", "6, 7 and 8 squares – the short mini format, the 7-square format and the classic 8-square format."),
         ("Is my game sent anywhere?", "No. The solver runs completely in your browser. The guesses you type are not uploaded or stored."),
     ]
     body = """
 <h1>Nerdle Solver – Find Today's Nerdle Answer From Your Clues</h1>
-<div class="stuck"><strong>Stuck on today's Nerdle?</strong> Enter your guesses and their colours below and get the answer to today's classic 8-square Nerdle in seconds. Free, no sign-up.</div>
+<div class="stuck"><strong>Stuck on today's Nerdle?</strong> Enter your guesses and their colours below and get a hint or the full answer to today's classic 8-square Nerdle in seconds. Free, no sign-up.</div>
 <form id="nsolver" class="card" autocomplete="off" style="--nl:8">
   <label>Length:
     <select name="len"><option value="6">6 squares (mini)</option><option value="7">7 squares</option><option value="8" selected>8 squares (classic)</option></select>
@@ -1606,6 +1621,15 @@ def build():
 <li><strong>Enter your guesses.</strong> Type the first equation you played and press Add guess. Tap each square until its colour matches your game, then add your next guess the same way.</li>
 <li><strong>Press Find the answer.</strong> You see how many equations are still possible, the best guess to play next and a list of the candidates. When only one is left, the solver shows it as the answer.</li>
 </ol>
+
+<h2>Today's Nerdle hints – without spoiling the answer</h2>
+<p>Many players do not want the answer handed to them; they want a nudge. After you press <em>Find the answer</em>, press <strong>Just a hint, please</strong> and the solver reveals one clue at a time, worked out from every equation that still fits your colours:</p>
+<ol>
+<li><strong>Where the = sign is.</strong> Once you know that, you know how many digits the result has, which is often the biggest step.</li>
+<li><strong>Which signs the equation uses</strong> – for example "the answer uses × and −". That rules out whole families of equations at once.</li>
+<li><strong>One square that is certain</strong>, then another, but only squares you have not already turned green.</li>
+</ol>
+<p>Hints never guess: a hint only appears when it is true for every remaining equation. If no square is certain yet, the solver tells you so and you can play its best next guess instead. You stay in charge of how much you see, from a single hint to the full answer.</p>
 
 <h2>How the Nerdle solver works</h2>
 <p>There are only so many true equations of a given length. For 8 squares the solver writes out every one of them – a little over 65,000 under the standard rules – in a background thread so the page stays responsive. Then it replays each of your guesses against every candidate: if the candidate had been the answer, would your guess have produced exactly the colours you entered? Candidates that would have produced different colours are thrown away.</p>
@@ -1633,6 +1657,7 @@ def build():
     mfaqs = [
         ("What is Mathler Unlimited?", "Mathler Unlimited is a free, unofficial practice version of the Mathler-style maths puzzle. You are given a target number and six tries to find the hidden calculation that makes it, such as 3×12+5 for 41. After each guess the squares change colour to show which digits and signs are in the right place. Every puzzle is made by our own generator, so you never run out."),
         ("Is this the official Mathler game?", "No. Unlimited Dailies is an independent website and has no connection to the makers of Mathler. We only use the general idea of finding a calculation for a target number with colour feedback; the puzzles, colours, keyboard and text here are our own."),
+        ("How do you play the Mathler game?", "You see a target number, for example 41. Type a calculation that fills every square and equals the target, such as 3×12+5, and press Enter. The squares then turn green, orange or grey to show which digits and signs are right. Use those clues to change your next guess; you have six tries. In Mathler Unlimited you can start a new target as soon as you finish."),
         ("How is Mathler different from Nerdle?", "In <a href=\"/nerdle-unlimited/\">Nerdle Unlimited</a> you must find a whole equation, including the result and the = sign, without knowing the answer. Here the result is given: you only type the left-hand side, and every guess has to equal the target. Knowing the target changes the strategy completely – you reason from the number backwards."),
         ("What counts as a valid guess?", "A guess must fill every square, use digits and at least one of + − × ÷, and come out exactly to the target. Numbers cannot start with a zero, there are no minus signs in front of numbers and division must give a whole number."),
         ("Is 12×3+5 accepted if the answer is 3×12+5?", "Yes. If your guess uses exactly the same digits and signs as the answer and still equals the target, it counts as solved and every square turns green. Swapping the order of a sum or product does not cost you the puzzle."),
@@ -1674,7 +1699,7 @@ def build():
 <p>Already playing a target-number puzzle somewhere else and stuck? Enter the target and your guesses in the <a href="/mathler-solver/">Mathler solver</a>.</p>
 
 <h2>Why practise with unlimited puzzles?</h2>
-<p>With one puzzle a day you see perhaps thirty targets a month. The skills that make the game easy – splitting a number into a product plus a small correction, spotting which square must hold a sign, knowing when a division is possible – come from seeing hundreds of targets. Here you can play as many as you like, start on the short 5-square board, and move up to 8 squares when 6 feels routine. It also works well as a short mental-maths warm-up for students: each puzzle takes two or three minutes and practises order of operations without feeling like homework. If you would rather build the calculation step by step from a set of given numbers, try <a href="/digits-unlimited/">Digits Unlimited</a>.</p>
+<p>With one puzzle a day you see perhaps thirty targets a month. The skills that make the game easy – splitting a number into a product plus a small correction, spotting which square must hold a sign, knowing when a division is possible – come from seeing hundreds of targets. Here you can play as many as you like, start on the short 5-square board, and move up to 8 squares when 6 feels routine. It also works well as a short mental-maths warm-up for students: each puzzle takes two or three minutes and practises order of operations without feeling like homework. If you would rather build the calculation step by step from a set of given numbers, try <a href="/digits-unlimited/">Digits Unlimited</a>. Playing classic Nerdle as well? The <a href="/nerdle-solver/">Nerdle solver</a> turns your colour clues into hints, one at a time.</p>
 
 <h2>Features</h2>
 <ul>
@@ -1920,7 +1945,7 @@ def build():
 <p>Press <em>Load example</em>: the numbers are 3, 5, 9, 10, 15 and 20 and the target is 254. No two-step or three-step route works, but there is a four-step one: 3 × 5 = 15, then 9 + 20 = 29, then 15 × 15 = 225, and finally 29 + 225 = 254. Notice the trick – the solver made a second 15 so it could square it, then added the 29 it had built on the side. That "build two parts, then join them" pattern solves a lot of hard targets.</p>
 
 <h2>Get better without the solver</h2>
-<p>Look for the multiple nearest the target, build the factor you are missing, and keep small numbers for the final correction. You can practise those habits on endless fresh puzzles in <a href="/digits-unlimited/">Digits Unlimited</a>. If you like target-number puzzles with colour clues instead, try the <a href="/mathler-solver/">Mathler solver</a>.</p>
+<p>Look for the multiple nearest the target, build the factor you are missing, and keep small numbers for the final correction. You can practise those habits on endless fresh puzzles in <a href="/digits-unlimited/">Digits Unlimited</a>. If you like target-number puzzles with colour clues instead, try the <a href="/mathler-solver/">Mathler solver</a>, or the <a href="/nerdle-solver/">Nerdle solver</a> when you need to find a whole equation from colour clues.</p>
 
 <h2>FAQ</h2>
 """ + faq_html(dsfaqs) + """
@@ -2000,7 +2025,7 @@ def build():
 <li><strong>Circle the numbers you are sure about.</strong> Tap again to circle a number that must stay; a third tap clears it. Circles are only notes for you.</li>
 <li><strong>Balance the whole grid.</strong> A total turns green when its row or column adds up. When all of them are green, you win.</li>
 </ol>
-<p>Already playing a Sumplete grid somewhere else and stuck? Type it into the <a href="/sumplete-solver/">Sumplete solver</a> to see which numbers go.</p>
+<p>Already playing a Sumplete grid somewhere else and stuck? Type it into the <a href="/sumplete-solver/">Sumplete solver</a> to see which numbers go. For number puzzles where equal tiles merge, the <a href="/sumbreak-solver/">Sumbreak solver</a> gives a hint for any board.</p>
 
 <h2>Why play unlimited Sumplete?</h2>
 <p>Sumplete looks like simple addition, but every grid is really a small logic puzzle: each row has several ways to reach its total, and only one of them also fits every column. Solving one grid a day is a nice habit; solving ten in a row is how you start to see the patterns – which numbers are too big to stay, which pairs always go together, which columns are already finished. Here there is no daily limit. Start on the 4×4 Easy grids, move up when they take under a minute, and try Expert when you want sums in the fifties and numbers up to 19. It is also a handy addition warm-up for students, because it trains quick mental sums and checking without feeling like a worksheet.</p>
@@ -4255,6 +4280,7 @@ def build():
     body = f"""
 <h1>Unlimited Dailies – Free Daily Puzzle Games and Solvers</h1>
 <p class="lead">Love daily puzzle games but hate waiting until tomorrow? Play today's free puzzle below, then pick any game for endless practice boards in your browser – no login, no download.</p>
+<p class="popular"><strong>Popular puzzles:</strong> <a href="/nerdle-solver/">Nerdle Solver</a> · <a href="/mathler-solver/">Mathler Solver</a> · <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a> · <a href="/sumbreak-solver/">Sumbreak Solver</a> · <a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a></p>
 <div class="grid-links">
   <a class="card" href="/sumbreak-unlimited/"><strong>Sumbreak Unlimited <span class="tag">New</span></strong><small>Merge numbers until one tile is left. 3×3 to 6×6 boards, wildcards & a daily puzzle.</small></a>
   <a class="card" href="/sumbreak-solver/"><strong>Sumbreak Solver</strong><small>Stuck on today's board? Enter it (wildcards too) and get the answer one hint at a time.</small></a>
