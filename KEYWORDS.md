@@ -119,7 +119,15 @@ Recheck sumbreak unlimited + mathler unlimited on Monday 21 Dec.
 - 2026-12-19: /sumbreak-solver/ (pos 9.9, CTR 0%; "sumbreak answer" 6 imp pos 19, "todays sumbreak" 5 pos 16, "sumbreak solver" 6 pos 14) → CTR title "Today's Sumbreak Answer & Hints – Free Sumbreak Solver" + new meta, stuck box at top, "Sumbreak hints for today's board" section, hint FAQ.
 - Internal links 19 Dec: home "Popular puzzles" block (Nerdle solver, Mathler solver, Sumbreak Unlimited, Sumbreak solver, Skyscrapers Unlimited); Nerdle solver ← Mathler Unlimited, Digits solver; Sumbreak solver ← Sumplete Unlimited.
 - Skipped today: /mathler-solver/ (title + top box changed 16 Dec, wait for data); /sumbreak-unlimited/ (title/meta changed 14 Dec).
+- 2026-12-20 re-rank (20 Nov–18 Dec): /nerdle-solver/ 595 / 32.9 / 0.2% · /mathler-solver/ 520 / 10.8 / 1.7% · /sumbreak-unlimited/ 202 / 11.1 / 5.0% · /home 192 / 10.7 / 3.1% · /skyscrapers-unlimited/ 190 / 9.3 / 0% (junk "<verb> skyscraper online" queries – not worth work) · /sumbreak-solver/ 134 / 9.9 / 0% · /how-to-play-sumbreak/ 133 / 10.2 / 2.3% · /digits-solver/ 93 / 17.4 / 1.1% · /nerdle-unlimited/ 91 (+ www ~40) / 13.0 / 1.1% · /tango-solver/ 67 / 18.2 / 9%
+- 2026-12-20: /how-to-play-sumbreak/ (pos 10.2, CTR 2.3%; "sumbreak" 44 imp pos 16.7, "how to play sumbreak" 13 pos 5.5, "sumbreak rules" pos 7) → CTR title "How to Play Sumbreak: Rules in 30 Seconds + Tips" + new meta, "Sumbreak rules in 30 seconds" box at the top, new section "Common Sumbreak mistakes", FAQ "Is Sumbreak like 2048?". Top result (askdavetaylor) could not be fetched.
+- 2026-12-20: /nerdle-unlimited/ (pos 13.0, CTR 1.1%; "nerdle unlimited" www pos 7 + pos 8.9, "nerdle infinite" pos 8, Bing "nerdle game unlimited" pos 4) → CTR title "Nerdle Unlimited – Infinite Nerdle Game, Free to Play" + new meta, lead "Free, unlimited, no sign-up", new section + table "Mini, classic or Maxi: which length?" (gap vs nerdschalk which lists Nerdle versions), FAQ "Can I replay old Nerdle-style puzzles?" (→ our archive).
+- Internal links 20 Dec: home "Popular puzzles" now Nerdle solver, Mathler solver, Sumbreak Unlimited, Sumbreak solver, How to Play Sumbreak (Skyscrapers removed – junk impressions). Both pages already have contextual links from their sibling pages and related games.
+- Next candidates: /mathler-solver/ (from 23 Dec), /sumbreak-unlimited/ (from 21 Dec), /digits-solver/, /tango-solver/.
 
 ## 2026-12-19 (daily, Section 4)
 - /mathler-unlimited/: "mathler" pos 23 (6 imp), "mathler unlimited" pos 7 → FAQ "How do you play the Mathler game?"
 - /pips-unlimited/: "pips game unlimited" pos 24 (4 imp) → FAQ "Can I play the Pips game unlimited times?"
+
+## 2026-12-20 (daily, Section 4)
+- /sumbreak-unlimited/: "sumbreak big version" pos 3.3 (4 imp) → FAQ "Is there a bigger version of Sumbreak?" (Expert 6×6). "digits game unlimited" (pos 7.8) already in the Digits Unlimited title – no change. Other pos 2–30 queries are on pages changed <5 days ago.

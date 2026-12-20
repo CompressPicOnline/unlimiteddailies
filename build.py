@@ -8,7 +8,7 @@ SITE = "Unlimited Dailies"
 EMAIL = "contact@unlimiteddailies.com"
 TODAY = datetime.date.today().isoformat()
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
-V = "30"  # bump to bust asset cache
+V = "31"  # bump to bust asset cache
 INDEXNOW_KEY = "3753766b9ea89f1d1682ceed22f858eb"  # IndexNow key file served at /<key>.txt
 
 NAV = [("/sumbreak-unlimited/", "Sumbreak"), ("/queens-unlimited/", "Queens"), ("/tango-unlimited/", "Tango"), ("/zip-unlimited/", "Zip"), ("/mini-sudoku-unlimited/", "Mini Sudoku"), ("/patches-unlimited/", "Patches"), ("/pips-unlimited/", "Pips"), ("/nerdle-unlimited/", "Nerdle"), ("/mathler-unlimited/", "Mathler"), ("/digits-unlimited/", "Digits"), ("/sumplete-unlimited/", "Sumplete"), ("/nonogram-unlimited/", "Nonogram"), ("/calcudoku-unlimited/", "Calcudoku"), ("/killer-sudoku-unlimited/", "Killer Sudoku"), ("/kakuro-unlimited/", "Kakuro"), ("/hashi-unlimited/", "Hashi"), ("/futoshiki-unlimited/", "Futoshiki"), ("/skyscrapers-unlimited/", "Skyscrapers"), ("/light-up-unlimited/", "Light Up"), ("/slitherlink-unlimited/", "Slitherlink"), ("/tents-unlimited/", "Tents"), ("/hitori-unlimited/", "Hitori"), ("/nurikabe-unlimited/", "Nurikabe"), ("/masyu-unlimited/", "Masyu")]
@@ -353,6 +353,7 @@ def build():
         ("Is every puzzle solvable?", "Yes. Every board is built backwards from a single finished tile, so there is always at least one correct order of merges. If you get stuck, use Undo or the Hint button."),
         ("Do I need an account or download?", "No. The game runs in your browser on phone, tablet or computer. There is no sign-up, and your stats are saved only on your own device."),
         ("What is the difference between Easy, Medium, Hard and Expert?", "Easy is a 3×3 board with plain numbers. Medium is 4×4 with one wildcard tile, Hard is 5×5 with two wildcards, and Expert is a big 6×6 board with 36 tiles and two wildcards."),
+        ("Is there a bigger version of Sumbreak?", "Yes. Choose Expert for the big 6×6 version: 36 tiles, two wildcards and much longer chains of merges than the usual daily board. It is the best way to practise planning several moves ahead, and the <a href=\"/sumbreak-solver/\">Sumbreak solver</a> accepts 6×6 boards too if you get stuck."),
         ("What are the ×2 and +3 tiles?", "They are wildcard tiles. A wildcard can merge with any number next to it, not just an identical one: ×2 doubles the number and +3 adds three to it. The result is a normal number that then has to find its own identical partner."),
         ("Where should I start on a Sumbreak board?", "Start with the smallest numbers, especially any that sit on an edge or in a corner. They have the fewest neighbours, so they are the first tiles to get stranded. Then check that the merge you pick drops the result next to the number it has to meet next."),
         ("Why won't two numbers merge?", "Two plain numbers merge only when they are exactly the same and share a side. A 4 next to an 8 cannot merge, and neither can two 4s that only touch at a corner. If one of the tiles is a wildcard (×2 or +N) it can merge with any number it touches, but two wildcards can never merge with each other."),
@@ -506,10 +507,18 @@ def build():
         ("How do wildcard tiles work in Sumbreak?", "A wildcard such as ×2 or +3 merges with any number next to it and applies its operation to that number. Two wildcards cannot merge together, and the resulting number then needs an identical neighbour as usual."),
         ("Where can I play Sumbreak?", "The official daily Sumbreak puzzle is in the Games section of LinkedIn, in the app and on the website, and you need a LinkedIn account for it. To play more Sumbreak boards without an account – easy 3×3 to 6×6 with wildcards – use Sumbreak Unlimited on this site, plus our own free daily Sumbreak-style puzzle on the home page."),
         ("When does Sumbreak reset?", "The official LinkedIn puzzle changes every day at midnight Pacific Time. Our unlimited boards never run out."),
+        ("Is Sumbreak like 2048?", "Only a little. Both games add equal numbers together, but in 2048 every tile slides when you swipe and new tiles appear at random. In Sumbreak nothing slides and nothing new appears: you choose each merge yourself, every board can be solved, and the challenge is the order of moves rather than luck."),
     ]
     body = f"""
 <h1>How to Play Sumbreak: Rules, Tips and Strategy</h1>
 <p class="lead">Everything you need to solve Sumbreak-style merge puzzles – from the basic rules to the tricks that stop you getting stuck.</p>
+<div class="stuck"><strong>Sumbreak rules in 30 seconds</strong>
+<ul>
+<li>Drag a tile onto a neighbour with the <strong>same number</strong> (up, down, left or right). They add together: 4 + 4 = 8.</li>
+<li>The tile you dragged leaves an <strong>empty dead spot</strong>; nothing slides into it.</li>
+<li><strong>Wildcards</strong> such as ×2 or +3 merge with any number and change it.</li>
+<li>You win when <strong>one tile</strong> is left. Pair the smallest numbers first and never cut the board in two.</li>
+</ul></div>
 <p><a class="btn primary" href="/sumbreak-unlimited/" style="text-decoration:none;display:inline-block">▶ Practise now – unlimited puzzles</a></p>
 
 <h2>What is Sumbreak?</h2>
@@ -556,6 +565,14 @@ def build():
 </ul>
 <p>The rule of thumb: move the tile that is <em>further away</em> from the number the result needs to meet next, so the sum lands on the side that keeps the chain going.</p>
 
+<h2>Common Sumbreak mistakes (and how to avoid them)</h2>
+<ul>
+<li><strong>Merging the big tiles first.</strong> A pair of 32s looks satisfying, but merging it early often leaves small tiles stranded on the other side. Big tiles can wait; small ones cannot.</li>
+<li><strong>Dropping the sum in a corner.</strong> A new number in a corner has only two neighbours, so it has fewer chances to meet its partner. Drop sums towards the middle unless the partner is already in the corner.</li>
+<li><strong>Using a wildcard on the first number it touches.</strong> A ×2 or +3 is your one way to fix an odd number out. Count the board first and keep the wildcard for the tile that has no natural partner.</li>
+<li><strong>Not counting before the last few merges.</strong> With five or six tiles left, add them up. If the total is not what a single tile can become, look for the move that went wrong and undo back to it.</li>
+</ul>
+
 <h2>Worked example: a full board</h2>
 <p>Take the board <code>1 1 64 / 4 2 32 / 4 4 16</code> (total 128). First merge the two 1s into a 2 – it now sits next to the other 2. Merge those into a 4, then pair up the 4s into 8s and 16s, building up to 32 and 64 until a single 128 remains. Try it yourself in the <a href="/sumbreak-solver/">solver</a> using <em>Load example</em>.</p>
 
@@ -566,8 +583,8 @@ def build():
 {faq_html(hfaqs)}
 <p class="disclaimer">This guide is written by Unlimited Dailies and is not affiliated with LinkedIn. Rules are described as they appear in the public game.</p>
 """
-    page("/how-to-play-sumbreak/", "How to Play Sumbreak – Rules, Tips & Strategy Guide",
-         "Learn how to play Sumbreak, LinkedIn's daily number-merge puzzle: rules, ×2 and +3 wildcard tiles, dead spots and strategy tips to stop getting stuck.",
+    page("/how-to-play-sumbreak/", "How to Play Sumbreak: Rules in 30 Seconds + Tips",
+         "Sumbreak rules made simple: merge equal neighbours, avoid dead spots and use ×2 / +3 wildcards wisely. Quick rules, common mistakes and worked examples.",
          body, "", [faq_schema(hfaqs), {"@context": "https://schema.org", "@type": "Article",
           "headline": "How to Play Sumbreak – Rules, Tips & Strategy Guide", "datePublished": TODAY, "dateModified": TODAY,
           "author": {"@type": "Organization", "name": SITE}, "publisher": {"@type": "Organization", "name": SITE},
@@ -1477,6 +1494,7 @@ def build():
         ("Can I practise shorter, Mini-style equations?", "Yes. Choose Easy for 6-square equations with a single sign, such as 9×7=63, or Medium for 7 squares. They are a good warm-up before the classic 8-square length, and you can play as many as you like."),
         ("When does the daily equation change?", "Our own daily equation changes at midnight UTC, which is the evening before in the Americas and the morning in Asia. Older dailies stay playable in the archive on this page."),
         ("Can I play Nerdle more than once a day?", "Yes. That is the point of this page: press New puzzle as often as you like and a fresh equation appears. There is also one free daily equation of our own that is the same for everyone and keeps a streak."),
+        ("Can I replay old Nerdle-style puzzles?", "Yes. Every daily equation we have published stays in the archive on this page, so you can catch up on days you missed. Archive games count towards your solved total and best times but not your streak. For brand-new equations, simply keep playing the unlimited levels – the Nerdle game here never runs out."),
         ("How do I type × and ÷ on a keyboard?", "Use * or x for ×, and / or : for ÷. Enter checks your guess and Backspace deletes the last square. On a phone, use the keys under the board."),
         ("What does the Hint button do?", "It reveals one square of the equation that you have not yet found in green. The character appears in small green type in your current row, so you still have to type it yourself. Hints are counted in the result you share."),
         ("Is there a Nerdle solver?", "Yes. If you are stuck on any Nerdle-style puzzle, open our <a href=\"/nerdle-solver/\">Nerdle solver</a>, type the guesses you have made, tap in their colours and it lists every equation that still fits, plus the best next guess."),
@@ -1529,7 +1547,7 @@ def build():
 """
     body = f"""
 <h1>Nerdle Unlimited – Play Free Nerdle Maths Puzzles With No Daily Limit</h1>
-<p class="lead">Find the hidden equation in six guesses. Every guess must be a true sum; the colours tell you which numbers and signs are right. Unlimited equations, four lengths, a free daily puzzle – no login.</p>
+<p class="lead">Find the hidden equation in six guesses. Every guess must be a true sum; the colours tell you which numbers and signs are right. <strong>Free, unlimited, no sign-up</strong> – four lengths and a daily puzzle, and a new equation the moment you finish.</p>
 {ngame.format(default="hard")}
 <div class="ad-slot"></div>
 
@@ -1571,6 +1589,17 @@ def build():
 <p>Say the hidden equation is 8 squares long. You start with <strong>12+35=47</strong>. The 2 turns green, the 5, = , 4 and 7 turn orange, and 1, + and 3 are grey. So square 2 is a 2, there is no + and no 1 or 3, and the = sits somewhere else – most likely square 7, which would make the result a single digit. Next you try <strong>9×8−1=71</strong>: the − and = are orange, the 8 and 7 are orange, the rest grey. Now you know the answer has a − but no ×, so it probably uses ÷ with a 7, 8, 4 and 5 left to place. Putting 2 in square 2 and = in square 7 leaves very few options: <strong>72÷8−4=5</strong> or <strong>72÷8−5=4</strong>. One more guess settles it. That is the kind of reasoning the <a href="/nerdle-solver/">solver</a> also shows you.</p>
 <p>Prefer a puzzle where you are given the result and only have to find the calculation? Try <a href="/mathler-unlimited/">Mathler Unlimited</a>, our target-number version.</p>
 
+<h2>Mini, classic or Maxi: which Nerdle length should you play?</h2>
+<p>Nerdle-style puzzles come in several lengths, and each one plays differently. Our four levels cover the common sizes:</p>
+<div class="tbl"><table>
+<tr><th>Level here</th><th>Squares</th><th>Similar to</th><th>What it trains</th></tr>
+<tr><td>Easy</td><td>6</td><td>Mini Nerdle</td><td>One sign, short results – quick warm-ups and learning the colours</td></tr>
+<tr><td>Medium</td><td>7</td><td>between Mini and classic</td><td>Placing the = sign when the result can be one or two digits</td></tr>
+<tr><td>Hard / Daily</td><td>8</td><td>classic Nerdle</td><td>The standard game: two signs, order of operations, two-digit results</td></tr>
+<tr><td>Expert</td><td>10</td><td>Maxi Nerdle</td><td>Three signs and longer numbers – real planning before each guess</td></tr>
+</table></div>
+<p>If you are new, play three or four Easy boards first: with only six squares you see quickly how a grey square differs from an orange one. Then move to 8 squares, which is the size most people mean when they say "Nerdle". Expert is best once you regularly solve 8-square boards in four guesses or fewer. Your best time and solve rate are saved separately for each length, so you can watch every level improve on its own.</p>
+
 <h2>Nerdle daily archive</h2>
 <p>Every daily equation we have published stays here. Archive puzzles count towards your stats; only today's puzzle extends your streak.</p>
 {game_archive(datetime.date(2026, 12, 1), "/nerdle-unlimited/")}
@@ -1579,8 +1608,8 @@ def build():
 {faq_html(nfaqs)}
 <p class="disclaimer">Unlimited Dailies is an independent website. It is not affiliated with, sponsored by or endorsed by Nerdle or its makers. "Nerdle" is used only to describe the puzzle style. Every equation on this page is created by our own code.</p>
 """
-    page("/nerdle-unlimited/", "Nerdle Unlimited – Play Free, No Daily Limit",
-         "Nerdle unlimited, free with no daily limit: guess the hidden equation in six tries from colour clues. New puzzle every time, 6–10 squares, no sign-up.",
+    page("/nerdle-unlimited/", "Nerdle Unlimited – Infinite Nerdle Game, Free to Play",
+         "Play the Nerdle game unlimited: solve one equation, then start the next. Mini, classic and Maxi-style lengths, hints and a daily – free, no sign-up.",
          body, f'<script src="/assets/nerdle-core.js?v={V}"></script>\n<script src="/assets/nerdle.js?v={V}"></script>', [ngame_schema, faq_schema(nfaqs)])
 
     # ---------- Nerdle solver ----------
@@ -4280,7 +4309,7 @@ def build():
     body = f"""
 <h1>Unlimited Dailies – Free Daily Puzzle Games and Solvers</h1>
 <p class="lead">Love daily puzzle games but hate waiting until tomorrow? Play today's free puzzle below, then pick any game for endless practice boards in your browser – no login, no download.</p>
-<p class="popular"><strong>Popular puzzles:</strong> <a href="/nerdle-solver/">Nerdle Solver</a> · <a href="/mathler-solver/">Mathler Solver</a> · <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a> · <a href="/sumbreak-solver/">Sumbreak Solver</a> · <a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a></p>
+<p class="popular"><strong>Popular puzzles:</strong> <a href="/nerdle-solver/">Nerdle Solver</a> · <a href="/mathler-solver/">Mathler Solver</a> · <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a> · <a href="/sumbreak-solver/">Sumbreak Solver</a> · <a href="/how-to-play-sumbreak/">How to Play Sumbreak</a></p>
 <div class="grid-links">
   <a class="card" href="/sumbreak-unlimited/"><strong>Sumbreak Unlimited <span class="tag">New</span></strong><small>Merge numbers until one tile is left. 3×3 to 6×6 boards, wildcards & a daily puzzle.</small></a>
   <a class="card" href="/sumbreak-solver/"><strong>Sumbreak Solver</strong><small>Stuck on today's board? Enter it (wildcards too) and get the answer one hint at a time.</small></a>
