@@ -73,6 +73,7 @@ Daily check 2026-12-02 (data to 30 Nov): "sumbreak answer / sumbreak answers" (/
 - No new query at pos 2–30 with ≥3 impressions on a page unchanged for 5+ days that is not already covered (sumbreak answer/solver/puzzles, nerdle answer finder, sumplete daily already worked in; mathler/nerdle solver titles from 7 Dec – CTR recheck 14 Dec). No keyword edits today.
 
 ## Cannibalization
+- 2026-12-21 Monday check (28d 22 Nov–19 Dec, query+page, 312 rows): "sumbreak unlimited" fix of 15 Dec works – last 7 days /sumbreak-unlimited/ 21 imp pos 9.1 vs home 5 imp pos 9.6 (28d was 80 vs 67). Only tiny overlaps left (≤3 imp on the weaker page): "mathler unlimited" (solver 2 imp p26.5 vs unlimited p7), "sumplete unlimited" (solver 3 p8.7 vs unlimited 32 p6.0), "digits unlimited" (solver 2 p19.5 vs unlimited 3 p8). Solver pages carry no "unlimited" in title/meta/headings – only the brand name and sibling links – so no change. "sumbreak" (how-to-play 21 p23 vs unlimited 5 p25) and "sumplete" (solver 4 p6.5 vs unlimited 5 p25) are generic-intent brand queries – no change.
 
 | Date | Query | Kept page | Refocused page | What changed |
 |---|---|---|---|---|
@@ -124,6 +125,11 @@ Recheck sumbreak unlimited + mathler unlimited on Monday 21 Dec.
 - 2026-12-20: /nerdle-unlimited/ (pos 13.0, CTR 1.1%; "nerdle unlimited" www pos 7 + pos 8.9, "nerdle infinite" pos 8, Bing "nerdle game unlimited" pos 4) → CTR title "Nerdle Unlimited – Infinite Nerdle Game, Free to Play" + new meta, lead "Free, unlimited, no sign-up", new section + table "Mini, classic or Maxi: which length?" (gap vs nerdschalk which lists Nerdle versions), FAQ "Can I replay old Nerdle-style puzzles?" (→ our archive).
 - Internal links 20 Dec: home "Popular puzzles" now Nerdle solver, Mathler solver, Sumbreak Unlimited, Sumbreak solver, How to Play Sumbreak (Skyscrapers removed – junk impressions). Both pages already have contextual links from their sibling pages and related games.
 - Next candidates: /mathler-solver/ (from 23 Dec), /sumbreak-unlimited/ (from 21 Dec), /digits-solver/, /tango-solver/.
+- 2026-12-21 re-rank (22 Nov–19 Dec): /nerdle-solver/ 627 / 33.9 / 0.2% · /mathler-solver/ 528 / 10.7 / 1.7% · /skyscrapers-unlimited/ 214 / 9.1 / 0% (junk) · / 189 / 10.7 / 3.2% · /sumbreak-unlimited/ 178 / 11.4 / 5.1% (last 7d pos 8.1) · /sumbreak-solver/ 122 / 10.0 / 0% · /sumplete-unlimited/ 121 / 12.4 / 0% (last 7d 71 imp pos 8.9) · /how-to-play-sumbreak/ 109 / 10.1 / 2.8% · /nerdle-unlimited/ 96+55 / 12.7 · /digits-solver/ 96 / 16.9 / 1% (last 7d pos 13.1).
+- 2026-12-21: /sumplete-unlimited/ (pos 12.4, CTR 0%; "sumplete unlimited" 46 imp pos 6.3, "sumplete daily" 28 pos 11, "sumplete 4x4" pos 29) → CTR title "Sumplete Unlimited & Daily – Free Online Sumplete Game" + new meta, lead "Free, unlimited, no sign-up … press Daily", new section "Sumplete daily puzzle and grid sizes" with 4×4–7×7 table + solver link, FAQ "Which Sumplete grid size should I start with?".
+- 2026-12-21: /sumbreak-unlimited/ (pos 11.4, CTR 5.1%; "sumbreak unlimited" 80 imp pos 10.7, "sumbreak puzzles" pos 13, "sumbreak game" pos 33) → lead "Free, unlimited, no sign-up", new section "About the Sumbreak game – and the puzzles on this page" with level/board/wildcard table. Title kept (CTR ≥3%).
+- Internal links 21 Dec: home "Popular puzzles" now Nerdle solver, Mathler solver, Sumbreak Unlimited, Sumbreak solver, Sumplete Unlimited (How to Play Sumbreak still linked from all Sumbreak pages).
+- Next candidates: /mathler-solver/ (from 23 Dec), /digits-solver/, /sumbreak-solver/ + /nerdle-solver/ (from 26 Dec), /tango-solver/.
 
 ## 2026-12-19 (daily, Section 4)
 - /mathler-unlimited/: "mathler" pos 23 (6 imp), "mathler unlimited" pos 7 → FAQ "How do you play the Mathler game?"
@@ -131,3 +137,8 @@ Recheck sumbreak unlimited + mathler unlimited on Monday 21 Dec.
 
 ## 2026-12-20 (daily, Section 4)
 - /sumbreak-unlimited/: "sumbreak big version" pos 3.3 (4 imp) → FAQ "Is there a bigger version of Sumbreak?" (Expert 6×6). "digits game unlimited" (pos 7.8) already in the Digits Unlimited title – no change. Other pos 2–30 queries are on pages changed <5 days ago.
+
+## 2026-12-21 (daily, Section 4)
+- /patches-unlimited/: "what is numberless patch" pos 5.7 (3 imp) → FAQ renamed "What is a numberless patch (a clue with a question mark)?" with a direct first-sentence answer.
+- /queens-solver/: "queens solver" pos 26 (8 imp) → lead names it a free Queens solver for boards like the LinkedIn daily; FAQ "Does this Queens solver work for the LinkedIn Queens puzzle?".
+

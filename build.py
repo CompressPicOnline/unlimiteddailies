@@ -375,7 +375,7 @@ def build():
     }
     body = f"""
 <h1>Sumbreak Unlimited – Play Free Sumbreak Puzzles With No Daily Limit</h1>
-<p class="lead">Merge identical neighbouring numbers until only one tile is left. Unlimited 3×3 to 6×6 boards with ×2 and +3 wildcard tiles, a free daily puzzle, hints and undo – no login needed.</p>
+<p class="lead">Free, unlimited, no sign-up: merge identical neighbouring numbers until only one tile is left. Unlimited 3×3 to 6×6 boards with ×2 and +3 wildcard tiles, a free daily puzzle, hints and undo – no login needed.</p>
 {GAME.format(default="easy")}
 <div class="ad-slot"></div>
 
@@ -388,6 +388,20 @@ def build():
 <li><strong>Finish with one tile.</strong> The puzzle is solved when a single number remains. Every board here is guaranteed to have a solution.</li>
 </ol>
 <p>New to the puzzle? Read our full <a href="/how-to-play-sumbreak/">Sumbreak rules and strategy guide</a>. Stuck on today's official board? Type it into the <a href="/sumbreak-solver/">Sumbreak solver</a> to get the answer step by step.</p>
+
+<h2>About the Sumbreak game – and the puzzles on this page</h2>
+<p>Sumbreak is the number-merge daily puzzle that LinkedIn added to its games in November 2026: one board a day, where equal numbers that touch combine into their sum until a single tile remains. This page is an independent practice version of that game style. The rules are the same, but every board is made by our own generator, so you can play Sumbreak puzzles back to back instead of waiting for tomorrow. Pick the board that fits the time you have:</p>
+<div class="tbl"><table>
+<thead><tr><th>Level</th><th>Board</th><th>Wildcards</th><th>Best for</th></tr></thead>
+<tbody>
+<tr><td>Easy</td><td>3×3 (9 tiles)</td><td>none</td><td>learning the merge rule</td></tr>
+<tr><td>Medium</td><td>4×4 (16 tiles)</td><td>1</td><td>a warm-up before the daily board</td></tr>
+<tr><td>Hard</td><td>5×5 (25 tiles)</td><td>2</td><td>practising wildcards</td></tr>
+<tr><td>Expert</td><td>6×6 (36 tiles)</td><td>2</td><td>long chains – the big version</td></tr>
+<tr><td>Daily</td><td>4×4, the same board for everyone</td><td>1</td><td>one shared board a day and a streak</td></tr>
+</tbody>
+</table></div>
+<p>The Medium board is the closest match to a typical daily board, so it is the best warm-up before you play the official puzzle.</p>
 
 <h2>Why play unlimited Sumbreak puzzles?</h2>
 <p>The daily version is over in a minute or two, and then you have to wait until midnight Pacific Time for the next one. Practising here helps you spot the patterns that matter – which small numbers to clear first, which merges leave a tile stranded, and when to merge <em>towards</em> the big numbers instead of away from them. Players who practise a few boards usually solve the daily puzzle faster and with fewer mistakes.</p>
@@ -679,11 +693,12 @@ def build():
         ("Why does the solver say there is no solution?", "Almost always one square was painted with the wrong colour. Compare the board row by row with your puzzle, fix the square and press Solve again."),
         ("What sizes does the Queens solver support?", "Every square board from 5×5 up to 11×11, which covers all common Queens and star battle puzzles with one queen per row."),
         ("Can I get a hint instead of the full answer?", "Yes. After you press Solve, only one queen is shown – the one in the smallest region, where you would usually start. Press Show next queen to reveal more, one at a time."),
+        ("Does this Queens solver work for the LinkedIn Queens puzzle?", "Yes. It works for any Queens board that follows the usual rules – one queen in every row, column and colour region, and no two queens touching – including the daily LinkedIn puzzle. Copy the region shapes from your screen; you do not need a LinkedIn account. It is an independent tool and is not connected to LinkedIn."),
         ("Is my board sent anywhere?", "No. The solver runs completely in your browser. Nothing you paint is uploaded or saved on our servers."),
     ]
     body = f"""
 <h1>Queens Solver – Today's Queens Answer, One Queen at a Time</h1>
-<p class="lead">Stuck on a Queens puzzle? Paint the colour regions below, press Solve, and reveal the queens one by one – or all at once.</p>
+<p class="lead">Stuck on a Queens puzzle, like the daily one on LinkedIn? This free Queens solver works for any board: paint the colour regions below, press Solve, and reveal the queens one by one – or all at once.</p>
 <form id="qsolver" class="card" autocomplete="off">
   <label>Board size:
     <select name="size"><option value="5">5×5</option><option value="6">6×6</option><option value="7">7×7</option><option value="8" selected>8×8</option><option value="9">9×9</option><option value="10">10×10</option><option value="11">11×11</option></select>
@@ -1171,7 +1186,7 @@ def build():
         ("Is this the official LinkedIn Patches game?", "No. Unlimited Dailies is an independent site and is not connected to LinkedIn. We only use the general rules of this rectangle-splitting puzzle style, which is related to the classic Shikaku puzzle; every board, colour and icon here is our own."),
         ("Can I play Patches online without LinkedIn?", "Yes. Patches Unlimited works in your browser on phone or computer without a LinkedIn account or app. Draw rectangles on boards from 5×5 to 8×8 or play the free daily board, with no limit on how many you solve."),
         ("What do the number and the little shape on a clue mean?", "The number is the area of the patch – how many squares it covers. The shape tells you its outline: a solid square means width and height are equal, a wide box means wider than tall, a tall box means taller than wide, and a dotted oval means any rectangle is allowed."),
-        ("What does a clue with a question mark mean?", "On Hard, Expert and some Daily boards a few clues show only a shape and no number. The patch must still contain that clue and have that shape, but you work out its size from the clues around it."),
+        ("What is a numberless patch (a clue with a question mark)?", "A numberless patch is a clue that shows only a shape and a question mark instead of a number. You meet them on Hard, Expert and some Daily boards. The patch must still contain that clue and have that shape, but you work out its size from the clues around it."),
         ("Does every Patches board have exactly one answer?", "Yes. Before a board is shown, our solver searches for every way to split it. If it finds more than one, the generator makes a clue stricter and checks again, so every board has exactly one solution that you can reach by logic."),
         ("How do I draw and remove a patch?", "Press on a square and drag to the opposite corner, then let go. A new patch replaces any patch it overlaps. Tap a patch once to remove it, or use Undo. Tapping an empty square creates a one-square patch."),
         ("What does the Hint button do?", "If one of your patches is not part of the answer, Hint removes it. Otherwise it places the patch for the clue with the fewest possible positions left and tells you how many options that clue had."),
@@ -1996,6 +2011,7 @@ def build():
         ("What does circling a number do?", "Circling is just a note for yourself: it marks a number you have proved must stay. It does not change the sums, because a number that is not crossed out always counts. Circles help you keep track on bigger grids."),
         ("What does the Hint button do?", "It fixes the first number that you marked the wrong way. If nothing is wrong, it crosses out or circles the next number for you and tells you which one it was. Hints are counted in the result you share."),
         ("Is there a daily Sumplete puzzle?", "Yes. Press Daily above the grid to get the Sumplete daily puzzle: one 5×5 grid that is the same for every player on the same date, with a new one every day. Solving it on consecutive days builds your streak. When you want more, the other levels give you a fresh grid every time, so you never run out of Sumplete puzzles."),
+        ("Which Sumplete grid size should I start with?", "Start with Easy (4×4). Once you solve those in under a minute, move to Medium (5×5, the same size as the daily grid), then Hard (6×6). Expert (7×7 with numbers up to 19) is for when the smaller grids feel automatic."),
         ("Is there a Sumplete solver?", "Yes. In the <a href=\"/sumplete-solver/\">Sumplete solver</a> you type the numbers and totals of any grid from 2×2 to 8×8, and it shows which numbers to cross out."),
         ("Is this the official Sumplete game?", "No. Unlimited Dailies is an independent website and is not connected to the makers of Sumplete. We only use the general rule of crossing out numbers to match row and column totals; the puzzles, design and text here are our own."),
         ("Can I play on my phone?", "Yes. The game works in any modern browser on a phone, tablet or computer with no app, account or download. Your stats and daily streak are kept only on your own device."),
@@ -2043,7 +2059,7 @@ def build():
 """
     body = f"""
 <h1>Sumplete Unlimited – Free Sumplete Game Online, Endless Grids</h1>
-<p class="lead">Cross out numbers until every row and column adds up to its total. Endless new grids from 4×4 to 7×7, a free daily puzzle, hints and undo – no login.</p>
+<p class="lead">Free, unlimited, no sign-up: cross out numbers until every row and column adds up to its total. Endless new grids from 4×4 to 7×7 – or press <strong>Daily</strong> for today's Sumplete daily grid.</p>
 {spgame}
 <div class="ad-slot"></div>
 
@@ -2055,6 +2071,19 @@ def build():
 <li><strong>Balance the whole grid.</strong> A total turns green when its row or column adds up. When all of them are green, you win.</li>
 </ol>
 <p>Already playing a Sumplete grid somewhere else and stuck? Type it into the <a href="/sumplete-solver/">Sumplete solver</a> to see which numbers go. For number puzzles where equal tiles merge, the <a href="/sumbreak-solver/">Sumbreak solver</a> gives a hint for any board.</p>
+
+<h2>Sumplete daily puzzle and grid sizes</h2>
+<p>Want one grid a day instead of endless practice? The <strong>Daily</strong> button above the board loads our Sumplete daily puzzle: a 5×5 grid that is the same for every player on the same date. Solve it on consecutive days to build a streak, and replay any day you missed from the archive further down. The other buttons give you a fresh grid every time you press <em>New puzzle</em>:</p>
+<div class="tbl"><table>
+<thead><tr><th>Level</th><th>Grid</th><th>Numbers</th><th>Good for</th></tr></thead>
+<tbody>
+<tr><td>Easy</td><td>Sumplete 4×4</td><td>1–9</td><td>Learning the rules</td></tr>
+<tr><td>Medium</td><td>5×5</td><td>1–9</td><td>The same size as the daily grid</td></tr>
+<tr><td>Hard</td><td>Sumplete 6×6</td><td>1–9</td><td>Practising combinations and parity</td></tr>
+<tr><td>Expert</td><td>Sumplete 7×7</td><td>1–19</td><td>Big sums and many options per row</td></tr>
+</tbody>
+</table></div>
+<p>Every grid, on every level, has exactly one answer. If you are stuck on a 7×7 grid from somewhere else, enter it in the <a href="/sumplete-solver/">Sumplete solver</a> to see which numbers to cross out.</p>
 
 <h2>Why play unlimited Sumplete?</h2>
 <p>Sumplete looks like simple addition, but every grid is really a small logic puzzle: each row has several ways to reach its total, and only one of them also fits every column. Solving one grid a day is a nice habit; solving ten in a row is how you start to see the patterns – which numbers are too big to stay, which pairs always go together, which columns are already finished. Here there is no daily limit. Start on the 4×4 Easy grids, move up when they take under a minute, and try Expert when you want sums in the fifties and numbers up to 19. It is also a handy addition warm-up for students, because it trains quick mental sums and checking without feeling like a worksheet.</p>
@@ -2092,8 +2121,8 @@ def build():
 {faq_html(spfaqs)}
 <p class="disclaimer">Unlimited Dailies is an independent website. It is not affiliated with, sponsored by or endorsed by the makers of Sumplete. "Sumplete" is used only to describe the puzzle style. Every puzzle on this page is created by our own code.</p>
 """
-    page("/sumplete-unlimited/", "Sumplete Unlimited – Play Free, No Daily Limit",
-         "Sumplete unlimited, free and with no daily limit: cross out numbers so every row and column hits its total. 4×4 to 7×7, a daily grid, hints, no sign-up.",
+    page("/sumplete-unlimited/", "Sumplete Unlimited & Daily – Free Online Sumplete Game",
+         "Play Sumplete unlimited plus a free Sumplete daily grid: cross out numbers so every row and column hits its total. 4×4 to 7×7, hints, no sign-up.",
          body, f'<script src="/assets/sumplete-core.js?v={V}"></script>\n<script src="/assets/sumplete.js?v={V}"></script>', [spgame_schema, faq_schema(spfaqs)])
 
     # ---------- Sumplete solver ----------
@@ -4309,7 +4338,7 @@ def build():
     body = f"""
 <h1>Unlimited Dailies – Free Daily Puzzle Games and Solvers</h1>
 <p class="lead">Love daily puzzle games but hate waiting until tomorrow? Play today's free puzzle below, then pick any game for endless practice boards in your browser – no login, no download.</p>
-<p class="popular"><strong>Popular puzzles:</strong> <a href="/nerdle-solver/">Nerdle Solver</a> · <a href="/mathler-solver/">Mathler Solver</a> · <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a> · <a href="/sumbreak-solver/">Sumbreak Solver</a> · <a href="/how-to-play-sumbreak/">How to Play Sumbreak</a></p>
+<p class="popular"><strong>Popular puzzles:</strong> <a href="/nerdle-solver/">Nerdle Solver</a> · <a href="/mathler-solver/">Mathler Solver</a> · <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a> · <a href="/sumbreak-solver/">Sumbreak Solver</a> · <a href="/sumplete-unlimited/">Sumplete Unlimited</a></p>
 <div class="grid-links">
   <a class="card" href="/sumbreak-unlimited/"><strong>Sumbreak Unlimited <span class="tag">New</span></strong><small>Merge numbers until one tile is left. 3×3 to 6×6 boards, wildcards & a daily puzzle.</small></a>
   <a class="card" href="/sumbreak-solver/"><strong>Sumbreak Solver</strong><small>Stuck on today's board? Enter it (wildcards too) and get the answer one hint at a time.</small></a>
