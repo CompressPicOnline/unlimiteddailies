@@ -8,7 +8,7 @@ SITE = "Unlimited Dailies"
 EMAIL = "contact@unlimiteddailies.com"
 TODAY = datetime.date.today().isoformat()
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
-V = "31"  # bump to bust asset cache
+V = "32"  # bump to bust asset cache
 INDEXNOW_KEY = "3753766b9ea89f1d1682ceed22f858eb"  # IndexNow key file served at /<key>.txt
 
 NAV = [("/sumbreak-unlimited/", "Sumbreak"), ("/queens-unlimited/", "Queens"), ("/tango-unlimited/", "Tango"), ("/zip-unlimited/", "Zip"), ("/mini-sudoku-unlimited/", "Mini Sudoku"), ("/patches-unlimited/", "Patches"), ("/pips-unlimited/", "Pips"), ("/nerdle-unlimited/", "Nerdle"), ("/mathler-unlimited/", "Mathler"), ("/digits-unlimited/", "Digits"), ("/sumplete-unlimited/", "Sumplete"), ("/nonogram-unlimited/", "Nonogram"), ("/calcudoku-unlimited/", "Calcudoku"), ("/killer-sudoku-unlimited/", "Killer Sudoku"), ("/kakuro-unlimited/", "Kakuro"), ("/hashi-unlimited/", "Hashi"), ("/futoshiki-unlimited/", "Futoshiki"), ("/skyscrapers-unlimited/", "Skyscrapers"), ("/light-up-unlimited/", "Light Up"), ("/slitherlink-unlimited/", "Slitherlink"), ("/tents-unlimited/", "Tents"), ("/hitori-unlimited/", "Hitori"), ("/nurikabe-unlimited/", "Nurikabe"), ("/masyu-unlimited/", "Masyu")]
@@ -726,7 +726,7 @@ def build():
 <p>When it shows the answer, it starts with the queen in the smallest region. That is the same place a good human solver looks first, so revealing a single queen is often enough to get you going again.</p>
 
 <h2>Solve it yourself next time</h2>
-<p>Three habits solve most boards without help: start with the smallest region, cross out the row and column of any region that sits completely in one line, and after every queen mark all eight squares around it. Practise them on fresh boards in <a href="/queens-unlimited/">Queens Unlimited</a> – every board there is checked to have exactly one solution.</p>
+<p>Three habits solve most boards without help: start with the smallest region, cross out the row and column of any region that sits completely in one line, and after every queen mark all eight squares around it. Practise them on fresh boards in <a href="/queens-unlimited/">Queens Unlimited</a> – every board there is checked to have exactly one solution. Stuck on a sun-and-moon grid instead? The <a href="/tango-solver/">Tango solver</a> explains every square it fills.</p>
 
 <h2>FAQ</h2>
 {faq_html(qsfaqs)}
@@ -844,6 +844,8 @@ def build():
         ("Can I just get a hint instead of the whole answer?", "Yes. After Solve, only the first square is shown, together with the reason. Press Show next square for more, one at a time."),
         ("What sizes does the Tango solver support?", "4×4, 6×6, 8×8 and 10×10 boards – every even size used by Tango, Takuzu and binary puzzles with balanced rows and columns."),
         ("Is my board sent anywhere?", "No. The solver runs completely in your browser. Nothing you enter is uploaded or stored on our servers."),
+        ("Can you show today's Tango answer?", "We do not copy or publish the official daily board. Instead, enter today's board yourself – it takes about a minute on a 6×6 grid – and the solver shows the answer square by square, so you can stop as soon as you have the hint you need."),
+        ("Is Tango the same as Takuzu or a binary puzzle?", "Almost. All three need equal numbers of each symbol in every row and column and never three alike in a line. Classic Takuzu also forbids two identical rows or columns, while Tango drops that rule and adds = and × signs between squares. This solver follows the Tango rules, so it also handles Takuzu boards that have no duplicate rows."),
     ]
     body = f"""
 <h1>Tango Solver – Today's Tango Answer, Square by Square</h1>
@@ -872,6 +874,17 @@ def build():
 <p>The solver thinks in whole lines, the way experienced players do. For every row and column it lists all the arrangements that are still allowed: the right number of suns and moons, never three in a row, matching every symbol already on the board and every sign inside that line. If one square has the same symbol in all of those arrangements, that symbol is forced – the solver writes it in and remembers which line proved it.</p>
 <p>Every new symbol also narrows the crossing column or row, so the solver keeps going round the board until nothing changes. Proper Tango puzzles are finished this way without a single guess. If a board cannot be completed by logic alone, the solver switches to a careful search, and it tells you if it finds no answer or more than one – the most common sign that something was entered wrongly.</p>
 <p>Because each step names its row or column, the list of steps doubles as a lesson: look at the line it mentions and try to see why the square is forced before you reveal the next one.</p>
+
+<h2>Stuck? Check for these forced moves in order</h2>
+<p>When you are stuck, a fixed checklist is faster than staring at the board. Go through these five checks, in this order, for every row and column:</p>
+<ol>
+<li><strong>Signs next to a filled square.</strong> An = beside a sun is a sun; a × beside a moon is a sun. These are free moves and are easy to miss.</li>
+<li><strong>Pairs.</strong> Two equal symbols side by side must have the opposite symbol on both ends.</li>
+<li><strong>Gaps.</strong> One empty square between two equal symbols must be the opposite symbol.</li>
+<li><strong>Full counts.</strong> On a 6×6 board, a line that already has three suns gets moons in every empty square.</li>
+<li><strong>Two left, one way.</strong> If a line has two empty squares and one of each symbol still to place, try both orders – one of them usually creates three in a row or breaks a sign.</li>
+</ol>
+<p>Here is check 5 on a row of our own: sun, sun, moon, empty, moon, empty. The row still needs one sun and one moon. Putting the moon in square 4 would make three moons in a row (squares 3–5), so square 4 is a sun and square 6 is a moon. That single idea finishes many boards that look stuck. The solver uses the same line reasoning, so when it reveals a square, look at the line it names and you will usually find one of these five patterns.</p>
 
 <h2>Solve it yourself next time</h2>
 <p>Most boards fall to three habits: put the opposite symbol at both ends of every pair, fill the gap between two equal symbols, and finish any line that already has its full share of one symbol. Practise them on fresh boards in <a href="/tango-unlimited/">Tango Unlimited</a> – every board there is checked to have exactly one solution that can be reached without guessing.</p>
@@ -1017,7 +1030,7 @@ def build():
 <p>With those checks, a typical 6×6 to 8×8 board is solved in a fraction of a second. The solver then keeps searching for a second answer. If it finds one, it tells you, because a real Zip board has exactly one path and a second answer means part of the board is missing.</p>
 
 <h2>Solve it yourself next time</h2>
-<p>Three habits crack most Zip boards: fix the corners first, because a corner square can only be entered and left one way; never leave an empty square with just one open neighbour; and never cut a group of empty squares off from the rest of the board. Practise them on fresh boards in <a href="/zip-unlimited/">Zip Unlimited</a> – every board there has exactly one solution, and the hint shows you exactly where a path went wrong.</p>
+<p>Three habits crack most Zip boards: fix the corners first, because a corner square can only be entered and left one way; never leave an empty square with just one open neighbour; and never cut a group of empty squares off from the rest of the board. Practise them on fresh boards in <a href="/zip-unlimited/">Zip Unlimited</a> – every board there has exactly one solution, and the hint shows you exactly where a path went wrong. For another LinkedIn-style grid with step-by-step reasons, try the <a href="/tango-solver/">Tango solver</a>.</p>
 
 <h2>FAQ</h2>
 {faq_html(zsfaqs)}
@@ -1167,7 +1180,7 @@ def build():
 <p>Press <em>Load example</em> to put one of our own Hard 6×6 boards on the solver – it starts with only nine numbers – then press Solve. The first step reads "Row 1, column 4: 2 – the only square in row 1 where 2 fits". Look along row 1: every other empty square in it already sees a 2, either in its own column or inside its 2×3 box, so the 2 has nowhere else to go. The next three steps all happen in row 5 in the same way, and each new number opens up the column and box around it. Scanning one number along one row, column or box is enough to finish this whole board. On other boards you will also meet steps that say "its row, column and box already hold every other number": count the numbers around that square and only one is missing.</p>
 
 <h2>Solve it yourself next time</h2>
-<p>Two habits crack most mini sudokus: sweep each number from 1 to 6 across the six boxes, and check any row, column or box that has only one or two empty squares left. Practise them on fresh boards in <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a> – every board there has exactly one answer, and the hint explains each move.</p>
+<p>Two habits crack most mini sudokus: sweep each number from 1 to 6 across the six boxes, and check any row, column or box that has only one or two empty squares left. Practise them on fresh boards in <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a> – every board there has exactly one answer, and the hint explains each move. If you like line-by-line logic, the <a href="/tango-solver/">Tango solver</a> works the same way with suns and moons.</p>
 
 <h2>FAQ</h2>
 {faq_html(ssfaqs)}
@@ -1438,6 +1451,7 @@ def build():
         ("Why does it say there is more than one answer?", "Some boards can be finished in more than one way, and any arrangement that meets every condition counts. The solver shows one valid answer. If you expected a single answer, check for a region entered as free or a limit entered as < or > that should be an exact total."),
         ("How big a board can the Pips solver handle?", "Any board inside a 10×10 box, with up to 50 dominoes. Typical daily boards with 5 to 16 dominoes are solved in well under a second, in a background thread so the page stays responsive."),
         ("Is my board sent anywhere?", "No. The solver runs completely in your browser. Nothing you enter is uploaded or stored."),
+        ("Does it help with Easy, Medium and Hard Pips boards?", "Yes. The solver does not care about the difficulty label – it only needs the board, the regions and the dominoes. Hard boards simply take a little longer to type in. If you only want help, not the full solution, reveal one domino, place it in your game and try to finish from there."),
     ]
     sizeopts = lambda sel: "".join(f'<option value="{n}"{" selected" if n == sel else ""}>{n}</option>' for n in range(3, 11))
     body = f"""
@@ -1828,7 +1842,7 @@ def build():
 <p>Press <em>Load example</em>. The target is 41 and the first guess <strong>21+4×5</strong> showed the final 5 green, the 4 grey and everything else orange. Of 1,428 calculations that make 41, only three survive: 12×3+5, 18×2+5 and 3×12+5. Since swapped answers are accepted in most target-number games, there are really just two choices left.</p>
 
 <h2>Learn to solve without help</h2>
-<p>Split the target into a product plus a small correction, open with a guess that repeats nothing, and fix the position of the signs early. You can practise exactly that on endless fresh targets in <a href="/mathler-unlimited/">Mathler Unlimited</a>. If you prefer finding a complete equation, try the <a href="/nerdle-solver/">Nerdle solver</a> instead.</p>
+<p>Split the target into a product plus a small correction, open with a guess that repeats nothing, and fix the position of the signs early. You can practise exactly that on endless fresh targets in <a href="/mathler-unlimited/">Mathler Unlimited</a>. If you prefer finding a complete equation, try the <a href="/nerdle-solver/">Nerdle solver</a> instead, or the <a href="/digits-solver/">Digits solver</a> when you have numbers and a target but no colour clues.</p>
 
 <h2>FAQ</h2>
 """ + faq_html(msfaqs) + """
@@ -1960,14 +1974,17 @@ def build():
         ("How many numbers can I enter?", "From two to six numbers, each up to 9999, and a target up to 99999. Six numbers is the usual size."),
         ("Is it fast?", "Usually it answers in well under a second. It searches short solutions first and runs in a background thread, so the page never freezes; very large searches stop after eight seconds with the closest result."),
         ("Is my puzzle sent anywhere?", "No. The search runs entirely in your browser and nothing you type is uploaded or stored."),
+        ("Can I get a hint instead of the whole answer?", "Yes. Press <em>Hint: first step</em> instead of Solve. You see only the first calculation and how many steps are left, so you can finish the puzzle yourself. Press <em>Show all steps</em> whenever you want the rest."),
+        ("Does it work for the New York Times Digits puzzles?", "It works for any puzzle with the same rules: a handful of numbers, a target, and + − × ÷ with whole, positive results. The original Digits beta ended in 2023, so today the solver is mainly used for archived puzzles, number rounds in quiz shows, classroom challenges and our own <a href=\"/digits-unlimited/\">Digits Unlimited</a> boards."),
     ]
     body = """
 <h1>Digits Solver – Find the Answer to Any Target Numbers Puzzle</h1>
-<p class="lead">Enter your six numbers and the target. The solver finds the shortest way to make it with + − × ÷ – or the closest number if it cannot be made.</p>
+<p class="lead">Free, instant, no sign-up. Enter your six numbers and the target. The solver finds the shortest way to make it with + − × ÷ – or the closest number if it cannot be made. Want to finish it yourself? Ask for just the first step.</p>
 <form id="dsolver" class="card" autocomplete="off">
   <p><label>Your numbers: <input name="nums" inputmode="numeric" placeholder="e.g. 3 5 9 10 15 20" style="font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;width:14em;max-width:100%;background:var(--card);color:var(--ink)"></label></p>
   <p><label>Target: <input name="target" inputmode="numeric" maxlength="5" placeholder="e.g. 254" style="font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;width:6em;background:var(--card);color:var(--ink)"></label></p>
   <button class="btn primary" type="submit">Solve</button>
+  <button class="btn" type="submit" data-hint>Hint: first step</button>
   <button class="btn" type="button" data-example>Load example</button>
   <button class="btn" type="button" data-clear>Clear</button>
 </form>
@@ -1987,6 +2004,12 @@ def build():
 
 <h2>Worked example</h2>
 <p>Press <em>Load example</em>: the numbers are 3, 5, 9, 10, 15 and 20 and the target is 254. No two-step or three-step route works, but there is a four-step one: 3 × 5 = 15, then 9 + 20 = 29, then 15 × 15 = 225, and finally 29 + 225 = 254. Notice the trick – the solver made a second 15 so it could square it, then added the 29 it had built on the side. That "build two parts, then join them" pattern solves a lot of hard targets.</p>
+
+<h2>When the target cannot be reached</h2>
+<p>Not every set of numbers can make every target. Try the numbers 2, 3, 5, 7, 11 and 13 with the target 30031: even multiplying all six together only gives 30030, and nothing gets closer. In that case the solver says the target cannot be made exactly and shows the closest value with its steps – here 30030, just one away. If a puzzle you are sure is solvable gets this answer, check for a typo first: one wrong number is the usual cause.</p>
+
+<h2>Digits hints: get unstuck without spoiling it</h2>
+<p>The <em>Hint: first step</em> button is made for players who want to keep the satisfaction of solving. It shows the first calculation of the shortest route and how many steps remain. Often that one step is enough: once you see which two numbers belong together, the rest of the route becomes obvious. You can also make your own first move, enter the numbers you have left, and ask for a hint from that position – the solver will tell you whether your move still leads to the target.</p>
 
 <h2>Get better without the solver</h2>
 <p>Look for the multiple nearest the target, build the factor you are missing, and keep small numbers for the final correction. You can practise those habits on endless fresh puzzles in <a href="/digits-unlimited/">Digits Unlimited</a>. If you like target-number puzzles with colour clues instead, try the <a href="/mathler-solver/">Mathler solver</a>, or the <a href="/nerdle-solver/">Nerdle solver</a> when you need to find a whole equation from colour clues.</p>
@@ -2161,7 +2184,7 @@ def build():
 <p>Press <em>Load example</em> to fill a 4×4 grid. Row 1 is <strong>1 5 3 8</strong> with a total of 6. The 8 is already too big, and among 1, 5 and 3 only 1 + 5 makes 6, so the 3 and the 8 are crossed out. Row 3, <strong>9 3 5 6</strong>, has a total of 23 – exactly the sum of all four numbers – so nothing there is crossed out. In row 2, <strong>3 6 3 7</strong> must reach 13: that could be 6 + 7 or 3 + 3 + 7. The second column decides it: 5 + 6 + 3 + 8 = 22 but the total is 16, so a 6 must go, and the 6 in row 2 is the only one. Row 4, <strong>8 8 4 4</strong> with total 16, must lose 8 – either one 8 or both 4s – and the first column (1 + 3 + 9 + 8 = 21, total 13) shows it is the first 8. Four rows, four quick deductions – the solver confirms this is the only answer.</p>
 
 <h2>Practise without the solver</h2>
-<p>The fastest way to need the solver less is to play lots of small grids: the gap between a row's sum and its total tells you most of what you need. You can play endless grids with exactly one answer each in <a href="/sumplete-unlimited/">Sumplete Unlimited</a>. If you like number logic with merging tiles instead, try the <a href="/sumbreak-solver/">Sumbreak solver</a>.</p>
+<p>The fastest way to need the solver less is to play lots of small grids: the gap between a row's sum and its total tells you most of what you need. You can play endless grids with exactly one answer each in <a href="/sumplete-unlimited/">Sumplete Unlimited</a>. If you like number logic with merging tiles instead, try the <a href="/sumbreak-solver/">Sumbreak solver</a>, or the <a href="/digits-solver/">Digits solver</a> for reach-the-target puzzles.</p>
 
 <h2>FAQ</h2>
 """ + faq_html(spsfaqs) + """

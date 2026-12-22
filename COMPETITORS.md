@@ -321,3 +321,20 @@ Gap list 2026-12-18:
 - (a) They have, we lacked: a "next move" style partial reveal on a Masyu solver → **closed today**: "Show one piece" button on /masyu-solver/ (reveals the loop one line at a time, starting next to a pearl) + step text + FAQ/JSON-LD updated. "Does the loop have to visit every square?" FAQ on /masyu-unlimited/.
 - (b) We are better: Sumplete – real levels, daily, archive, hints, undo, share, 600+ words + FAQ JSON-LD vs a thin portal page; Masyu – playable unlimited game + solver with uniqueness check on one site.
 - (c) Nobody does well: free unlimited Masyu in the browser with proven-unique grids and a daily → launched today.
+
+## 2026-12-22 check (main run, Tuesday)
+
+Search Console (28 days to 20 Dec): "digits solver" /digits-solver/ pos 5 (25 impr, 1 click; 18 Dec 4.9); "tango solver" 7 (5 impr, 2 clicks; 15 Dec 7.8); "mathler answer today" ~9.6; "sumbreak unlimited" /sumbreak-unlimited/ ~10.7 + home 11 (66 impr – home still gets it, refocused 15 Dec, Google slow); "sumplete unlimited" 6.3; "nerdle solver" ~23.
+
+| Keyword | Our pos today vs last | Non-official sites above us (WebSearch, not Google) | Likely reasons |
+|---|---|---|---|
+| digits solver | 5 (4.9) | GitHub repos (jltorresm, SDooman), itch.io nerdyturkey/digitsolver, observablehq "cheat at digits", sdooman blog | old 2023 links/authority; pages themselves are ~40–150 words, no hint mode, no FAQ |
+| tango solver | 7 (7.8) | lunavi.com blog, tango-unlimited.com/tips, 8tango.com/tips/strategy, itch.io lelserslasers (download) | long strategy guides (1,900 / 850 words) with a "stuck" checklist and priority order |
+| mathler solver / sumbreak unlimited | – | engine returned only official mathler.com blog / no Sumbreak sites | – |
+
+Fetched 22 Dec: **tango-unlimited.com/tips** – title "Tango Tips & Strategy: How to Solve the Tango Game Faster"; ~1,900 words; H2 order of operations / pair patterns / counting totals / when you get stuck / habits / 6 FAQs; no solver. **8tango.com/tips/strategy** – "10 Strategies to Solve Tango Puzzles Faster", ~850 words, difficulty tiers, contradiction technique, no FAQ. **lunavi.com** solver blog – ~550 words, 4 steps, includes Takuzu duplicate-row rule (not a Tango rule). **nerdyturkey.itch.io/digitsolver** – ~150 words, HTML5 tool, no FAQ. **observable cheat-at-digits** – did not render (~40 words).
+
+Gap list 2026-12-22:
+- (a) They have, we lacked: a "stuck" checklist with a fixed order of forced moves (Tango) → **closed today** on /tango-solver/ (5 checks + own worked row) + Takuzu-vs-Tango FAQ. Digits: nobody offers a hint-only mode → **added today** "Hint: first step" on /digits-solver/.
+- (b) We are better: browser solvers with board input, step reasons, FAQ JSON-LD, 1,100+ words.
+- (c) Nobody does well: spoiler-free hints for Digits-style puzzles (now live).

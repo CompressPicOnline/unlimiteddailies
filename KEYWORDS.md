@@ -130,6 +130,11 @@ Recheck sumbreak unlimited + mathler unlimited on Monday 21 Dec.
 - 2026-12-21: /sumbreak-unlimited/ (pos 11.4, CTR 5.1%; "sumbreak unlimited" 80 imp pos 10.7, "sumbreak puzzles" pos 13, "sumbreak game" pos 33) → lead "Free, unlimited, no sign-up", new section "About the Sumbreak game – and the puzzles on this page" with level/board/wildcard table. Title kept (CTR ≥3%).
 - Internal links 21 Dec: home "Popular puzzles" now Nerdle solver, Mathler solver, Sumbreak Unlimited, Sumbreak solver, Sumplete Unlimited (How to Play Sumbreak still linked from all Sumbreak pages).
 - Next candidates: /mathler-solver/ (from 23 Dec), /digits-solver/, /sumbreak-solver/ + /nerdle-solver/ (from 26 Dec), /tango-solver/.
+- 2026-12-22 re-rank (23 Nov–20 Dec): /nerdle-solver/ 671 / 34.2 / 0.1% · /mathler-solver/ 541 / 10.6 / 2.0% · / 190 / 10.5 / 4.2% · /sumbreak-unlimited/ 171 / 11.1 / 5.3% · /sumbreak-solver/ 126 / 9.7 / 1.6% · /how-to-play-sumbreak/ 104 / 9.4 / 2.9% · /digits-solver/ 102 / 16.2 / 1.0% · /nerdle-unlimited/ 97 / 12.7 / 1.0% · /tango-solver/ 67 / 18.2 / 9.0% · /patches-solver/ 63 / 17.0 / 1.6%.
+- 2026-12-22: /digits-solver/ (pos 16.2, CTR 1.0%; "digits solver" 25 imp pos 5, rest junk "digit" queries) → new "Hint: first step" button (shows first calculation + steps left, "Show all steps"), lead "Free, instant, no sign-up", sections "When the target cannot be reached" (own example 2,3,5,7,11,13 → 30031, closest 30030, verified by our solver) and "Digits hints", 2 FAQs (hint only; does it work for NYT Digits – beta ended 2023). Title kept (changed 16 Dec, overall pos >15). Competitors (itch.io/observable/GitHub tools) have no hint mode and ~150 words.
+- 2026-12-22: /tango-solver/ (pos 18.2, CTR 9%; "tango solver" pos 7, "todays tango" pos 40, "tango answer today" pos 34) → section "Stuck? Check for these forced moves in order" (5-step checklist + own worked row; gap vs tango-unlimited.com/tips), FAQs "Can you show today's Tango answer?" (→ enter your board, no official board copied) and "Is Tango the same as Takuzu?". Title kept (CTR ≥3%).
+- Internal links 22 Dec: Tango solver ← Queens solver, Zip solver, Mini Sudoku solver; Digits solver ← Mathler solver, Sumplete solver. Home "Popular puzzles" unchanged (top 5 still the same).
+- Next candidates: /mathler-solver/ (from 23 Dec), /patches-solver/, /sumbreak-solver/ + /nerdle-solver/ (from 26 Dec), /how-to-play-sumbreak/ + /nerdle-unlimited/ (from 27 Dec).
 
 ## 2026-12-19 (daily, Section 4)
 - /mathler-unlimited/: "mathler" pos 23 (6 imp), "mathler unlimited" pos 7 → FAQ "How do you play the Mathler game?"
@@ -142,3 +147,5 @@ Recheck sumbreak unlimited + mathler unlimited on Monday 21 Dec.
 - /patches-unlimited/: "what is numberless patch" pos 5.7 (3 imp) → FAQ renamed "What is a numberless patch (a clue with a question mark)?" with a direct first-sentence answer.
 - /queens-solver/: "queens solver" pos 26 (8 imp) → lead names it a free Queens solver for boards like the LinkedIn daily; FAQ "Does this Queens solver work for the LinkedIn Queens puzzle?".
 
+## 2026-12-22 (daily, Section 4)
+- /pips-solver/: "pips solver" pos 12 (8 imp), "pip solver" pos 14, Bing "pips today help" pos 8 / "lösung pips schwierig" pos 6 → FAQ "Does it help with Easy, Medium and Hard Pips boards?" (+ one-domino hint advice). Other pos 2–30 queries are on pages changed <5 days ago or junk (skyscraper verbs).
