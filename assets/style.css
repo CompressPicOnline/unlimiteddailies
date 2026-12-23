@@ -372,3 +372,7 @@ input.tclue{border:1px solid var(--line);background:var(--card);text-align:cente
 .mypearl.blk{fill:#14171f}
 .mypearl.bad{stroke:#e5484d;stroke-width:1.2}
 .tbl{overflow-x:auto;margin:0 0 14px}.tbl table{border-collapse:collapse;width:100%;font-size:.92em}.tbl th,.tbl td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.kgrid.suguru .kcell{color:var(--brand)}
+.kgrid.suguru .kcell.given{color:var(--ink);background:rgba(127,134,155,.14);cursor:default}
+#sgsolver .kcell{font-size:calc(min(78vw,440px)/var(--kn)*.42)}
+#sgsolver [hidden]{display:none!important}

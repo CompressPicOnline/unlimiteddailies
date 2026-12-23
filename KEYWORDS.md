@@ -135,6 +135,11 @@ Recheck sumbreak unlimited + mathler unlimited on Monday 21 Dec.
 - 2026-12-22: /tango-solver/ (pos 18.2, CTR 9%; "tango solver" pos 7, "todays tango" pos 40, "tango answer today" pos 34) → section "Stuck? Check for these forced moves in order" (5-step checklist + own worked row; gap vs tango-unlimited.com/tips), FAQs "Can you show today's Tango answer?" (→ enter your board, no official board copied) and "Is Tango the same as Takuzu?". Title kept (CTR ≥3%).
 - Internal links 22 Dec: Tango solver ← Queens solver, Zip solver, Mini Sudoku solver; Digits solver ← Mathler solver, Sumplete solver. Home "Popular puzzles" unchanged (top 5 still the same).
 - Next candidates: /mathler-solver/ (from 23 Dec), /patches-solver/, /sumbreak-solver/ + /nerdle-solver/ (from 26 Dec), /how-to-play-sumbreak/ + /nerdle-unlimited/ (from 27 Dec).
+- 2026-12-23 re-rank (24 Nov–22 Dec): /nerdle-solver/ 720 / 34.2 / 0.1% · /mathler-solver/ 562 / 10.8 / 2.0% · /skyscrapers-unlimited/ 292 / 8.6 / 0.3% (junk) · / 178 / 10.4 / 3.9% · /sumbreak-unlimited/ 174 / 11.0 / 5.2% · /nerdle-unlimited/ 108 / 12.7 / 0.9% · /digits-solver/ 107 / 15.8 / 0.9% · /sumbreak-solver/ 104 / 9.7 / 1.9% · /how-to-play-sumbreak/ 88 / 9.7 / 2.3% · /tango-solver/ 67 / 18.2 / 9.0% · /patches-solver/ 65 / 16.7 / 1.5%.
+- 2026-12-23: /mathler-solver/ (pos 10.8, CTR 2.0%; "mathler answer today" 116 imp pos 9.8, "mathler today" 21 pos 14.3, "todays mathler answer" 20 pos 9.1, "mathler hint" pos 31) → CTR title "Today's Mathler Answer & Hints – Free Mathler Solver" + new meta, new spoiler-free "Just a hint, please" button (signs every remaining answer uses, then certain squares), section "Mathler hints for today: a nudge, not the answer" with our example, 2 FAQs (hint instead of answer; swapped answers). Top Google results are gfinity daily-answer posts (republish the official answer – we never do).
+- 2026-12-23: /patches-solver/ (pos 16.7, CTR 1.5%; query rows anonymised) → "Worked example" section (our own 6×6 example board, clue-by-clue order), 2 FAQs (works for the LinkedIn Patches game; one patch as a hint). Title kept (pos >15).
+- Internal links 23 Dec: Mathler solver ← Nerdle solver, Nerdle Unlimited; Patches solver ← Queens solver, Zip solver. Home "Popular puzzles" unchanged.
+- Next candidates: /sumbreak-solver/ + /nerdle-solver/ (from 26 Dec), /how-to-play-sumbreak/ + /nerdle-unlimited/ (from 27 Dec), /sumbreak-unlimited/ + /sumplete-unlimited/ (from 28 Dec).
 
 ## 2026-12-19 (daily, Section 4)
 - /mathler-unlimited/: "mathler" pos 23 (6 imp), "mathler unlimited" pos 7 → FAQ "How do you play the Mathler game?"
@@ -149,3 +154,7 @@ Recheck sumbreak unlimited + mathler unlimited on Monday 21 Dec.
 
 ## 2026-12-22 (daily, Section 4)
 - /pips-solver/: "pips solver" pos 12 (8 imp), "pip solver" pos 14, Bing "pips today help" pos 8 / "lösung pips schwierig" pos 6 → FAQ "Does it help with Easy, Medium and Hard Pips boards?" (+ one-domino hint advice). Other pos 2–30 queries are on pages changed <5 days ago or junk (skyscraper verbs).
+
+## 2026-12-23 (daily, Section 4)
+- /digits-unlimited/: "digits game unlimited" pos 8.1 (17 imp, 1 click), "digits unlimited" pos 8 (7 imp) → FAQ "How many Digits games can I play in a day?" (+ JSON-LD). Other pos 2–30 queries are on pages changed <5 days ago or junk (skyscraper verbs).
+- New pages: /suguru-unlimited/ targets "suguru unlimited / suguru online / suguru game / tectonic puzzle"; /suguru-solver/ targets "suguru solver / tectonic solver / suguru answer".

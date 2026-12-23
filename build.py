@@ -8,10 +8,10 @@ SITE = "Unlimited Dailies"
 EMAIL = "contact@unlimiteddailies.com"
 TODAY = datetime.date.today().isoformat()
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
-V = "32"  # bump to bust asset cache
+V = "33"  # bump to bust asset cache
 INDEXNOW_KEY = "3753766b9ea89f1d1682ceed22f858eb"  # IndexNow key file served at /<key>.txt
 
-NAV = [("/sumbreak-unlimited/", "Sumbreak"), ("/queens-unlimited/", "Queens"), ("/tango-unlimited/", "Tango"), ("/zip-unlimited/", "Zip"), ("/mini-sudoku-unlimited/", "Mini Sudoku"), ("/patches-unlimited/", "Patches"), ("/pips-unlimited/", "Pips"), ("/nerdle-unlimited/", "Nerdle"), ("/mathler-unlimited/", "Mathler"), ("/digits-unlimited/", "Digits"), ("/sumplete-unlimited/", "Sumplete"), ("/nonogram-unlimited/", "Nonogram"), ("/calcudoku-unlimited/", "Calcudoku"), ("/killer-sudoku-unlimited/", "Killer Sudoku"), ("/kakuro-unlimited/", "Kakuro"), ("/hashi-unlimited/", "Hashi"), ("/futoshiki-unlimited/", "Futoshiki"), ("/skyscrapers-unlimited/", "Skyscrapers"), ("/light-up-unlimited/", "Light Up"), ("/slitherlink-unlimited/", "Slitherlink"), ("/tents-unlimited/", "Tents"), ("/hitori-unlimited/", "Hitori"), ("/nurikabe-unlimited/", "Nurikabe"), ("/masyu-unlimited/", "Masyu")]
+NAV = [("/sumbreak-unlimited/", "Sumbreak"), ("/queens-unlimited/", "Queens"), ("/tango-unlimited/", "Tango"), ("/zip-unlimited/", "Zip"), ("/mini-sudoku-unlimited/", "Mini Sudoku"), ("/patches-unlimited/", "Patches"), ("/pips-unlimited/", "Pips"), ("/nerdle-unlimited/", "Nerdle"), ("/mathler-unlimited/", "Mathler"), ("/digits-unlimited/", "Digits"), ("/sumplete-unlimited/", "Sumplete"), ("/nonogram-unlimited/", "Nonogram"), ("/calcudoku-unlimited/", "Calcudoku"), ("/killer-sudoku-unlimited/", "Killer Sudoku"), ("/kakuro-unlimited/", "Kakuro"), ("/hashi-unlimited/", "Hashi"), ("/futoshiki-unlimited/", "Futoshiki"), ("/skyscrapers-unlimited/", "Skyscrapers"), ("/light-up-unlimited/", "Light Up"), ("/slitherlink-unlimited/", "Slitherlink"), ("/tents-unlimited/", "Tents"), ("/hitori-unlimited/", "Hitori"), ("/nurikabe-unlimited/", "Nurikabe"), ("/masyu-unlimited/", "Masyu"), ("/suguru-unlimited/", "Suguru")]
 
 def head(title, desc, path, extra_schema=None, noindex=False):
     url = DOMAIN + path
@@ -63,7 +63,7 @@ def head(title, desc, path, extra_schema=None, noindex=False):
 
 FOOT = f"""</div></main>
 <footer class="site"><div class="wrap">
-<p><a href="/">Home</a><a href="/sumbreak-unlimited/">Sumbreak Unlimited</a><a href="/sumbreak-solver/">Sumbreak Solver</a><a href="/how-to-play-sumbreak/">How to Play Sumbreak</a><a href="/queens-unlimited/">Queens Unlimited</a><a href="/queens-solver/">Queens Solver</a><a href="/tango-unlimited/">Tango Unlimited</a><a href="/tango-solver/">Tango Solver</a><a href="/zip-unlimited/">Zip Unlimited</a><a href="/zip-solver/">Zip Solver</a><a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a><a href="/mini-sudoku-solver/">Mini Sudoku Solver</a><a href="/patches-unlimited/">Patches Unlimited</a><a href="/patches-solver/">Patches Solver</a><a href="/pips-unlimited/">Pips Unlimited</a><a href="/pips-solver/">Pips Solver</a><a href="/nerdle-unlimited/">Nerdle Unlimited</a><a href="/nerdle-solver/">Nerdle Solver</a><a href="/mathler-unlimited/">Mathler Unlimited</a><a href="/mathler-solver/">Mathler Solver</a><a href="/digits-unlimited/">Digits Unlimited</a><a href="/digits-solver/">Digits Solver</a><a href="/sumplete-unlimited/">Sumplete Unlimited</a><a href="/sumplete-solver/">Sumplete Solver</a><a href="/nonogram-unlimited/">Nonogram Unlimited</a><a href="/nonogram-solver/">Nonogram Solver</a><a href="/calcudoku-unlimited/">Calcudoku Unlimited</a><a href="/calcudoku-solver/">Calcudoku Solver</a><a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a><a href="/killer-sudoku-solver/">Killer Sudoku Solver</a><a href="/kakuro-unlimited/">Kakuro Unlimited</a><a href="/kakuro-solver/">Kakuro Solver</a><a href="/hashi-unlimited/">Hashi Unlimited</a><a href="/hashi-solver/">Hashi Solver</a><a href="/futoshiki-unlimited/">Futoshiki Unlimited</a><a href="/futoshiki-solver/">Futoshiki Solver</a><a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a><a href="/skyscrapers-solver/">Skyscrapers Solver</a><a href="/light-up-unlimited/">Light Up Unlimited</a><a href="/light-up-solver/">Light Up Solver</a><a href="/slitherlink-unlimited/">Slitherlink Unlimited</a><a href="/slitherlink-solver/">Slitherlink Solver</a><a href="/tents-unlimited/">Tents Unlimited</a><a href="/tents-solver/">Tents Solver</a><a href="/hitori-unlimited/">Hitori Unlimited</a><a href="/hitori-solver/">Hitori Solver</a><a href="/nurikabe-unlimited/">Nurikabe Unlimited</a><a href="/nurikabe-solver/">Nurikabe Solver</a><a href="/masyu-unlimited/">Masyu Unlimited</a><a href="/masyu-solver/">Masyu Solver</a><a href="/free-printable-puzzles/">Free Printable Puzzles</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></p>
+<p><a href="/">Home</a><a href="/sumbreak-unlimited/">Sumbreak Unlimited</a><a href="/sumbreak-solver/">Sumbreak Solver</a><a href="/how-to-play-sumbreak/">How to Play Sumbreak</a><a href="/queens-unlimited/">Queens Unlimited</a><a href="/queens-solver/">Queens Solver</a><a href="/tango-unlimited/">Tango Unlimited</a><a href="/tango-solver/">Tango Solver</a><a href="/zip-unlimited/">Zip Unlimited</a><a href="/zip-solver/">Zip Solver</a><a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a><a href="/mini-sudoku-solver/">Mini Sudoku Solver</a><a href="/patches-unlimited/">Patches Unlimited</a><a href="/patches-solver/">Patches Solver</a><a href="/pips-unlimited/">Pips Unlimited</a><a href="/pips-solver/">Pips Solver</a><a href="/nerdle-unlimited/">Nerdle Unlimited</a><a href="/nerdle-solver/">Nerdle Solver</a><a href="/mathler-unlimited/">Mathler Unlimited</a><a href="/mathler-solver/">Mathler Solver</a><a href="/digits-unlimited/">Digits Unlimited</a><a href="/digits-solver/">Digits Solver</a><a href="/sumplete-unlimited/">Sumplete Unlimited</a><a href="/sumplete-solver/">Sumplete Solver</a><a href="/nonogram-unlimited/">Nonogram Unlimited</a><a href="/nonogram-solver/">Nonogram Solver</a><a href="/calcudoku-unlimited/">Calcudoku Unlimited</a><a href="/calcudoku-solver/">Calcudoku Solver</a><a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a><a href="/killer-sudoku-solver/">Killer Sudoku Solver</a><a href="/kakuro-unlimited/">Kakuro Unlimited</a><a href="/kakuro-solver/">Kakuro Solver</a><a href="/hashi-unlimited/">Hashi Unlimited</a><a href="/hashi-solver/">Hashi Solver</a><a href="/futoshiki-unlimited/">Futoshiki Unlimited</a><a href="/futoshiki-solver/">Futoshiki Solver</a><a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a><a href="/skyscrapers-solver/">Skyscrapers Solver</a><a href="/light-up-unlimited/">Light Up Unlimited</a><a href="/light-up-solver/">Light Up Solver</a><a href="/slitherlink-unlimited/">Slitherlink Unlimited</a><a href="/slitherlink-solver/">Slitherlink Solver</a><a href="/tents-unlimited/">Tents Unlimited</a><a href="/tents-solver/">Tents Solver</a><a href="/hitori-unlimited/">Hitori Unlimited</a><a href="/hitori-solver/">Hitori Solver</a><a href="/nurikabe-unlimited/">Nurikabe Unlimited</a><a href="/nurikabe-solver/">Nurikabe Solver</a><a href="/masyu-unlimited/">Masyu Unlimited</a><a href="/masyu-solver/">Masyu Solver</a><a href="/suguru-unlimited/">Suguru Unlimited</a><a href="/suguru-solver/">Suguru Solver</a><a href="/free-printable-puzzles/">Free Printable Puzzles</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a></p>
 <p>© {datetime.date.today().year} {SITE}. Free, unofficial practice puzzles. Not affiliated with, endorsed by or connected to LinkedIn Corporation, Microsoft, The New York Times Company or the makers of Nerdle or Mathler. "Sumbreak", "Queens", "Tango", "Zip", "Mini Sudoku", "Patches", "Pips", "Nerdle", "Mathler" and "Digits" are used only to describe puzzle styles.</p>
 </div></footer>
 """
@@ -726,7 +726,7 @@ def build():
 <p>When it shows the answer, it starts with the queen in the smallest region. That is the same place a good human solver looks first, so revealing a single queen is often enough to get you going again.</p>
 
 <h2>Solve it yourself next time</h2>
-<p>Three habits solve most boards without help: start with the smallest region, cross out the row and column of any region that sits completely in one line, and after every queen mark all eight squares around it. Practise them on fresh boards in <a href="/queens-unlimited/">Queens Unlimited</a> – every board there is checked to have exactly one solution. Stuck on a sun-and-moon grid instead? The <a href="/tango-solver/">Tango solver</a> explains every square it fills.</p>
+<p>Three habits solve most boards without help: start with the smallest region, cross out the row and column of any region that sits completely in one line, and after every queen mark all eight squares around it. Practise them on fresh boards in <a href="/queens-unlimited/">Queens Unlimited</a> – every board there is checked to have exactly one solution. Stuck on a sun-and-moon grid instead? The <a href="/tango-solver/">Tango solver</a> explains every square it fills, and the <a href="/patches-solver/">Patches solver</a> reveals a rectangle-splitting board one patch at a time.</p>
 
 <h2>FAQ</h2>
 {faq_html(qsfaqs)}
@@ -886,6 +886,17 @@ def build():
 </ol>
 <p>Here is check 5 on a row of our own: sun, sun, moon, empty, moon, empty. The row still needs one sun and one moon. Putting the moon in square 4 would make three moons in a row (squares 3–5), so square 4 is a sun and square 6 is a moon. That single idea finishes many boards that look stuck. The solver uses the same line reasoning, so when it reveals a square, look at the line it names and you will usually find one of these five patterns.</p>
 
+<h2>Worked example</h2>
+<p>Press <em>Load example</em> to fill a 6×6 board from our own generator, then <em>Solve</em>. Here is the order in which a careful player can find the patches:</p>
+<ol>
+<li><strong>The 1 in the top-left corner</strong> is a patch of one square – nothing to decide.</li>
+<li><strong>The 5 in row 1, column 4</strong> has only one rectangle that holds no other clue and stays on the board: the strip across row 1 from column 2 to column 6.</li>
+<li><strong>The wide 2 in row 2, column 6</strong> must be row 2, columns 5–6, and <strong>the tall 8 in row 4, column 6</strong> must be the 2-wide, 4-tall block in columns 5–6, rows 3–6.</li>
+<li><strong>The tall 8 in row 5, column 2</strong> becomes columns 1–2, rows 2–5, and the 1 in row 6, column 4 is a single square.</li>
+<li><strong>The square 4 in row 3, column 4</strong> had two possible outlines at the start; now only rows 2–3, columns 3–4 is left. The 2 in row 4, column 4 then runs down to row 5, the tall 3 in row 5, column 3 fills column 3 from row 4 to row 6, and the 2 in row 6, column 2 takes the last two squares in the bottom-left corner.</li>
+</ol>
+<p>Notice the pattern: six of the ten clues had only one possible rectangle from the start. On most boards, finding those first does half the work.</p>
+
 <h2>Solve it yourself next time</h2>
 <p>Most boards fall to three habits: put the opposite symbol at both ends of every pair, fill the gap between two equal symbols, and finish any line that already has its full share of one symbol. Practise them on fresh boards in <a href="/tango-unlimited/">Tango Unlimited</a> – every board there is checked to have exactly one solution that can be reached without guessing.</p>
 
@@ -1030,7 +1041,7 @@ def build():
 <p>With those checks, a typical 6×6 to 8×8 board is solved in a fraction of a second. The solver then keeps searching for a second answer. If it finds one, it tells you, because a real Zip board has exactly one path and a second answer means part of the board is missing.</p>
 
 <h2>Solve it yourself next time</h2>
-<p>Three habits crack most Zip boards: fix the corners first, because a corner square can only be entered and left one way; never leave an empty square with just one open neighbour; and never cut a group of empty squares off from the rest of the board. Practise them on fresh boards in <a href="/zip-unlimited/">Zip Unlimited</a> – every board there has exactly one solution, and the hint shows you exactly where a path went wrong. For another LinkedIn-style grid with step-by-step reasons, try the <a href="/tango-solver/">Tango solver</a>.</p>
+<p>Three habits crack most Zip boards: fix the corners first, because a corner square can only be entered and left one way; never leave an empty square with just one open neighbour; and never cut a group of empty squares off from the rest of the board. Practise them on fresh boards in <a href="/zip-unlimited/">Zip Unlimited</a> – every board there has exactly one solution, and the hint shows you exactly where a path went wrong. For another LinkedIn-style grid with step-by-step reasons, try the <a href="/tango-solver/">Tango solver</a> or the <a href="/patches-solver/">Patches solver</a>, which shows the answer one rectangle at a time.</p>
 
 <h2>FAQ</h2>
 {faq_html(zsfaqs)}
@@ -1293,6 +1304,8 @@ def build():
         ("Why does the solver say there is no solution?", "A clue was probably entered with the wrong number or shape, or a clue is missing. If all clues have numbers, they must add up to the number of squares on the board – the solver checks that first."),
         ("Why does it say there is more than one answer?", "Real Patches boards have exactly one solution. If the solver finds two, part of the puzzle is missing – usually a shape entered as Any that is really wide, tall or square."),
         ("What sizes does the Patches solver support?", "Boards from 4×4 to 10×10, with any mix of numbered and numberless clues."),
+        ("Does it work for the LinkedIn Patches game?", "Yes. The solver uses the same general rules as the Patches puzzle on LinkedIn – split the board into rectangles, one clue in each, matching its number and shape – so you can type in the board you are stuck on and reveal as much or as little of the answer as you want. No LinkedIn puzzle is stored or copied on this site."),
+        ("Can I see just one patch as a hint?", "Yes. After Solve, only the first patch is shown – the one with the fewest possible outlines. Press Show next patch for one more, or stop and finish the board yourself."),
         ("Is my board sent anywhere?", "No. The solver runs completely in your browser, in a background thread so the page stays responsive. Nothing you enter is uploaded or stored."),
     ]
     body = f"""
@@ -1333,6 +1346,17 @@ def build():
 <p>It then fills the board the way a careful player would. It always works on the clue with the fewest rectangles still available, places one, and checks that every empty square can still be reached by at least one remaining clue. If a square becomes unreachable, that choice was wrong and the solver steps back. Because it tries the most constrained clue first, real puzzles are solved in a fraction of a second.</p>
 <p>After the first answer is found, the solver keeps looking for a second one. Proper Patches boards have exactly one solution, so if it finds two it tells you – the most common sign that a shape or number was entered differently from your puzzle.</p>
 <p>The revealed order is chosen to teach: each step names the clue and how many rectangles it still had at that moment. "The only patch that still fits" is a deduction you can make yourself next time.</p>
+
+<h2>Worked example</h2>
+<p>Press <em>Load example</em> to fill a 6×6 board from our own generator, then <em>Solve</em>. Here is the order in which a careful player can find the patches:</p>
+<ol>
+<li><strong>The 1 in the top-left corner</strong> is a patch of one square – nothing to decide.</li>
+<li><strong>The 5 in row 1, column 4</strong> has only one rectangle that holds no other clue and stays on the board: the strip across row 1 from column 2 to column 6.</li>
+<li><strong>The wide 2 in row 2, column 6</strong> must be row 2, columns 5–6, and <strong>the tall 8 in row 4, column 6</strong> must be the 2-wide, 4-tall block in columns 5–6, rows 3–6.</li>
+<li><strong>The tall 8 in row 5, column 2</strong> becomes columns 1–2, rows 2–5, and the 1 in row 6, column 4 is a single square.</li>
+<li><strong>The square 4 in row 3, column 4</strong> had two possible outlines at the start; now only rows 2–3, columns 3–4 is left. The 2 in row 4, column 4 then runs down to row 5, the tall 3 in row 5, column 3 fills column 3 from row 4 to row 6, and the 2 in row 6, column 2 takes the last two squares in the bottom-left corner.</li>
+</ol>
+<p>Notice the pattern: six of the ten clues had only one possible rectangle from the start. On most boards, finding those first does half the work.</p>
 
 <h2>Solve it yourself next time</h2>
 <p>Most boards fall to three habits: start with corner and edge clues, place clues whose shape and number allow just one outline, and look for empty squares that only one clue can reach. Practise them on fresh boards in <a href="/patches-unlimited/">Patches Unlimited</a> – every board there has exactly one solution, and the hint tells you which clue is the most constrained.</p>
@@ -1497,6 +1521,17 @@ def build():
 <h2>Worked example</h2>
 <p>Press <em>Load example</em> to put one of our own Medium boards with eight dominoes into the solver, then press Solve. The first domino usually lands on a corner or dead-end square: it has only one free neighbour, so the domino's direction is fixed, and its region often allows just one value. Each following step takes the next-tightest square. Watching those first two or three steps is the quickest way to learn where to start on your own boards.</p>
 
+<h2>Worked example</h2>
+<p>Press <em>Load example</em> to fill a 6×6 board from our own generator, then <em>Solve</em>. Here is the order in which a careful player can find the patches:</p>
+<ol>
+<li><strong>The 1 in the top-left corner</strong> is a patch of one square – nothing to decide.</li>
+<li><strong>The 5 in row 1, column 4</strong> has only one rectangle that holds no other clue and stays on the board: the strip across row 1 from column 2 to column 6.</li>
+<li><strong>The wide 2 in row 2, column 6</strong> must be row 2, columns 5–6, and <strong>the tall 8 in row 4, column 6</strong> must be the 2-wide, 4-tall block in columns 5–6, rows 3–6.</li>
+<li><strong>The tall 8 in row 5, column 2</strong> becomes columns 1–2, rows 2–5, and the 1 in row 6, column 4 is a single square.</li>
+<li><strong>The square 4 in row 3, column 4</strong> had two possible outlines at the start; now only rows 2–3, columns 3–4 is left. The 2 in row 4, column 4 then runs down to row 5, the tall 3 in row 5, column 3 fills column 3 from row 4 to row 6, and the 2 in row 6, column 2 takes the last two squares in the bottom-left corner.</li>
+</ol>
+<p>Notice the pattern: six of the ten clues had only one possible rectangle from the start. On most boards, finding those first does half the work.</p>
+
 <h2>Solve it yourself next time</h2>
 <p>Most boards fall to three habits: start with squares that have only one free neighbour, fill regions whose total allows a single combination, and count the values left in the tray before you spend a rare one. Practise them on fresh boards in <a href="/pips-unlimited/">Pips Unlimited</a> – every board there has exactly one answer, and the hint shows you the tightest square.</p>
 
@@ -1616,7 +1651,7 @@ def build():
 
 <h2>Worked example</h2>
 <p>Say the hidden equation is 8 squares long. You start with <strong>12+35=47</strong>. The 2 turns green, the 5, = , 4 and 7 turn orange, and 1, + and 3 are grey. So square 2 is a 2, there is no + and no 1 or 3, and the = sits somewhere else – most likely square 7, which would make the result a single digit. Next you try <strong>9×8−1=71</strong>: the − and = are orange, the 8 and 7 are orange, the rest grey. Now you know the answer has a − but no ×, so it probably uses ÷ with a 7, 8, 4 and 5 left to place. Putting 2 in square 2 and = in square 7 leaves very few options: <strong>72÷8−4=5</strong> or <strong>72÷8−5=4</strong>. One more guess settles it. That is the kind of reasoning the <a href="/nerdle-solver/">solver</a> also shows you.</p>
-<p>Prefer a puzzle where you are given the result and only have to find the calculation? Try <a href="/mathler-unlimited/">Mathler Unlimited</a>, our target-number version.</p>
+<p>Prefer a puzzle where you are given the result and only have to find the calculation? Try <a href="/mathler-unlimited/">Mathler Unlimited</a>, our target-number version – and if today's Mathler has you stuck, the <a href="/mathler-solver/">Mathler solver</a> gives hints from your own clues.</p>
 
 <h2>Mini, classic or Maxi: which Nerdle length should you play?</h2>
 <p>Nerdle-style puzzles come in several lengths, and each one plays differently. Our four levels cover the common sizes:</p>
@@ -1698,7 +1733,7 @@ def build():
 <p>Press <em>Load example</em> to see two guesses from a real game. After <strong>12+35=47</strong> (2 green; 5, =, 4 and 7 orange) and <strong>9×8−1=71</strong> (−, =, 8 and 7 orange), only two equations remain: 72÷8−4=5 and 72÷8−5=4. The solver suggests one of them; if it is not right, the other one is.</p>
 
 <h2>Solve it yourself next time</h2>
-<p>Three habits make the solver unnecessary most days: start with eight different characters, pin down the = sign early so you know how long the result is, and work backwards from the result once you have it. Practise them on fresh equations in <a href="/nerdle-unlimited/">Nerdle Unlimited</a> – as many as you like, at four different lengths.</p>
+<p>Three habits make the solver unnecessary most days: start with eight different characters, pin down the = sign early so you know how long the result is, and work backwards from the result once you have it. Practise them on fresh equations in <a href="/nerdle-unlimited/">Nerdle Unlimited</a> – as many as you like, at four different lengths. Stuck on a target-number puzzle instead, where only the result is shown? The <a href="/mathler-solver/">Mathler solver</a> works from your target and colour clues and can give a hint without the answer.</p>
 
 <h2>FAQ</h2>
 """ + faq_html(nsfaqs) + """
@@ -1805,11 +1840,13 @@ def build():
         ("Can the solver give me today's Mathler answer?", "Yes, from your own game. We do not publish the official daily answer, but if you type today's target and the guesses you have already made with their colours, the solver usually narrows it down to one calculation after one or two guesses and shows it as the answer."),
         ("Does it work for Easy Mathler?", "Yes. Choose 5 squares (easy) under Length, type the target and your guesses, and press Find the answer. Five-square targets have far fewer possible calculations, so one guess is often enough."),
         ("Which lengths are supported?", "5 and 6 squares. Six squares is the classic size; five is the short easy format."),
+        ("Can I get a Mathler hint instead of the answer?", "Yes. After you press Find the answer, press <em>Just a hint, please</em>. The first hint tells you which signs every remaining answer uses; each further press reveals one square that is the same in every remaining answer. The answer itself stays hidden until you open the list."),
+        ("Why does the list show answers that look almost the same?", "Because 12×3+5 and 3×12+5 are different strings of squares with the same value. Many target-number games accept such swapped answers as correct, so when only swapped versions are left you have practically solved today's puzzle."),
         ("Is my game sent anywhere?", "No. Everything runs in your browser and nothing you type is uploaded or stored."),
     ]
     body = """
 <h1>Mathler Solver – Get Today's Mathler Answer From Your Target and Clues</h1>
-<div class="stuck"><strong>Stuck on today's Mathler?</strong> Enter your target and colour clues below and get the answer in seconds. Free, works for the 5-square Easy Mathler format too, no sign-up.</div>
+<div class="stuck"><strong>Stuck on today's Mathler?</strong> Enter your target and colour clues below and get the answer in seconds – or press <em>Just a hint, please</em> for a spoiler-free nudge. Free, works for the 5-square Easy Mathler format too, no sign-up.</div>
 <form id="msolver" class="card" autocomplete="off" style="--nl:6">
   <label>Target: <input name="target" inputmode="numeric" maxlength="5" placeholder="e.g. 41" style="font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;width:6em;background:var(--card);color:var(--ink)"></label>
   <label>Length:
@@ -1841,6 +1878,15 @@ def build():
 <h2>Worked example</h2>
 <p>Press <em>Load example</em>. The target is 41 and the first guess <strong>21+4×5</strong> showed the final 5 green, the 4 grey and everything else orange. Of 1,428 calculations that make 41, only three survive: 12×3+5, 18×2+5 and 3×12+5. Since swapped answers are accepted in most target-number games, there are really just two choices left.</p>
 
+<h2>Mathler hints for today: a nudge, not the answer</h2>
+<p>Many players only want a push in the right direction. After your clues are in, the solver looks at <em>every</em> calculation that still fits and only tells you what is true for all of them, so a hint never gives away more than you ask for:</p>
+<ol>
+<li><strong>Signs first.</strong> The first hint names the signs every remaining answer uses – for example "the answer uses × and +". That alone often tells you the shape of the calculation.</li>
+<li><strong>Then single squares.</strong> Each further press reveals one square that is identical in all remaining answers, such as "square 5 is +". Squares you already have in green are skipped.</li>
+<li><strong>Then your own move.</strong> When no safe hint is left, the best next guess or the list of possible answers is one click away.</li>
+</ol>
+<p>In the worked example above (target 41, first guess 21+4×5), the first hint says the answer uses × and +, and the second shows that square 5 is +. With the green 5 already in square 6, you know the answer ends in +5 and the first four squares must make 36 – enough to find 12×3 yourself.</p>
+
 <h2>Learn to solve without help</h2>
 <p>Split the target into a product plus a small correction, open with a guess that repeats nothing, and fix the position of the signs early. You can practise exactly that on endless fresh targets in <a href="/mathler-unlimited/">Mathler Unlimited</a>. If you prefer finding a complete equation, try the <a href="/nerdle-solver/">Nerdle solver</a> instead, or the <a href="/digits-solver/">Digits solver</a> when you have numbers and a target but no colour clues.</p>
 
@@ -1848,8 +1894,8 @@ def build():
 """ + faq_html(msfaqs) + """
 <p class="disclaimer">Unofficial tool. Not affiliated with Mathler or its makers. The solver runs entirely in your browser; your guesses are not sent anywhere.</p>
 """
-    page("/mathler-solver/", "Mathler Answer Today? Free Solver – Enter Your Clues",
-         "Stuck on today's Mathler? Enter the target and your colour clues and get the answer in seconds. Free, works for Easy Mathler too, no sign-up.",
+    page("/mathler-solver/", "Today's Mathler Answer & Hints – Free Mathler Solver",
+         "Stuck on today's Mathler? Type the target and your colour clues to get a spoiler-free hint or the answer in seconds. Free, Easy Mathler too, no sign-up.",
          body, f'<script src="/assets/nerdle-core.js?v={V}"></script>\n<script src="/assets/mathler-core.js?v={V}"></script>\n<script src="/assets/mathler-solver.js?v={V}"></script>',
          [faq_schema(msfaqs), {"@context": "https://schema.org", "@type": "WebApplication", "name": "Mathler Solver",
           "url": DOMAIN + "/mathler-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
@@ -1858,6 +1904,7 @@ def build():
     # ---------- Digits unlimited ----------
     dfaqs2 = [
         ("What is Digits Unlimited?", "Digits Unlimited is a free, unofficial practice version of the Digits-style numbers puzzle. You get six numbers and a target, and you combine the numbers two at a time with +, −, × and ÷ until one of them equals the target. Every puzzle is made by our own generator, so you can play as many as you like."),
+        ("How many Digits games can I play in a day?", "As many as you like. The original Digits game gave one set of puzzles per day; here every New puzzle press builds a fresh one, on any of the four levels, so the Digits game is truly unlimited. The Daily puzzle is extra: one shared board a day with a streak, if you want that routine too."),
         ("Is this the New York Times Digits game?", "No. The New York Times tested a daily maths game called Digits in 2023 and later retired it. Unlimited Dailies is an independent website with no connection to The New York Times; we only use the general idea of reaching a target from a handful of numbers. The puzzles, design and text here are our own."),
         ("Do I have to use all six numbers?", "No. Each number can be used at most once, but you can stop as soon as any tile shows the target. Many puzzles can be solved with three or four of the six numbers."),
         ("Which calculations are allowed?", "Any two numbers can be added or multiplied. Subtraction is allowed when the result stays positive, and division only when it comes out as a whole number. The result replaces the second number you tapped, so you can keep building on it."),
@@ -4345,6 +4392,172 @@ def build():
           "url": DOMAIN + "/masyu-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
           "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}])
 
+    # ---------- Suguru unlimited ----------
+    sgfaqs = [
+        ("What is Suguru Unlimited?", "Suguru Unlimited is a free page where you can play as many Suguru puzzles as you like. Suguru – also sold as Tectonic or Number Blocks – is a logic grid split into outlined regions: a region of five squares holds the numbers 1 to 5, a region of three holds 1 to 3, and equal numbers may never touch, not even diagonally. Every grid here is made by our own generator."),
+        ("How do you play Suguru?", "Fill every empty square with a number. A region with n squares must contain each number from 1 to n exactly once. Two squares that touch – side by side or corner to corner – may never hold the same number. Some numbers are given at the start; the rest you work out by logic."),
+        ("Does every Suguru here have exactly one answer?", "Yes. Before a grid is shown, our solver removes numbers one at a time and checks that the puzzle still has exactly one answer. If a number is needed for uniqueness, it stays. So you can always finish without guessing."),
+        ("What is the difference between the levels?", "Easy is a 5×5 grid with extra given numbers, Medium is 6×6, Hard is 7×7 and Expert is 8×8 with only the numbers the puzzle really needs. The Daily Suguru is a 6×6 grid that is the same for everyone each day."),
+        ("Is Suguru the same as Tectonic?", "Yes. Suguru is the Japanese name; in the Netherlands and Belgium the same puzzle is usually called Tectonic, and some books call it Number Blocks. The rules are the same everywhere: each region holds 1 to its size and equal numbers never touch."),
+        ("What does the Hint button do?", "If a square holds a wrong number, the hint fixes it. Otherwise it fills one empty square in the smallest unfinished region and tells you where. Hints are counted in the result you share."),
+        ("Is there a Suguru solver?", "Yes. In the <a href=\"/suguru-solver/\">Suguru solver</a> you draw the regions of any grid from 4×4 to 10×10, type the given numbers and see the full answer, or ask for a single square as a hint."),
+        ("Can I play with a keyboard or on my phone?", "Both work. On a phone, tap a square and then a number on the pad below the grid. On a computer, move with the arrow keys and type a number; Backspace clears a square. Your stats and daily streak stay on your own device."),
+    ]
+    sggame_schema = {
+        "@context": "https://schema.org", "@type": ["VideoGame", "WebApplication"],
+        "name": "Suguru Unlimited", "url": DOMAIN + "/suguru-unlimited/",
+        "description": "Free unlimited Suguru (Tectonic) puzzles: fill every region with 1 to its size so equal numbers never touch. 5×5 to 8×8 and a daily puzzle.",
+        "applicationCategory": "GameApplication", "operatingSystem": "Any (web browser)",
+        "genre": ["Puzzle", "Number puzzle", "Logic puzzle"], "gamePlatform": "Web browser", "playMode": "SinglePlayer",
+        "isAccessibleForFree": True, "inLanguage": "en",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "publisher": {"@type": "Organization", "name": SITE, "url": DOMAIN}
+    }
+    sggame = """
+<div id="kgame" data-default="easy">
+  <div class="levels" role="group" aria-label="Choose difficulty">
+    <button type="button" data-level-btn="daily">Daily</button>
+    <button type="button" data-level-btn="easy">Easy</button>
+    <button type="button" data-level-btn="medium">Medium</button>
+    <button type="button" data-level-btn="hard">Hard</button>
+    <button type="button" data-level-btn="expert">Expert</button>
+  </div>
+  <div class="meta"><span data-puzzle-title>Loading…</span><span>⏱ <span data-timer>0:00</span></span></div>
+  <div class="kgrid suguru" aria-label="Suguru grid with regions"></div>
+  <div class="kpad" role="group" aria-label="Number pad"></div>
+  <p class="game-msg" aria-live="polite"></p>
+  <div class="ctrl">
+    <button type="button" data-action="undo">↶ Undo</button>
+    <button type="button" data-action="restart">Restart</button>
+    <button type="button" data-action="hint">💡 Hint</button>
+    <button type="button" data-action="new">New puzzle →</button>
+  </div>
+  <p class="stats" data-stats></p>
+</div>
+<div class="modal" id="win-modal" hidden role="dialog" aria-modal="true" aria-labelledby="win-title">
+  <div class="card">
+    <h2 id="win-title" style="margin-top:0">✅ Suguru solved!</h2>
+    <p data-win-text></p>
+    <a class="btn primary" data-next href="#" style="text-decoration:none;display:inline-block">Next puzzle</a>
+    <button type="button" class="btn" data-share>Share result</button>
+    <button type="button" class="btn" data-close>Close</button>
+    <p class="more-games">Try another game: <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a> – sudoku with cage sums – <a href="/hitori-unlimited/">Hitori Unlimited</a> or <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>.</p>
+  </div>
+</div>
+"""
+    body = f"""
+<h1>Suguru Unlimited – Play Free Suguru Puzzles Online</h1>
+<p class="lead">Free, unlimited, no sign-up. Fill each region with 1 to its size so equal numbers never touch – endless new grids from 5×5 to 8×8, a daily Suguru, hints and undo.</p>
+{sggame}
+<div class="ad-slot"></div>
+
+<h2>How to play Suguru</h2>
+<ol>
+<li><strong>Look at the regions.</strong> Thick lines split the grid into regions of one to five squares.</li>
+<li><strong>Fill each region with 1 to its size.</strong> A region of four squares holds 1, 2, 3 and 4 once each; a region of one square always holds a 1.</li>
+<li><strong>Equal numbers never touch.</strong> Two squares that share a side or a corner may not hold the same number – even when they are in different regions.</li>
+<li><strong>Finish the grid.</strong> Numbers that break a rule turn red. When every square is filled correctly, you win.</li>
+</ol>
+<p>Stuck on a Suguru or Tectonic puzzle from a magazine or app? Draw it into the <a href="/suguru-solver/">Suguru solver</a> and get one square as a hint or the whole answer.</p>
+
+<h2>Why play unlimited Suguru?</h2>
+<p>Suguru is one of the friendliest logic puzzles to learn: there is no arithmetic and only two rules, yet the "no touching" rule makes every number influence the eight squares around it. That gives the puzzle a different feel from sudoku, where a number only affects its row, column and box. Puzzle books and apps usually give you a handful of grids, and newspaper versions appear once a day at most. Here the supply never ends. Start with Easy 5×5 grids, which keep a few extra numbers to get you going, move to 6×6 and 7×7 once you can solve them without the hint button, and try Expert 8×8 when you want a long, quiet think. Each grid has its own number in the address bar, so you can send the exact same puzzle to a friend and compare times.</p>
+
+<h2>Features</h2>
+<ul>
+<li><strong>Unlimited grids</strong> on four levels – Easy 5×5, Medium 6×6, Hard 7×7 and Expert 8×8.</li>
+<li><strong>Exactly one answer per grid</strong>, checked by our own solver before you see it.</li>
+<li><strong>A daily Suguru</strong> of our own, the same for everyone, with a streak and an archive of past dailies.</li>
+<li><strong>Live mistake check</strong>: repeated numbers in a region and equal numbers that touch turn red; undo, restart and a hint that fixes your first wrong square.</li>
+<li><strong>Number pad and keyboard</strong> – tap on a phone, or use arrow keys and digits on a computer.</li>
+<li><strong>Share your result</strong> with your time and grid size; nothing is given away.</li>
+</ul>
+
+<h2>Suguru strategy: five tips that solve most grids</h2>
+<h3>1. Single squares are always 1</h3>
+<p>A region of one square can only hold a 1. That also means none of its eight neighbours can be a 1, which often decides where the 1 goes in the regions next to it.</p>
+<h3>2. Count what is missing in each region</h3>
+<p>When a five-square region already shows 2, 3, 4 and 5, its last square is the 1. Check the nearly-full regions first after every move – they are the quickest wins.</p>
+<h3>3. Use the "no touching" rule as a shadow</h3>
+<p>Every number casts a shadow on the squares around it: none of them can hold that number. If a region needs a 4 and every square but one sits in the shadow of a 4, the remaining square must be the 4.</p>
+<h3>4. Two squares, two numbers</h3>
+<p>If two squares of a region must hold 2 and 3 between them, and both touch the same square of a neighbouring region, that neighbour can be neither 2 nor 3. This pair trick unlocks most Hard and Expert grids.</p>
+<h3>5. Big numbers live in big regions</h3>
+<p>A 5 can only go in a five-square region. On grids with few large regions the 5s and 4s have very few places to go, so place them early.</p>
+
+<h2>Worked example</h2>
+<p>Easy puzzle #1 is a 5×5 grid. The bottom-right corner is a region of one square, so it is <strong>1</strong>. The five-square region in the bottom-left (row 4, columns 1–2 and row 5, columns 1–3) already shows 5, 3, 4 and 2, so its last square, row 4, column 1, is the missing <strong>1</strong>. The four-square region on the left (row 2, column 1 and row 3, columns 1–3) shows a 4 and needs 1, 2 and 3. Row 3, column 3 touches the 1 below it and the 3 in row 2, column 4, so it must be <strong>2</strong>. Row 3, column 1 touches the 1 we just placed in row 4, column 1, so it is <strong>3</strong>, and row 2, column 1 is <strong>1</strong>. The remaining regions fall the same way, one square at a time, with no guessing.</p>
+
+<h2>Daily Suguru archive</h2>
+<p>Past daily puzzles stay playable here. Archive puzzles count towards your stats; only today's puzzle extends your streak.</p>
+{game_archive(datetime.date(2026, 12, 23), "/suguru-unlimited/")}
+
+<h2>Frequently asked questions</h2>
+{faq_html(sgfaqs)}
+<p class="disclaimer">Unlimited Dailies is an independent website. It is not affiliated with, sponsored by or endorsed by any Suguru or Tectonic app, magazine or puzzle publisher. Suguru is a general puzzle type; every puzzle, the design and the text on this page are our own.</p>
+"""
+    page("/suguru-unlimited/", "Suguru Unlimited – Free Suguru (Tectonic) Puzzles",
+         "Play Suguru unlimited for free: fill every region with 1 to its size so equal numbers never touch. 5×5 to 8×8, a daily puzzle, hints, no sign-up.",
+         body, f'<script src="/assets/suguru-core.js?v={V}"></script>\n<script src="/assets/suguru.js?v={V}"></script>', [sggame_schema, faq_schema(sgfaqs)])
+
+    # ---------- Suguru solver ----------
+    sgsfaqs = [
+        ("How do I enter my Suguru?", "Choose the width and height. In Regions mode, tap the squares of one region and press Add region; repeat until no grey squares are left. Then switch to Numbers, tap each square that has a given number and type it. Press Solve for the whole answer or Hint for a single square."),
+        ("Can it solve Tectonic and Number Blocks puzzles?", "Yes. Tectonic, Number Blocks and Suguru use the same rules – each region holds 1 to its size and equal numbers never touch – so any of them can be entered, from 4×4 up to 10×10, including grids that are not square."),
+        ("Stuck on today's Suguru – can it give just a hint?", "Yes. Enter your board as it is now and press Hint. The solver works out the full answer in the background but shows only one square, in the smallest region that is still open, so the rest stays yours to solve."),
+        ("What if the solver says there is no answer?", "Then no filling fits the regions and numbers you entered. Usually a number was typed into the wrong square, or two regions were joined by mistake. Squares that already clash are shown in red."),
+        ("What if a puzzle has more than one answer?", "Published Suguru puzzles have exactly one answer, and the solver confirms it. If your board allows several, it shows one of them and tells you so."),
+        ("Is my puzzle sent anywhere?", "No. The solver runs completely in your browser; nothing you enter is uploaded or stored."),
+    ]
+    body = """
+<h1>Suguru Solver – Free Answers for Suguru &amp; Tectonic</h1>
+<p class="lead">Stuck on today's Suguru? Draw the regions, type the given numbers and get the answer in a second – or just one square as a hint. Free, no sign-up.</p>
+<form id="sgsolver" class="card" autocomplete="off">
+  <p><label>Width: <select name="w"><option>4</option><option selected>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
+  <label>Height: <select name="h"><option>4</option><option selected>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label></p>
+  <div class="levels" role="group" aria-label="What to enter"><button type="button" data-mode="reg">1. Regions</button><button type="button" data-mode="num">2. Numbers</button></div>
+  <div class="kgrid suguru" aria-label="Your grid"></div>
+  <p class="stats" data-left></p>
+  <p><button class="btn" type="button" data-add>Add region</button></p>
+  <div class="kpad" role="group" aria-label="Number pad" hidden></div>
+  <button class="btn primary" type="submit">Solve</button>
+  <button class="btn" type="button" data-hint>Hint: one square</button>
+  <button class="btn" type="button" data-example>Load example</button>
+  <button class="btn" type="button" data-clear>Clear</button>
+</form>
+<div id="sgsolver-out" aria-live="polite"></div>
+<div class="ad-slot"></div>
+
+<h2>How to use the Suguru solver</h2>
+<ol>
+<li><strong>Pick the size</strong> of your grid. Width and height can differ – many Tectonic puzzles are 5×6 or 6×8.</li>
+<li><strong>Draw the regions.</strong> In <em>Regions</em> mode, tap the squares of one region (they turn blue) and press <em>Add region</em>. A single square can be its own region. Tap a finished region to remove it.</li>
+<li><strong>Type the givens.</strong> Switch to <em>Numbers</em>, tap a square and type its number with the pad or your keyboard.</li>
+<li><strong>Press Solve</strong> to see every number, or <em>Hint</em> to see only one square.</li>
+</ol>
+
+<h2>How the solver works</h2>
+<p>For each empty square the solver keeps a list of numbers that are still possible: from 1 up to the size of its region, minus every number already used in that region and minus every number in the eight squares around it. It always fills the square with the fewest options first. It also looks for "hidden singles" – a number a region still needs that fits in only one of its squares. If a square runs out of options, that branch is dropped at once. This makes even 10×10 grids solve in a moment, and the search runs in the background so the page never freezes. It does not stop at the first answer: it looks for a second one, which is how it can tell you whether your puzzle is unique.</p>
+
+<h2>Worked example</h2>
+<p>Press <em>Load example</em> to fill a 5×5 board with only five given numbers: a 4 in the top-left corner, a 3 in row 2, column 4, a 4 in row 3, column 2 and 4 and 2 in row 5, columns 2 and 3. The single-square region in the bottom-right corner must be 1. The top row is one five-square region, so it holds 1 to 5 once each; with the 4 already in its first square, the solver works out the order of the other four from the no-touching rule. Press Solve and you get this grid, confirmed as the only answer:</p>
+<p><code>4 3 2 5 1 · 1 5 1 3 2 · 3 4 2 5 4 · 1 5 1 3 2 · 3 4 2 4 1</code> (rows 1 to 5).</p>
+<p>Check any square: every region holds 1 up to its size, and no two touching squares share a number.</p>
+
+<h2>Practise without the solver</h2>
+<p>The best way to need a solver less is to play. <a href="/suguru-unlimited/">Suguru Unlimited</a> has endless grids with exactly one answer each, from Easy 5×5 to Expert 8×8, plus a daily puzzle. If you like region puzzles, the <a href="/killer-sudoku-solver/">killer sudoku solver</a> and the <a href="/hitori-solver/">Hitori solver</a> work the same way.</p>
+
+<h2>FAQ</h2>
+""" + faq_html(sgsfaqs) + """
+<p class="disclaimer">Unofficial tool. Not affiliated with any Suguru or Tectonic app, magazine or puzzle publisher. Suguru is a general puzzle type. The solver runs entirely in your browser; your puzzle is not sent anywhere.</p>
+"""
+    page("/suguru-solver/", "Suguru Solver – Free Suguru & Tectonic Answers",
+         "Free Suguru solver: draw the regions of any Suguru or Tectonic grid up to 10×10, type the givens and get the answer or a one-square hint in a second.",
+         body, f'<script src="/assets/suguru-core.js?v={V}"></script>\n<script src="/assets/suguru-solver.js?v={V}"></script>',
+         [faq_schema(sgsfaqs), {"@context": "https://schema.org", "@type": "WebApplication", "name": "Suguru Solver",
+          "url": DOMAIN + "/suguru-solver/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any",
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}])
+
     # ---------- Home ----------
     launch = datetime.date(2026, 11, 21)
     today_n = (datetime.date.today() - launch).days + 1
@@ -4395,7 +4608,9 @@ def build():
   <a class="card" href="/hashi-solver/"><strong>Hashi Solver</strong><small>Place your islands and see every bridge drawn.</small></a>
   <a class="card" href="/slitherlink-unlimited/"><strong>Slitherlink Unlimited</strong><small>Join the dots into one closed loop so every number counts its sides. 5×5 to 10×10 & a daily.</small></a>
   <a class="card" href="/slitherlink-solver/"><strong>Slitherlink Solver</strong><small>Type your numbers to see the whole loop drawn.</small></a>
-  <a class="card" href="/masyu-unlimited/"><strong>Masyu Unlimited <span class="tag">New</span></strong><small>Draw one loop through every pearl – straight through white, turn on black. 6×6 to 10×10 & a daily.</small></a>
+  <a class="card" href="/suguru-unlimited/"><strong>Suguru Unlimited <span class="tag">New</span></strong><small>Fill each region with 1 to its size – equal numbers never touch, not even diagonally. 5×5 to 8×8 & a daily.</small></a>
+  <a class="card" href="/suguru-solver/"><strong>Suguru Solver</strong><small>Draw your regions and givens to see the answer or one hint.</small></a>
+  <a class="card" href="/masyu-unlimited/"><strong>Masyu Unlimited</strong><small>Draw one loop through every pearl – straight through white, turn on black. 6×6 to 10×10 & a daily.</small></a>
   <a class="card" href="/masyu-solver/"><strong>Masyu Solver</strong><small>Tap in your pearls to see the whole loop drawn.</small></a>
   <a class="card" href="/nurikabe-unlimited/"><strong>Nurikabe Unlimited</strong><small>Shade the sea so every number sits in an island of its size – one connected sea, no 2×2 pools. 5×5 to 10×10 & a daily.</small></a>
   <a class="card" href="/nurikabe-solver/"><strong>Nurikabe Solver</strong><small>Type your numbers to see every island and the sea.</small></a>
@@ -4423,7 +4638,7 @@ def build():
 <li><strong>Always solvable</strong> puzzles, with hints and undo.</li>
 <li><strong>Fast and private</strong> – everything runs in your browser.</li>
 </ul>
-<p>Right now you can play <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, the newest daily number-merge puzzle, <a href="/queens-unlimited/">Queens Unlimited</a>, the colour-region logic puzzle with one queen per row, column and region, <a href="/tango-unlimited/">Tango Unlimited</a>, the sun-and-moon balance grid, <a href="/zip-unlimited/">Zip Unlimited</a>, the one-line path puzzle, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, the 6×6 number grid, <a href="/patches-unlimited/">Patches Unlimited</a>, the rectangle-splitting puzzle, <a href="/pips-unlimited/">Pips Unlimited</a>, the domino logic puzzle, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, the equation-guessing maths game, <a href="/mathler-unlimited/">Mathler Unlimited</a>, the target-number maths puzzle, <a href="/digits-unlimited/">Digits Unlimited</a>, the reach-the-target numbers game, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, the cross-out-to-match-the-totals grid, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic fill-the-squares picture logic puzzle, <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, the KenKen-style maths grid, <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a>, sudoku with cage sums, <a href="/kakuro-unlimited/">Kakuro Unlimited</a>, the number crossword, <a href="/hashi-unlimited/">Hashi Unlimited</a>, the bridges puzzle, <a href="/futoshiki-unlimited/">Futoshiki Unlimited</a>, the greater-than/less-than grid, <a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a>, the building-heights logic grid, <a href="/light-up-unlimited/">Light Up Unlimited</a>, the Akari-style bulb puzzle, <a href="/slitherlink-unlimited/">Slitherlink Unlimited</a>, the draw-one-loop puzzle, <a href="/tents-unlimited/">Tents Unlimited</a>, the tents-and-trees campsite puzzle, <a href="/hitori-unlimited/">Hitori Unlimited</a>, the shade-the-repeats number grid, <a href="/nurikabe-unlimited/">Nurikabe Unlimited</a>, the islands-and-sea shading puzzle, and <a href="/masyu-unlimited/">Masyu Unlimited</a>, the pearl loop puzzle – each with its own solver. More puzzle styles are on the way.</p>
+<p>Right now you can play <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, the newest daily number-merge puzzle, <a href="/queens-unlimited/">Queens Unlimited</a>, the colour-region logic puzzle with one queen per row, column and region, <a href="/tango-unlimited/">Tango Unlimited</a>, the sun-and-moon balance grid, <a href="/zip-unlimited/">Zip Unlimited</a>, the one-line path puzzle, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, the 6×6 number grid, <a href="/patches-unlimited/">Patches Unlimited</a>, the rectangle-splitting puzzle, <a href="/pips-unlimited/">Pips Unlimited</a>, the domino logic puzzle, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, the equation-guessing maths game, <a href="/mathler-unlimited/">Mathler Unlimited</a>, the target-number maths puzzle, <a href="/digits-unlimited/">Digits Unlimited</a>, the reach-the-target numbers game, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, the cross-out-to-match-the-totals grid, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic fill-the-squares picture logic puzzle, <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, the KenKen-style maths grid, <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a>, sudoku with cage sums, <a href="/kakuro-unlimited/">Kakuro Unlimited</a>, the number crossword, <a href="/hashi-unlimited/">Hashi Unlimited</a>, the bridges puzzle, <a href="/futoshiki-unlimited/">Futoshiki Unlimited</a>, the greater-than/less-than grid, <a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a>, the building-heights logic grid, <a href="/light-up-unlimited/">Light Up Unlimited</a>, the Akari-style bulb puzzle, <a href="/slitherlink-unlimited/">Slitherlink Unlimited</a>, the draw-one-loop puzzle, <a href="/tents-unlimited/">Tents Unlimited</a>, the tents-and-trees campsite puzzle, <a href="/hitori-unlimited/">Hitori Unlimited</a>, the shade-the-repeats number grid, <a href="/nurikabe-unlimited/">Nurikabe Unlimited</a>, the islands-and-sea shading puzzle, <a href="/masyu-unlimited/">Masyu Unlimited</a>, the pearl loop puzzle, and <a href="/suguru-unlimited/">Suguru Unlimited</a>, the Tectonic-style region number grid – each with its own solver. More puzzle styles are on the way.</p>
 <h2 id="archive">Daily puzzle archive</h2>
 <p>Missed a day? Every daily puzzle we have published stays here. Pick a number to replay it – the ones you have solved on this device are ticked. Only today's puzzle counts towards your streak.</p>
 <ul class="archive" data-archive>{archive_html}</ul>
@@ -4435,7 +4650,7 @@ def build():
 <p class="disclaimer">Unlimited Dailies is independent and not affiliated with LinkedIn, Microsoft, The New York Times or any other puzzle publisher.</p>
 """
     page("/", "Unlimited Dailies – Free Daily Puzzle Games & Solvers",
-         "Play a free daily puzzle, then endless boards of 22 puzzle styles like Queens, Tango, Zip and Nerdle, each with its own solver. No login, no download.",
+         "Play a free daily puzzle, then endless boards of 25 puzzle styles like Queens, Tango, Zip and Nerdle, each with its own solver. No login, no download.",
          body, GAME_JS, [faq_schema(dfaqs), {"@context": "https://schema.org", "@type": "WebSite", "name": SITE, "url": DOMAIN + "/"},
                          {"@context": "https://schema.org", "@type": "Organization", "name": SITE, "url": DOMAIN + "/", "logo": DOMAIN + "/favicon.svg", "email": EMAIL}])
 
@@ -4459,7 +4674,7 @@ def build():
     # ---------- About / Contact / Privacy / Terms ----------
     page("/about/", "About Unlimited Dailies", "About Unlimited Dailies: free unlimited practice versions of popular daily puzzle games.", f"""
 <h1>About Unlimited Dailies</h1>
-<p>Unlimited Dailies is a small independent website that makes free, unlimited practice versions of popular daily puzzle styles. Our games are <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, a number-merge logic puzzle with a <a href="/sumbreak-solver/">solver</a> and a <a href="/how-to-play-sumbreak/">strategy guide</a>, <a href="/queens-unlimited/">Queens Unlimited</a>, a colour-region queen-placement puzzle with its own <a href="/queens-solver/">Queens solver</a>, <a href="/tango-unlimited/">Tango Unlimited</a>, a sun-and-moon binary grid with a <a href="/tango-solver/">Tango solver</a>, <a href="/zip-unlimited/">Zip Unlimited</a>, a numbered path puzzle with a <a href="/zip-solver/">Zip solver</a>, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, a 6×6 sudoku with a <a href="/mini-sudoku-solver/">Mini Sudoku solver</a>, <a href="/patches-unlimited/">Patches Unlimited</a>, a rectangle-splitting puzzle with a <a href="/patches-solver/">Patches solver</a>, <a href="/pips-unlimited/">Pips Unlimited</a>, a domino logic puzzle with a <a href="/pips-solver/">Pips solver</a>, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, an equation-guessing maths game with a <a href="/nerdle-solver/">Nerdle solver</a>, <a href="/mathler-unlimited/">Mathler Unlimited</a>, a target-number maths puzzle with a <a href="/mathler-solver/">Mathler solver</a>, <a href="/digits-unlimited/">Digits Unlimited</a>, a reach-the-target numbers game with a <a href="/digits-solver/">Digits solver</a>, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, a sum-grid puzzle with a <a href="/sumplete-solver/">Sumplete solver</a>, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic picture logic puzzle with a <a href="/nonogram-solver/">nonogram solver</a>, <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, a KenKen-style maths grid with a <a href="/calcudoku-solver/">calcudoku solver</a>, <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a>, sudoku with cage sums, with a <a href="/killer-sudoku-solver/">killer sudoku solver</a>, <a href="/kakuro-unlimited/">Kakuro Unlimited</a>, the number crossword, with a <a href="/kakuro-solver/">kakuro solver</a>, <a href="/hashi-unlimited/">Hashi Unlimited</a>, the bridges puzzle, with a <a href="/hashi-solver/">hashi solver</a>, <a href="/futoshiki-unlimited/">Futoshiki Unlimited</a>, the inequality grid, with a <a href="/futoshiki-solver/">futoshiki solver</a>, <a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a>, the building-heights puzzle, with a <a href="/skyscrapers-solver/">skyscrapers solver</a>, <a href="/light-up-unlimited/">Light Up Unlimited</a>, the Akari-style bulb puzzle, with a <a href="/light-up-solver/">Light Up solver</a>, <a href="/slitherlink-unlimited/">Slitherlink Unlimited</a>, the loop puzzle, with a <a href="/slitherlink-solver/">Slitherlink solver</a>, <a href="/tents-unlimited/">Tents Unlimited</a>, the tents-and-trees puzzle, with a <a href="/tents-solver/">Tents solver</a>, <a href="/hitori-unlimited/">Hitori Unlimited</a>, the shade-the-repeats puzzle, with a <a href="/hitori-solver/">Hitori solver</a>, <a href="/nurikabe-unlimited/">Nurikabe Unlimited</a>, the islands-and-sea puzzle, with a <a href="/nurikabe-solver/">Nurikabe solver</a>, and <a href="/masyu-unlimited/">Masyu Unlimited</a>, the pearl loop puzzle, with a <a href="/masyu-solver/">Masyu solver</a>.</p>
+<p>Unlimited Dailies is a small independent website that makes free, unlimited practice versions of popular daily puzzle styles. Our games are <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a>, a number-merge logic puzzle with a <a href="/sumbreak-solver/">solver</a> and a <a href="/how-to-play-sumbreak/">strategy guide</a>, <a href="/queens-unlimited/">Queens Unlimited</a>, a colour-region queen-placement puzzle with its own <a href="/queens-solver/">Queens solver</a>, <a href="/tango-unlimited/">Tango Unlimited</a>, a sun-and-moon binary grid with a <a href="/tango-solver/">Tango solver</a>, <a href="/zip-unlimited/">Zip Unlimited</a>, a numbered path puzzle with a <a href="/zip-solver/">Zip solver</a>, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, a 6×6 sudoku with a <a href="/mini-sudoku-solver/">Mini Sudoku solver</a>, <a href="/patches-unlimited/">Patches Unlimited</a>, a rectangle-splitting puzzle with a <a href="/patches-solver/">Patches solver</a>, <a href="/pips-unlimited/">Pips Unlimited</a>, a domino logic puzzle with a <a href="/pips-solver/">Pips solver</a>, <a href="/nerdle-unlimited/">Nerdle Unlimited</a>, an equation-guessing maths game with a <a href="/nerdle-solver/">Nerdle solver</a>, <a href="/mathler-unlimited/">Mathler Unlimited</a>, a target-number maths puzzle with a <a href="/mathler-solver/">Mathler solver</a>, <a href="/digits-unlimited/">Digits Unlimited</a>, a reach-the-target numbers game with a <a href="/digits-solver/">Digits solver</a>, <a href="/sumplete-unlimited/">Sumplete Unlimited</a>, a sum-grid puzzle with a <a href="/sumplete-solver/">Sumplete solver</a>, <a href="/nonogram-unlimited/">Nonogram Unlimited</a>, the classic picture logic puzzle with a <a href="/nonogram-solver/">nonogram solver</a>, <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a>, a KenKen-style maths grid with a <a href="/calcudoku-solver/">calcudoku solver</a>, <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a>, sudoku with cage sums, with a <a href="/killer-sudoku-solver/">killer sudoku solver</a>, <a href="/kakuro-unlimited/">Kakuro Unlimited</a>, the number crossword, with a <a href="/kakuro-solver/">kakuro solver</a>, <a href="/hashi-unlimited/">Hashi Unlimited</a>, the bridges puzzle, with a <a href="/hashi-solver/">hashi solver</a>, <a href="/futoshiki-unlimited/">Futoshiki Unlimited</a>, the inequality grid, with a <a href="/futoshiki-solver/">futoshiki solver</a>, <a href="/skyscrapers-unlimited/">Skyscrapers Unlimited</a>, the building-heights puzzle, with a <a href="/skyscrapers-solver/">skyscrapers solver</a>, <a href="/light-up-unlimited/">Light Up Unlimited</a>, the Akari-style bulb puzzle, with a <a href="/light-up-solver/">Light Up solver</a>, <a href="/slitherlink-unlimited/">Slitherlink Unlimited</a>, the loop puzzle, with a <a href="/slitherlink-solver/">Slitherlink solver</a>, <a href="/tents-unlimited/">Tents Unlimited</a>, the tents-and-trees puzzle, with a <a href="/tents-solver/">Tents solver</a>, <a href="/hitori-unlimited/">Hitori Unlimited</a>, the shade-the-repeats puzzle, with a <a href="/hitori-solver/">Hitori solver</a>, <a href="/nurikabe-unlimited/">Nurikabe Unlimited</a>, the islands-and-sea puzzle, with a <a href="/nurikabe-solver/">Nurikabe solver</a>, <a href="/masyu-unlimited/">Masyu Unlimited</a>, the pearl loop puzzle, with a <a href="/masyu-solver/">Masyu solver</a>, and <a href="/suguru-unlimited/">Suguru Unlimited</a>, the Tectonic-style region number puzzle, with a <a href="/suguru-solver/">Suguru solver</a>.</p>
 <p>All puzzles are created by our own generator, and every board is checked to be solvable. The site is free to use and is supported by advertising.</p>
 <p>We are not affiliated with LinkedIn, Microsoft, The New York Times or any other game publisher. Game names are used only to describe the style of puzzle.</p>
 <p>Questions or ideas for the next game? <a href="/contact/">Contact us</a>.</p>
@@ -4519,7 +4734,7 @@ def build():
             ("/light-up-unlimited/", "1.0"), ("/light-up-solver/", "0.9"),
             ("/slitherlink-unlimited/", "1.0"), ("/slitherlink-solver/", "0.9"), ("/tents-unlimited/", "1.0"), ("/tents-solver/", "0.9"),
             ("/hitori-unlimited/", "1.0"), ("/hitori-solver/", "0.9"),
-            ("/nurikabe-unlimited/", "1.0"), ("/nurikabe-solver/", "0.9"), ("/masyu-unlimited/", "1.0"), ("/masyu-solver/", "0.9"),
+            ("/nurikabe-unlimited/", "1.0"), ("/nurikabe-solver/", "0.9"), ("/masyu-unlimited/", "1.0"), ("/masyu-solver/", "0.9"), ("/suguru-unlimited/", "1.0"), ("/suguru-solver/", "0.9"),
             ("/free-printable-puzzles/", "0.8"), ("/about/", "0.3"), ("/contact/", "0.3"), ("/privacy-policy/", "0.2"), ("/terms/", "0.2")]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm += "".join(f"  <url><loc>{DOMAIN}{u}</loc><lastmod>{TODAY}</lastmod><priority>{p}</priority></url>\n" for u, p in urls)
