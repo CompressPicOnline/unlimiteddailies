@@ -4690,12 +4690,12 @@ def build():
     pfaqs = [("Are these puzzles really free to print?", "Yes. Print them at home as many times as you like for personal use."),
              ("Are the puzzles large print?", "Yes. Big bold numbers and letters on one puzzle per page, so they are easy on the eyes."),
              ("Where are the answers?", "All answers are on the last page.")]
-    page("/free-printable-puzzles/", "Free Printable Large Print Puzzles – Sudoku, Word Search, Cryptogram",
-         "5 free printable large print puzzles: 2 sudoku, 2 word searches and a cryptogram, one big puzzle per page with answers. Print at home.",
+    page("/free-printable-puzzles/", "Free Printable Large Print Puzzles – Sudoku, Word & Number Search",
+         "6 free printable large print puzzles: 2 sudoku, 2 word searches, a number search and a cryptogram, one big puzzle per page with answers. Print at home.",
          printables.CSS + """
 <div class="pz-intro">
 <h1>Free Printable Large Print Puzzles</h1>
-<p>Five free puzzles with big, bold print: two sudoku, two word searches and one cryptogram. Each puzzle prints on its own page and the answers are at the end.</p>
+<p>Six free puzzles with big, bold print: two sudoku, two word searches, one cryptogram and one number search. Each puzzle prints on its own page and the answers are at the end.</p>
 <p><button onclick="window.print()" class="btn">Print all puzzles</button></p>
 </div>
 """ + printables.body() + """

@@ -57,7 +57,7 @@ def sudoku_html(g):
     return f'<table class="pz-sudoku">{rows}</table>'
 
 # ---------- Word search (easy: across and down only) ----------
-def wordsearch(seed, words, n=12):
+def wordsearch(seed, words, n=12, fill="ABCDEFGHIJKLMNOPRSTUVWY"):
     rng = random.Random(seed)
     while True:
         g = [[""]*n for _ in range(n)]
@@ -76,7 +76,7 @@ def wordsearch(seed, words, n=12):
                 break
         if ok:
             break
-    filled = [[x or rng.choice("ABCDEFGHIJKLMNOPRSTUVWY") for x in row] for row in g]
+    filled = [[x or rng.choice(fill) for x in row] for row in g]
     # make sure each word appears exactly once (across, down, and reversed)
     lines = ["".join(r) for r in filled] + ["".join(filled[r][c] for r in range(n)) for c in range(n)]
     for w in words:
@@ -110,6 +110,7 @@ def cryptogram(seed, text, hints):
 SUDOKU_BOOK = "https://www.amazon.com/dp/B0HW1Z4273"
 WS_BOOK = "https://www.amazon.com/dp/B0HWFKGWFR"
 CRYPTO_BOOK = "https://www.amazon.com/dp/B0HW3FQSN4"
+NUMBER_BOOK = "https://www.amazon.com/dp/B0HX1R5ZPX"
 
 def body():
     s1, a1 = sudoku(1701, 38)
@@ -118,6 +119,8 @@ def body():
     w2 = ["ROBIN", "OWL", "CROW", "DOVE", "WREN", "HAWK", "SWAN", "DUCK", "EAGLE", "FINCH", "GOOSE", "PARROT"]
     g1, k1 = wordsearch(1703, w1)
     g2, k2 = wordsearch(1704, w2)
+    w3 = ["48213", "70596", "31874", "92640", "15367", "60928", "27451", "83709", "54182", "39065", "76234", "18590"]
+    g3, k3 = wordsearch(1706, w3, fill="0123456789")
     quote = "Slow and steady wins the race."
     cg = cryptogram(1705, quote, "SE")
     link = lambda url, t: f'<a href="{url}" rel="nofollow noopener" target="_blank">{t}</a>'
@@ -135,6 +138,7 @@ def body():
         sheet(3, "Word Search: In the Garden", "Find the 12 words. They go across (left to right) or down. Tick each word when you find it.", ws_html(g1, w1), link(WS_BOOK, "Large Print Word Search for Seniors")),
         sheet(4, "Word Search: Birds", "Find the 12 bird names. They go across (left to right) or down.", ws_html(g2, w2), link(WS_BOOK, "Large Print Word Search for Seniors")),
         sheet(5, "Cryptogram: A Classic Saying", "Each letter stands for a different letter. Write the real letter above each code letter. S and E are filled in to help you start.", cg, link(CRYPTO_BOOK, "Large Print Cryptograms for Seniors")),
+        sheet(6, "Large Print Number Search (Easy)", "Find the 12 numbers. They go across (left to right) or down. Tick each number when you find it.", ws_html(g3, w3), link(NUMBER_BOOK, "Large Print Number Search for Seniors")),
     ]
     answers = f"""<section class="pz-page pz-answers">
 <h2>Answers</h2>
@@ -143,6 +147,7 @@ def body():
 <div><h3>Puzzle 2</h3>{sudoku_html(a2)}</div>
 <div><h3>Puzzle 3</h3>{ws_html(g1, w1, k1)}</div>
 <div><h3>Puzzle 4</h3>{ws_html(g2, w2, k2)}</div>
+<div><h3>Puzzle 6</h3>{ws_html(g3, w3, k3)}</div>
 </div>
 <h3>Puzzle 5</h3><p>{quote}</p>
 </section>"""
