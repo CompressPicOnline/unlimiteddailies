@@ -748,6 +748,7 @@ def build():
         ("Can I play Tango online without a LinkedIn account?", "Yes. Tango Unlimited works in your browser without logging in to anything. Choose Easy, Medium, Hard or the 8×8 Expert grid, or play our free daily board – your stats stay on your own device."),
         ("What are the rules of Tango?", "Fill every square with a sun or a moon. Each row and each column must contain the same number of suns and moons (three of each on a 6×6 board). No more than two identical symbols may be next to each other in a row or column. Two squares joined by = must be the same, and two squares joined by × must be opposite."),
         ("What does the × sign mean in Tango?", "× means the two squares it sits between must hold different symbols: one sun and one moon. It does not tell you which one goes where – you find that out from the rest of the row or column."),
+        ("Is there a daily Tango puzzle here?", "Yes. Press Daily for our own 6×6 Tango of the day – the same board for everyone, new at midnight UTC. Solving it on the day extends your streak, and every earlier daily stays playable in the archive on this page. It is not the LinkedIn daily board, which we never copy."),
         ("Can I play Tango more than once a day?", "Yes. The official game gives one board per day, but here every press of New puzzle creates a fresh board, so you can play unlimited Tango puzzles at four difficulty levels."),
         ("Does every board have exactly one solution?", "Yes. Every board is checked by our logic solver before you see it. It is only used if it can be completed square by square without guessing, which also proves that the answer is unique."),
         ("What is the difference between the levels?", "Easy, Medium and Hard are 6×6 boards like the daily puzzle on LinkedIn: Easy starts with many symbols filled in, Medium with fewer, and Hard with only the minimum needed. Expert is a bigger 8×8 board with four suns and four moons per line."),
@@ -923,6 +924,8 @@ def build():
         ("What does the Hint button do?", "If your path has gone the wrong way, Hint cuts it back to the last correct square. If everything is right so far, it draws the next few squares of the answer, up to the next number, and highlights where it stopped."),
         ("Can I play Zip with a keyboard?", "Yes. Click the board and press any arrow key to start on 1, then use the arrow keys to extend the path. Moving back onto the previous square erases it, and Backspace removes the last square."),
         ("When does the daily Zip change?", "The daily board changes at midnight UTC and is the same for everyone that day. Solving it on the day adds to your streak, and older dailies stay playable in the archive below."),
+        ("Can I play the LinkedIn Zip game unlimited times?", "The official Zip game gives you one board a day. Zip Unlimited uses the same style of rules – one path, numbers in order, every square filled – but our own generator makes a new board whenever you press New, so you can play as many as you like, free and without an account."),
+        ("Which Zip level should I start with?", "Start on Easy 5×5, which has no walls, until you solve it in under a minute. Then move to Medium 6×6, the same size as the daily, and to Hard and Expert once walls no longer slow you down."),
         ("Is there a Zip solver?", "Yes. If you are stuck on any Zip board, open our Zip solver, tap in the numbers and walls from your board and reveal the path five squares at a time, or all at once."),
     ]
     zgame_schema = {
@@ -937,7 +940,7 @@ def build():
     }
     body = f"""
 <h1>Zip Unlimited – Play Free Zip Path Puzzles With No Daily Limit</h1>
-<p class="lead">Draw one line from 1 to the last number, passing every number in order and filling every square of the grid. Unlimited boards from 5×5 to 8×8, walls, a free daily puzzle and hints – no login, no download.</p>
+<p class="lead">Free, unlimited, no sign-up. Draw one line from 1 to the last number, passing every number in order and filling every square of the grid. Boards from 5×5 to 8×8, walls, a free daily puzzle and hints – no login, no download.</p>
 {ZGAME.format(default="easy")}
 <div class="ad-slot"></div>
 
@@ -964,6 +967,20 @@ def build():
 <li><strong>Undo, Restart, timer, best times and a Share button</strong> to compare results with friends or colleagues.</li>
 <li><strong>Keyboard play</strong> with the arrow keys and Backspace.</li>
 </ul>
+
+<h2>Zip levels at a glance</h2>
+<p>Every level follows the same rules; the board grows and walls appear as you move up. Every board has exactly one answer.</p>
+<table>
+<thead><tr><th>Level</th><th>Board</th><th>Squares to fill</th><th>Walls</th></tr></thead>
+<tbody>
+<tr><td>Easy</td><td>5×5</td><td>25</td><td>No</td></tr>
+<tr><td>Medium</td><td>6×6</td><td>36</td><td>No</td></tr>
+<tr><td>Daily</td><td>6×6</td><td>36</td><td>Yes</td></tr>
+<tr><td>Hard</td><td>7×7</td><td>49</td><td>Yes</td></tr>
+<tr><td>Expert</td><td>8×8</td><td>64</td><td>Yes</td></tr>
+</tbody>
+</table>
+<p>Walls look like they make a board harder, but they also take away exits, so the squares beside them are often forced – see strategy tip 2 below. If you enjoy one-line puzzles, <a href="/masyu-unlimited/">Masyu Unlimited</a> asks for a closed loop instead of a path.</p>
 
 <h2>Zip daily archive</h2>
 <p>Every daily Zip board we have published stays here, so you can catch up on days you missed. Archive boards count towards your stats; only today's board extends your streak.</p>
@@ -1757,6 +1774,8 @@ def build():
         ("What do the colours mean?", "Green: the character is in the right square. Orange: it is in the answer but in another square. Grey: it is not in the answer, or you used it more times than it appears."),
         ("Does × and ÷ come before + and −?", "Yes. Multiplication and division are worked out first, so 2+3×4 is 14, not 20. Our error message tells you what your guess really equals if it misses the target."),
         ("What are the difficulty levels?", "Easy has 5 squares, Medium and the Daily have the classic 6 squares, Hard has 7 and Expert 8 squares with up to four numbers. Longer puzzles allow many more ways to reach the target, so the colours matter more."),
+        ("Is there an easy Mathler?", "Yes. Choose Easy: the calculation has only 5 squares, such as 6×7−1 for 41, so there are far fewer ways to reach the target and most puzzles are solved in three or four guesses. It is the best level for children and for warming up before the classic 6-square game."),
+        ("Can I play past Mathler puzzles?", "Yes, our own ones. Every daily target puzzle we have published stays playable in the archive on this page, and every unlimited puzzle has a number you can share or replay. We do not copy or republish the official Mathler archive."),
         ("Is there a Mathler solver?", "Yes. Open the <a href=\"/mathler-solver/\">Mathler solver</a>, type the target and your guesses, tap in the colours and it lists every calculation that still fits plus the best next guess."),
     ]
     mgame_schema = {
@@ -1778,7 +1797,7 @@ def build():
         '<a href="/nerdle-unlimited/">Nerdle Unlimited</a> – find a whole equation – <a href="/sumbreak-unlimited/">Sumbreak Unlimited</a> or <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>')
     body = f"""
 <h1>Mathler Unlimited – Free Target-Number Maths Puzzles, Play Without Limits</h1>
-<p class="lead">You get the number; find the calculation. Six guesses, colour clues after each one, endless new puzzles and a free daily – no login, no app.</p>
+<p class="lead">Free, unlimited, no sign-up. You get the number; find the calculation. Six guesses, colour clues after each one, four levels from Easy to Expert and a free daily.</p>
 {mgame}
 <div class="ad-slot"></div>
 
@@ -1804,6 +1823,19 @@ def build():
 <li><strong>Share your result</strong> as an emoji grid with your time and the target – no answer is given away.</li>
 </ul>
 
+<h2>Easy, Medium, Hard or Expert Mathler: which level?</h2>
+<p>All four levels use the same rules and the same six tries; only the length of the hidden calculation changes. Longer calculations allow many more ways to reach the target, so each step up makes the colour clues more important.</p>
+<table>
+<thead><tr><th>Level</th><th>Squares</th><th>Example for 41</th><th>Good for</th></tr></thead>
+<tbody>
+<tr><td>Easy</td><td>5</td><td>6×7−1</td><td>Beginners, children, a quick warm-up</td></tr>
+<tr><td>Medium / Daily</td><td>6</td><td>3×12+5</td><td>The classic Mathler length</td></tr>
+<tr><td>Hard</td><td>7</td><td>48÷6+33</td><td>Players who solve 6 squares in three or four tries</td></tr>
+<tr><td>Expert</td><td>8</td><td>12×3+1+4</td><td>Up to four numbers – the hardest, most "extreme" setting</td></tr>
+</tbody>
+</table>
+<p>A good routine is one Easy puzzle to warm up, then the daily, then as many Medium or Hard targets as you like. Stuck on an easy Mathler somewhere else? The <a href="/mathler-solver/">Mathler solver</a> handles 5-square boards too.</p>
+
 <h2>Mathler strategy: from the target to the answer</h2>
 <h3>1. Break the target into a product and a correction</h3>
 <p>Most targets are easiest to reach as "something times something, plus or minus a little". For 41 that gives 6×7−1, 8×5+1, 4×10+1 or 3×12+5. Writing two or three of these down before the first guess gives you a pool of guesses that test different digits.</p>
@@ -1827,8 +1859,8 @@ def build():
 {faq_html(mfaqs)}
 <p class="disclaimer">Unlimited Dailies is an independent website. It is not affiliated with, sponsored by or endorsed by Mathler or its makers. "Mathler" is used only to describe the puzzle style. Every puzzle on this page is created by our own code.</p>
 """
-    page("/mathler-unlimited/", "Mathler Unlimited – Free Maths Puzzles, No Daily Limit",
-         "Play Mathler unlimited for free: find the calculation that equals the target number in six tries with colour clues. 4 sizes, a daily puzzle, no sign-up.",
+    page("/mathler-unlimited/", "Mathler Unlimited – Free Mathler Game, Easy to Expert",
+         "Play Mathler unlimited for free: find the calculation that hits the target in six tries. Easy 5-square to Expert 8-square puzzles, a daily and an archive.",
          body, f'<script src="/assets/nerdle-core.js?v={V}"></script>\n<script src="/assets/mathler-core.js?v={V}"></script>\n<script src="/assets/mathler.js?v={V}"></script>', [mgame_schema, faq_schema(mfaqs)])
 
     # ---------- Mathler solver ----------
@@ -2140,7 +2172,7 @@ def build():
 <li><strong>Circle the numbers you are sure about.</strong> Tap again to circle a number that must stay; a third tap clears it. Circles are only notes for you.</li>
 <li><strong>Balance the whole grid.</strong> A total turns green when its row or column adds up. When all of them are green, you win.</li>
 </ol>
-<p>Already playing a Sumplete grid somewhere else and stuck? Type it into the <a href="/sumplete-solver/">Sumplete solver</a> to see which numbers go. For number puzzles where equal tiles merge, the <a href="/sumbreak-solver/">Sumbreak solver</a> gives a hint for any board.</p>
+<p>Already playing a Sumplete grid somewhere else and stuck? Type it into the <a href="/sumplete-solver/">Sumplete solver</a> to see which numbers go. For number puzzles where equal tiles merge, the <a href="/sumbreak-solver/">Sumbreak solver</a> gives a hint for any board, and <a href="/mathler-unlimited/">Mathler Unlimited</a> trains the same mental maths with a target number.</p>
 
 <h2>Sumplete daily puzzle and grid sizes</h2>
 <p>Want one grid a day instead of endless practice? The <strong>Daily</strong> button above the board loads our Sumplete daily puzzle: a 5×5 grid that is the same for every player on the same date. Solve it on consecutive days to build a streak, and replay any day you missed from the archive further down. The other buttons give you a fresh grid every time you press <em>New puzzle</em>:</p>
@@ -2472,7 +2504,7 @@ def build():
 <li><strong>Make every cage reach its target.</strong> For − and ÷ cages, start from the bigger number: 6 and 2 make 4− and 3÷. A cage with only a number is a single square – write that number in.</li>
 <li><strong>Fill the whole grid.</strong> Repeated numbers and finished cages that miss their target turn red. When every square is right, you win.</li>
 </ol>
-<p>Working on a calcudoku or KenKen-style puzzle from a newspaper or app and stuck? Draw it into the <a href="/calcudoku-solver/">calcudoku solver</a> to see the finished grid.</p>
+<p>Working on a calcudoku or KenKen-style puzzle from a newspaper or app and stuck? Draw it into the <a href="/calcudoku-solver/">calcudoku solver</a> to see the finished grid. For quick target-number maths without a grid, play <a href="/mathler-unlimited/">Mathler Unlimited</a>.</p>
 
 <h2>Why play unlimited calcudoku?</h2>
 <p>Calcudoku mixes two kinds of thinking: the row-and-column logic of sudoku and quick mental arithmetic. That mix is why teachers like it and why many people play one every morning. The catch is that most places give you only a few grids a day, often small ones. Here there is no limit. Begin with 4×4 Easy grids to learn which cages are "forced" – a 2÷ cage on a 4×4 grid can only be 1 and 2 or 2 and 4 – then move to 5×5 and 6×6 once you solve them without the hint button, and try 7×7 Expert when you want a real workout. Every grid has a number in the address bar, so you can send the exact same puzzle to a friend or a class and compare times.</p>
@@ -3061,7 +3093,7 @@ def build():
 </ul>
 
 <h2>Practise without the solver</h2>
-<p>The best way to need a solver less is to play. <a href="/hashi-unlimited/">Hashi Unlimited</a> has endless boards with exactly one answer each, from Easy 7×7 to Expert 13×13, plus a daily puzzle. If you like path puzzles, the <a href="/zip-solver/">Zip solver</a> works on one-line puzzles too.</p>
+<p>The best way to need a solver less is to play. <a href="/hashi-unlimited/">Hashi Unlimited</a> has endless boards with exactly one answer each, from Easy 7×7 to Expert 13×13, plus a daily puzzle. If you like path puzzles, the <a href="/zip-solver/">Zip solver</a> works on one-line puzzles too, and <a href="/zip-unlimited/">Zip Unlimited</a> has endless numbered-path boards to play.</p>
 
 <h2>FAQ</h2>
 """ + faq_html(hssofaqs) + """
@@ -3719,7 +3751,7 @@ def build():
 </ul>
 
 <h2>Practise without the solver</h2>
-<p>The quickest way to need a solver less is to play. <a href="/slitherlink-unlimited/">Slitherlink Unlimited</a> has endless grids with exactly one answer each, from Easy 5×5 to Expert 10×10, plus a daily puzzle. If you like path puzzles, the <a href="/zip-solver/">Zip solver</a> draws numbered paths through every cell.</p>
+<p>The quickest way to need a solver less is to play. <a href="/slitherlink-unlimited/">Slitherlink Unlimited</a> has endless grids with exactly one answer each, from Easy 5×5 to Expert 10×10, plus a daily puzzle. If you like path puzzles, the <a href="/zip-solver/">Zip solver</a> draws numbered paths through every cell, and <a href="/zip-unlimited/">Zip Unlimited</a> gives you new ones to solve yourself.</p>
 
 <h2>FAQ</h2>
 """ + faq_html(slsofaqs) + """
@@ -4379,7 +4411,7 @@ def build():
 </ul>
 
 <h2>Practise without the solver</h2>
-<p>The quickest way to need a solver less is to play. <a href="/masyu-unlimited/">Masyu Unlimited</a> has endless grids with exactly one answer each, from Easy 6×6 to Expert 10×10, plus a daily puzzle. If you like loop puzzles, the <a href="/slitherlink-solver/">Slitherlink solver</a> draws loops from number clues.</p>
+<p>The quickest way to need a solver less is to play. <a href="/masyu-unlimited/">Masyu Unlimited</a> has endless grids with exactly one answer each, from Easy 6×6 to Expert 10×10, plus a daily puzzle. If you like loop puzzles, the <a href="/slitherlink-solver/">Slitherlink solver</a> draws loops from number clues; for a path that does not close, try <a href="/zip-unlimited/">Zip Unlimited</a>.</p>
 
 <h2>FAQ</h2>
 """ + faq_html(mysofaqs) + """
