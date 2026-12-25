@@ -338,3 +338,20 @@ Gap list 2026-12-22:
 - (a) They have, we lacked: a "stuck" checklist with a fixed order of forced moves (Tango) → **closed today** on /tango-solver/ (5 checks + own worked row) + Takuzu-vs-Tango FAQ. Digits: nobody offers a hint-only mode → **added today** "Hint: first step" on /digits-solver/.
 - (b) We are better: browser solvers with board input, step reasons, FAQ JSON-LD, 1,100+ words.
 - (c) Nobody does well: spoiler-free hints for Digits-style puzzles (now live).
+
+## 2026-12-25 check (main run, Friday)
+
+Search Console (28 days to 23 Dec): "digits game unlimited" /digits-unlimited/ pos 8.2 (30 impr, 1 click; new in log); "digits unlimited" 8.1; "patches unlimited" /patches-unlimited/ 48 (3 impr, 1 click); "patches linkedin game unlimited" 67; "mathler answer today" 9.7 (9.7); "sumbreak unlimited" /sumbreak-unlimited/ ~10.7; "digits solver" 5.4 (5).
+
+| Keyword | Our pos today vs last | Non-official sites above us (WebSearch, not Google) | Likely reasons |
+|---|---|---|---|
+| digits game unlimited | 8.2 (–) | App Store apps (Digits: Countdown Numbers Game, Digits fun number game), sourceforge web-app listing, cuemath.com Target Number | app-store authority; news articles about the 2023 NYT beta |
+| patches unlimited / patches linkedin game unlimited | 48 / 67 (–) | pinpointanswer.pages.dev/linkedin-patches-game-unlimited, fazier.com launch listing, moddb/indiedb "patches game" | exact-match "LinkedIn Patches Unlimited" title/H1; engine mostly returns unrelated "patch" results |
+| pips unlimited (rotating) | 51 (–) | engine returned only forex "pips" sites | ambiguous keyword |
+
+Fetched 25 Dec: **pinpointanswer.pages.dev/linkedin-patches-game-unlimited** – title "Patches Game Online - Play LinkedIn Patches Unlimited | Pinpoint Answer Hub"; H1 same; ~350 words; H2 rules / "Need today's answer?" / 4 FAQs (what is, play without LinkedIn, clues, official?); no meta description, no daily, hints, undo or levels; client-rendered board; links to answer pages on another domain. **cuemath.com/math-games/solo/target-number/** – title "How to Play Target Number | Free Math Game | Cuemath"; ~300 words; About / What your child practises / 4 FAQs (grade, solo, download, skill); 12 levels, timer; no daily, hints, undo or worked example.
+
+Gap list 2026-12-25:
+- (a) They have, we lacked: a grade/classroom answer (cuemath) → **closed today**: FAQ "Is Digits good for kids and classrooms?" + "Digits levels at a glance" table on /digits-unlimited/. Exact "LinkedIn Patches unlimited" intent → FAQ "Can I play LinkedIn-style Patches unlimited times?" + "Patches levels at a glance" table on /patches-unlimited/ (no official board copied).
+- (b) We are better: real levels, daily + archive, hints, undo, share, uniqueness check, 1,800–2,300 words with FAQ JSON-LD.
+- (c) Nobody does well: a level table showing what changes per level (board, clue types) – now live on both pages.

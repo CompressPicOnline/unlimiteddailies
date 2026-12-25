@@ -1235,6 +1235,8 @@ def build():
         ("Do hints or undo affect my stats?", "Undo never affects anything. Hints are mentioned in the result you share, but your solved count, best times and daily streak still go up."),
         ("Is there a Patches solver?", "Yes. If you are stuck on any board, open our Patches solver, enter each clue with its number and shape, and reveal the answer one patch at a time."),
         ("Is my progress saved if I close the page?", "Yes. The patches you have drawn, your hints and your time are saved in this browser as you play, so you can come back to the same board later and carry on. Restart clears the saved board."),
+        ("Can I play LinkedIn-style Patches unlimited times?", "Yes. The game on LinkedIn gives one board a day; here you can press New puzzle as often as you like, on four levels, with no account. The rules are the same, but every board is our own, so it is practice rather than a copy of the official puzzle."),
+        ("Which Patches level should I start with?", "Start on Easy: 5×5 boards where every clue shows its number and a fixed shape. Move to Medium when you solve Easy in under a minute – the 6×6 boards add dotted any-shape clues. Hard and Expert bring 7×7 and 8×8 grids and clues without a number."),
     ]
     pgame_schema = {
         "@context": "https://schema.org", "@type": ["VideoGame", "WebApplication"],
@@ -1249,7 +1251,7 @@ def build():
     ICO = lambda s: f'<span class="pico {s}" style="display:inline-block;vertical-align:middle;margin:0 2px"></span>'
     body = f"""
 <h1>Patches Unlimited – Play Free Patches Puzzles With No Daily Limit</h1>
-<p class="lead">Cover the whole grid with rectangles: each patch holds exactly one clue, its area matches the number and its outline matches the shape. Unlimited boards, a free daily puzzle and hints that explain themselves – no login.</p>
+<p class="lead">Free, unlimited, no sign-up. Cover the whole grid with rectangles: each patch holds exactly one clue, its area matches the number and its outline matches the shape. Endless boards, a free daily puzzle and hints that explain themselves.</p>
 {PGAME.format(default="easy")}
 <div class="ad-slot"></div>
 
@@ -1276,6 +1278,20 @@ def build():
 <li><strong>Undo, Restart, timer, best times and a Share button</strong> to post your time without spoiling the board.</li>
 <li><strong>Touch, mouse and keyboard</strong> play.</li>
 </ul>
+
+<h2>Patches levels at a glance</h2>
+<p>Every level uses the same rules. As the board grows, more clues allow any shape and, from Hard on, some clues hide their number. Figures are averages from our generator.</p>
+<table>
+<thead><tr><th>Level</th><th>Board</th><th>Largest patch</th><th>Clues per board</th><th>Any-shape clues</th><th>Clues without a number</th></tr></thead>
+<tbody>
+<tr><td>Easy</td><td>5×5</td><td>6 squares</td><td>about 7</td><td>none</td><td>none</td></tr>
+<tr><td>Medium</td><td>6×6</td><td>8 squares</td><td>about 10</td><td>about 5</td><td>none</td></tr>
+<tr><td>Daily</td><td>6×6</td><td>8 squares</td><td>about 10</td><td>about 3</td><td>sometimes 1</td></tr>
+<tr><td>Hard</td><td>7×7</td><td>10 squares</td><td>about 12</td><td>about 7</td><td>often 1</td></tr>
+<tr><td>Expert</td><td>8×8</td><td>12 squares</td><td>about 14</td><td>about 9</td><td>1–2</td></tr>
+</tbody>
+</table>
+<p>A clue without a number is the hardest kind: you find its size by counting the squares no other clue can reach (strategy tip 4 below). If you like splitting a grid into regions, <a href="/suguru-unlimited/">Suguru Unlimited</a> and <a href="/nurikabe-unlimited/">Nurikabe Unlimited</a> use the same kind of thinking.</p>
 
 <h2>Patches daily archive</h2>
 <p>Every daily board we have published stays here, so you can catch up on days you missed. Archive boards count towards your stats; only today's board extends your streak.</p>
@@ -1945,6 +1961,8 @@ def build():
         ("What does the Hint button do?", "It works out a shortest route from the numbers you have left and shows only the next step. If your earlier steps made the target impossible, it tells you to undo instead. Hints are counted in the result you share."),
         ("Is there a Digits solver?", "Yes. In the <a href=\"/digits-solver/\">Digits solver</a> you type any six numbers and a target, and it shows the shortest calculation it can find – or the closest possible number when the target cannot be reached."),
         ("Can I play on my phone?", "Yes. The game works in any modern browser on phone, tablet or computer with no app, account or download. Your stats and streak are kept only on your own device."),
+        ("Can I play the Digits game unlimited times?", "Yes. Press New puzzle as often as you like on any level – there is no daily limit, no lives and no waiting. The Daily button gives one shared puzzle per day, and every earlier daily stays playable in the archive below the game."),
+        ("Is Digits good for kids and classrooms?", "Yes. Easy targets (20–99) suit confident primary-school pupils who know their times tables, while Medium and Hard practise three-digit arithmetic for older students. Because there is no timer pressure and Undo is free, children can try ideas aloud and compare different routes to the same target."),
     ]
     dgame_schema = {
         "@context": "https://schema.org", "@type": ["VideoGame", "WebApplication"],
@@ -1992,7 +2010,7 @@ def build():
 """
     body = f"""
 <h1>Digits Unlimited – Free Numbers Game: Reach the Target With + − × ÷</h1>
-<p class="lead">Six numbers, one target. Combine them two at a time until you hit it exactly – endless new puzzles, four levels and a free daily, no login.</p>
+<p class="lead">Free, unlimited, no sign-up. Six numbers, one target: combine them two at a time until you hit it exactly – endless new puzzles, four levels and a free daily.</p>
 {dgame}
 <div class="ad-slot"></div>
 
@@ -2007,6 +2025,20 @@ def build():
 
 <h2>Why play unlimited Digits puzzles?</h2>
 <p>A target-from-six-numbers puzzle is one of the best quick workouts for mental arithmetic: in two or three minutes you estimate, multiply, look for factors and correct small differences. With a single puzzle a day you never build real speed. Here you can play one puzzle after another, start with two-digit targets on Easy and climb to three-digit targets on Expert that need four or more steps. Teachers and parents use this kind of puzzle as a warm-up because it rewards number sense, not memorised facts – there is usually more than one route to the answer.</p>
+
+<h2>Digits levels at a glance</h2>
+<p>All levels use the same six-number rules; the target grows and the shortest route gets longer as you move up. Our solver checks every puzzle before you see it.</p>
+<table>
+<thead><tr><th>Level</th><th>Target range</th><th>Shortest route</th><th>Good for</th></tr></thead>
+<tbody>
+<tr><td>Easy</td><td>20–99</td><td>2+ steps</td><td>Warm-ups, younger players</td></tr>
+<tr><td>Medium</td><td>100–249</td><td>3+ steps</td><td>Everyday practice</td></tr>
+<tr><td>Daily</td><td>100–399</td><td>3+ steps</td><td>One shared puzzle a day</td></tr>
+<tr><td>Hard</td><td>200–499</td><td>3+ steps</td><td>Building speed</td></tr>
+<tr><td>Expert</td><td>300–999</td><td>4+ steps</td><td>Awkward large numbers</td></tr>
+</tbody>
+</table>
+<p>If Medium starts to feel routine, try Hard with a self-imposed rule: plan the whole route before your first tap. For a different kind of number puzzle where you guess a hidden calculation from colour clues, play <a href="/mathler-unlimited/">Mathler Unlimited</a>.</p>
 
 <h2>Features</h2>
 <ul>
@@ -2041,8 +2073,8 @@ def build():
 {faq_html(dfaqs2)}
 <p class="disclaimer">Unlimited Dailies is an independent website. It is not affiliated with, sponsored by or endorsed by The New York Times Company. "Digits" is used only to describe the puzzle style. Every puzzle on this page is created by our own code.</p>
 """
-    page("/digits-unlimited/", "Digits Unlimited – Free Digits Numbers Game, No Limit",
-         "Play Digits unlimited for free: combine six numbers with + − × ÷ to hit the target. Easy to Expert, a daily puzzle, hints and undo, no sign-up.",
+    page("/digits-unlimited/", "Digits Game Unlimited – Free Online Math Puzzle, 4 Levels",
+         "Play the Digits game unlimited and free in your browser: combine six numbers with + − × ÷ to hit the target. Easy to Expert, a daily, hints, no sign-up.",
          body, f'<script src="/assets/digits-core.js?v={V}"></script>\n<script src="/assets/digits.js?v={V}"></script>', [dgame_schema, faq_schema(dfaqs2)])
 
     # ---------- Digits solver ----------
@@ -2487,7 +2519,7 @@ def build():
     <a class="btn primary" data-next href="#" style="text-decoration:none;display:inline-block">Next puzzle</a>
     <button type="button" class="btn" data-share>Share result</button>
     <button type="button" class="btn" data-close>Close</button>
-    <p class="more-games">Try another game: <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a> – sudoku with cage sums – <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a> or <a href="/sumplete-unlimited/">Sumplete Unlimited</a>.</p>
+    <p class="more-games">Try another game: <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a> – sudoku with cage sums – <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, <a href="/sumplete-unlimited/">Sumplete Unlimited</a> or <a href="/digits-unlimited/">Digits Unlimited</a> – reach a target with + − × ÷.</p>
   </div>
 </div>
 """
@@ -2650,7 +2682,7 @@ def build():
     <a class="btn primary" data-next href="#" style="text-decoration:none;display:inline-block">Next puzzle</a>
     <button type="button" class="btn" data-share>Share result</button>
     <button type="button" class="btn" data-close>Close</button>
-    <p class="more-games">Try another game: <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a> – the KenKen-style maths grid – <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a> or <a href="/sumplete-unlimited/">Sumplete Unlimited</a>.</p>
+    <p class="more-games">Try another game: <a href="/calcudoku-unlimited/">Calcudoku Unlimited</a> – the KenKen-style maths grid – <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>, <a href="/sumplete-unlimited/">Sumplete Unlimited</a> or <a href="/digits-unlimited/">Digits Unlimited</a> – reach a target with + − × ÷.</p>
   </div>
 </div>
 """
@@ -2820,7 +2852,7 @@ def build():
     <a class="btn primary" data-next href="#" style="text-decoration:none;display:inline-block">Next puzzle</a>
     <button type="button" class="btn" data-share>Share result</button>
     <button type="button" class="btn" data-close>Close</button>
-    <p class="more-games">Try another game: <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a> – sudoku with cage sums – <a href="/hashi-unlimited/">Hashi Unlimited</a> or <a href="/sumplete-unlimited/">Sumplete Unlimited</a>.</p>
+    <p class="more-games">Try another game: <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a> – sudoku with cage sums – <a href="/hashi-unlimited/">Hashi Unlimited</a>, <a href="/sumplete-unlimited/">Sumplete Unlimited</a> or <a href="/digits-unlimited/">Digits Unlimited</a> – reach a target with + − × ÷.</p>
   </div>
 </div>
 """
@@ -3813,7 +3845,7 @@ def build():
     <a class="btn primary" data-next href="#" style="text-decoration:none;display:inline-block">Next puzzle</a>
     <button type="button" class="btn" data-share>Share result</button>
     <button type="button" class="btn" data-close>Close</button>
-    <p class="more-games">Try another game: <a href="/light-up-unlimited/">Light Up Unlimited</a> – the bulb puzzle – <a href="/queens-unlimited/">Queens Unlimited</a> or <a href="/nonogram-unlimited/">Nonogram Unlimited</a>.</p>
+    <p class="more-games">Try another game: <a href="/light-up-unlimited/">Light Up Unlimited</a> – the bulb puzzle – <a href="/queens-unlimited/">Queens Unlimited</a>, <a href="/nonogram-unlimited/">Nonogram Unlimited</a> or <a href="/patches-unlimited/">Patches Unlimited</a> – split the grid into rectangles.</p>
   </div>
 </div>
 """
@@ -4140,7 +4172,7 @@ def build():
     <a class="btn primary" data-next href="#" style="text-decoration:none;display:inline-block">Next puzzle</a>
     <button type="button" class="btn" data-share>Share result</button>
     <button type="button" class="btn" data-close>Close</button>
-    <p class="more-games">Try another game: <a href="/hitori-unlimited/">Hitori Unlimited</a> – shade the repeated numbers – <a href="/light-up-unlimited/">Light Up Unlimited</a> or <a href="/nonogram-unlimited/">Nonogram Unlimited</a>.</p>
+    <p class="more-games">Try another game: <a href="/hitori-unlimited/">Hitori Unlimited</a> – shade the repeated numbers – <a href="/light-up-unlimited/">Light Up Unlimited</a>, <a href="/nonogram-unlimited/">Nonogram Unlimited</a> or <a href="/patches-unlimited/">Patches Unlimited</a> – split the grid into rectangles.</p>
   </div>
 </div>
 """
@@ -4473,7 +4505,7 @@ def build():
     <a class="btn primary" data-next href="#" style="text-decoration:none;display:inline-block">Next puzzle</a>
     <button type="button" class="btn" data-share>Share result</button>
     <button type="button" class="btn" data-close>Close</button>
-    <p class="more-games">Try another game: <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a> – sudoku with cage sums – <a href="/hitori-unlimited/">Hitori Unlimited</a> or <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a>.</p>
+    <p class="more-games">Try another game: <a href="/killer-sudoku-unlimited/">Killer Sudoku Unlimited</a> – sudoku with cage sums – <a href="/hitori-unlimited/">Hitori Unlimited</a>, <a href="/mini-sudoku-unlimited/">Mini Sudoku Unlimited</a> or <a href="/patches-unlimited/">Patches Unlimited</a> – split the grid into rectangles.</p>
   </div>
 </div>
 """
