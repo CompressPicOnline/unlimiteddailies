@@ -447,6 +447,8 @@ def build():
         ("Can I get a Sumbreak hint for today without seeing the whole answer?", "Yes. After you press Solve, only the first merge is shown. Press Show next step to reveal one more merge at a time, or Show all steps for the full answer."),
         ("Does the solver work for unlimited puzzles too?", "Yes. It works for any board that follows the merge rules: identical numbers that touch up, down, left or right combine into their sum, and wildcards change any number they touch."),
         ("Is there a Sumbreak hint that works on every board?", "Yes: count the smallest number. If there is an odd number of 1s (or of whatever the smallest tile is) and no wildcard, the board cannot be finished, so check your earlier merges. Also look for a small number that touches nothing it can merge with – that tile has to move first or it will be stranded."),
+        ("When does today's Sumbreak change?", "The official LinkedIn puzzle changes at midnight Pacific Time. In winter that is 3:00 in New York, 8:00 in London and 19:00 in Sydney. The solver works for whichever board is on your screen, so you can use it for today's puzzle or one you saved earlier."),
+        ("Is there only one correct Sumbreak answer?", "Often not. Many boards can be finished in more than one order, and every order that ends with a single tile is correct. On boards without wildcards the last tile is the same either way: the total of all the numbers. The solver shows one correct order; if your own moves differ but still end in one tile, you solved it too."),
         ("Is using the solver cheating?", "That is up to you. Many players only reveal the first step or two, then finish the puzzle themselves. If you want practice instead, play our unlimited boards."),
     ]
     body = f"""
@@ -482,6 +484,17 @@ def build():
 <li><strong>Do not split the board.</strong> Every merge leaves a dead spot. Avoid merges that cut a group of tiles off from the rest.</li>
 </ul>
 <p>Still stuck? Enter the board above and press <em>Solve</em>. Only the first merge is shown, so you can take one hint and carry on by yourself.</p>
+
+<h2>Today's Sumbreak: what to check before you type the board</h2>
+<p>The official puzzle is new every day, and most "no solution" messages come from a small typing slip rather than a hard board. Before you press <em>Solve</em>, run through this quick list:</p>
+<div class="tbl"><table>
+<tr><th>Check</th><th>Why it matters</th></tr>
+<tr><td>Board size matches your screen</td><td>A 4×4 board typed into a 3×3 grid loses a whole row and column of tiles.</td></tr>
+<tr><td>Total is a power of two (no wildcards)</td><td>2, 4, 8 … 64, 128, 256, 512. Any other total means a number is missing or mistyped.</td></tr>
+<tr><td>Wildcards typed as x2 or +3</td><td>A ×2 typed as 2 turns a free tile into a plain number and can make the board impossible.</td></tr>
+<tr><td>Dead spots left blank</td><td>If you have already merged a few tiles, enter only what is left; the empty squares block paths exactly as in the game.</td></tr>
+</table></div>
+<p>If all four checks pass and the solver still finds no answer, one of the merges you already made has stranded a tile. Restart today's board in the game and enter the starting position instead.</p>
 
 <h2>How the Sumbreak solver works</h2>
 <p>The solver tries merges the same way you would, but much faster. It starts with the smallest numbers, because those are the tiles most likely to get stranded, and skips any position that cannot be finished – for example when a dead spot splits the board in two, or when an odd number of the smallest tile is left. As soon as it finds an order of merges that ends in one tile, it shows you the full path.</p>
@@ -1592,6 +1605,7 @@ def build():
         ("When does the daily equation change?", "Our own daily equation changes at midnight UTC, which is the evening before in the Americas and the morning in Asia. Older dailies stay playable in the archive on this page."),
         ("Can I play Nerdle more than once a day?", "Yes. That is the point of this page: press New puzzle as often as you like and a fresh equation appears. There is also one free daily equation of our own that is the same for everyone and keeps a streak."),
         ("Can I replay old Nerdle-style puzzles?", "Yes. Every daily equation we have published stays in the archive on this page, so you can catch up on days you missed. Archive games count towards your solved total and best times but not your streak. For brand-new equations, simply keep playing the unlimited levels – the Nerdle game here never runs out."),
+        ("Is there an Octo Nerdle or multi-board mode here?", "Not at the moment. Every game here is one equation at a time, so you can play as many single boards as you like rather than eight at once. For a longer challenge, choose Expert: 10 squares with up to three signs takes real planning, much like a multi-board round."),
         ("How do I type × and ÷ on a keyboard?", "Use * or x for ×, and / or : for ÷. Enter checks your guess and Backspace deletes the last square. On a phone, use the keys under the board."),
         ("What does the Hint button do?", "It reveals one square of the equation that you have not yet found in green. The character appears in small green type in your current row, so you still have to type it yourself. Hints are counted in the result you share."),
         ("Is there a Nerdle solver?", "Yes. If you are stuck on any Nerdle-style puzzle, open our <a href=\"/nerdle-solver/\">Nerdle solver</a>, type the guesses you have made, tap in their colours and it lists every equation that still fits, plus the best next guess."),
@@ -1720,12 +1734,13 @@ def build():
         ("What is today's Nerdle answer?", "We do not publish the official answer – it changes every day and it is the publisher's puzzle. Instead, type the guesses you have already made and their colours into the solver above. It works out the answer from your own clues, usually in two or three guesses, and it can give you hints first if you would rather not see the whole answer."),
         ("Can I get a Nerdle hint for today without the answer?", "Yes. Enter your guesses, press Find the answer and then Just a hint, please. Each press reveals one more clue: first where the = sign is, then which signs the equation uses, then one square that is certain. You can stop as soon as you see the solution yourself."),
         ("What do the colours mean in Nerdle?", "Green means the character is in the right square. The second colour – purple in the original game, orange in our solver – means the character is in the equation but in another square. Black or grey means it is not in the equation at all (or not again, for a repeated character). Use our orange wherever your game shows the 'right character, wrong square' colour."),
-        ("Which lengths are supported?", "6, 7 and 8 squares – the short mini format, the 7-square format and the classic 8-square format."),
+        ("Is there a Nerdle answer finder?", "Yes – this page is one. Enter the guesses you have played and their colours, press Find the answer and it lists every equation that still fits, the best next guess and, when only one is left, the answer itself. It works from your own clues, so it finds the answer for today's puzzle, an older one or a game a friend shared."),
+        ("Does the solver work for Mini Nerdle?", "Yes. Choose 6 squares for the mini format; 7 and 8 squares (classic) are supported too. Mini boards are quick to crack: there are only 476 valid 6-square equations, each with exactly one sign, so two well-chosen guesses usually leave just a few candidates."),
         ("Is my game sent anywhere?", "No. The solver runs completely in your browser. The guesses you type are not uploaded or stored."),
     ]
     body = """
 <h1>Nerdle Solver – Find Today's Nerdle Answer From Your Clues</h1>
-<div class="stuck"><strong>Stuck on today's Nerdle?</strong> Enter your guesses and their colours below and get a hint or the full answer to today's classic 8-square Nerdle in seconds. Free, no sign-up.</div>
+<div class="stuck"><strong>Stuck on today's Nerdle?</strong> Enter your guesses and their colours below and get a hint or the full answer to today's classic 8-square Nerdle in seconds. A free Nerdle answer finder for 6-, 7- and 8-square games – no sign-up.</div>
 <form id="nsolver" class="card" autocomplete="off" style="--nl:8">
   <label>Length:
     <select name="len"><option value="6">6 squares (mini)</option><option value="7">7 squares</option><option value="8" selected>8 squares (classic)</option></select>
@@ -1761,6 +1776,20 @@ def build():
 <p>There are only so many true equations of a given length. For 8 squares the solver writes out every one of them – a little over 65,000 under the standard rules – in a background thread so the page stays responsive. Then it replays each of your guesses against every candidate: if the candidate had been the answer, would your guess have produced exactly the colours you entered? Candidates that would have produced different colours are thrown away.</p>
 <p>What is left is the list of possible answers. To suggest a next guess, the solver tries candidates one by one and groups the rest by the colours each would show. The guess whose groups are smallest on average is the most informative one to play. In our tests this finds the 8-square answer in about three guesses on average.</p>
 <p>The colour rules follow the usual convention: green squares are matched first, and a repeated character only gets as many orange squares as there are unmatched copies of it in the answer. That is why a second copy of a digit can be grey even when the first one is orange.</p>
+
+<h2>Nerdle tips from 65,704 equations</h2>
+<p>Because the solver lists every valid equation, it can also tell you what Nerdle answers usually look like. We counted all of them for each length. These numbers describe every equation that follows the rules, not a list of past official answers:</p>
+<div class="tbl"><table>
+<tr><th></th><th>6 squares (mini)</th><th>7 squares</th><th>8 squares (classic)</th></tr>
+<tr><td>Valid equations</td><td>476</td><td>11,705</td><td>65,704</td></tr>
+<tr><td>Use ×</td><td>50%</td><td>36%</td><td>60%</td></tr>
+<tr><td>Use ÷</td><td>31%</td><td>25%</td><td>34%</td></tr>
+<tr><td>Use +</td><td>9%</td><td>37%</td><td>20%</td></tr>
+<tr><td>Use −</td><td>9%</td><td>36%</td><td>17%</td></tr>
+<tr><td>Only one sign</td><td>100%</td><td>59%</td><td>55%</td></tr>
+<tr><td>Contain a 0</td><td>64%</td><td>53%</td><td>80%</td></tr>
+</table></div>
+<p>Three tips follow from this. First, on the classic 8-square board a × is the best bet for your first guess: six in ten equations use one, while + and − are each found in fewer than one in five. Second, do not leave 0 out of your early guesses – eight in ten 8-square equations contain at least one zero. Third, expect repeats: about 95% of 8-square equations use some character twice, so once a digit turns green, ask whether it could appear again before you rule it out. On the 6-square mini board every equation has exactly one sign, and half of them are multiplications, so a guess like 4×9=36 tests the most likely shape straight away.</p>
 
 <h2>Worked example</h2>
 <p>Press <em>Load example</em> to see two guesses from a real game. After <strong>12+35=47</strong> (2 green; 5, =, 4 and 7 orange) and <strong>9×8−1=71</strong> (−, =, 8 and 7 orange), only two equations remain: 72÷8−4=5 and 72÷8−5=4. The solver suggests one of them; if it is not right, the other one is.</p>
@@ -2038,7 +2067,7 @@ def build():
 <tr><td>Expert</td><td>300–999</td><td>4+ steps</td><td>Awkward large numbers</td></tr>
 </tbody>
 </table>
-<p>If Medium starts to feel routine, try Hard with a self-imposed rule: plan the whole route before your first tap. For a different kind of number puzzle where you guess a hidden calculation from colour clues, play <a href="/mathler-unlimited/">Mathler Unlimited</a>.</p>
+<p>If Medium starts to feel routine, try Hard with a self-imposed rule: plan the whole route before your first tap. For a different kind of number puzzle where you guess a hidden calculation from colour clues, play <a href="/mathler-unlimited/">Mathler Unlimited</a>, or crack a whole hidden equation with the <a href="/nerdle-solver/">Nerdle solver</a>.</p>
 
 <h2>Features</h2>
 <ul>
@@ -2123,7 +2152,7 @@ def build():
 <p>The <em>Hint: first step</em> button is made for players who want to keep the satisfaction of solving. It shows the first calculation of the shortest route and how many steps remain. Often that one step is enough: once you see which two numbers belong together, the rest of the route becomes obvious. You can also make your own first move, enter the numbers you have left, and ask for a hint from that position – the solver will tell you whether your move still leads to the target.</p>
 
 <h2>Get better without the solver</h2>
-<p>Look for the multiple nearest the target, build the factor you are missing, and keep small numbers for the final correction. You can practise those habits on endless fresh puzzles in <a href="/digits-unlimited/">Digits Unlimited</a>. If you like target-number puzzles with colour clues instead, try the <a href="/mathler-solver/">Mathler solver</a>, or the <a href="/nerdle-solver/">Nerdle solver</a> when you need to find a whole equation from colour clues.</p>
+<p>Look for the multiple nearest the target, build the factor you are missing, and keep small numbers for the final correction. You can practise those habits on endless fresh puzzles in <a href="/digits-unlimited/">Digits Unlimited</a>. If you like target-number puzzles with colour clues instead, try the <a href="/mathler-solver/">Mathler solver</a>, or the <a href="/nerdle-solver/">Nerdle solver</a> when you need to find a whole equation from colour clues. Merging equal numbers instead? The <a href="/sumbreak-solver/">Sumbreak solver</a> shows the right order of merges.</p>
 
 <h2>FAQ</h2>
 """ + faq_html(dsfaqs) + """
